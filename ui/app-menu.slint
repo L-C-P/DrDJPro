@@ -16,6 +16,21 @@ export struct AppMenuEntry {
     group: string,
 }
 
+export global ShortcutLabels {
+    // Format the platform's actual binding: Slint maps Control to Command on macOS.
+    public pure function display(binding: keys) -> string {
+        return binding.to-string()
+            .replace-all("⌃", "Strg+")
+            .replace-all("⌥", "Option+")
+            .replace-all("⇧", "Umschalt+")
+            .replace-all("⌘", "Befehl+")
+            .replace-all("Ctrl+", "Strg+")
+            .replace-all("Shift+", "Umschalt+")
+            .replace-all("LeftArrow", "←")
+            .replace-all("RightArrow", "→");
+    }
+}
+
 component MenuHeading inherits ContextMenuArea {
     in property <int> start;
     in property <int> count;
@@ -33,7 +48,7 @@ component MenuHeading inherits ContextMenuArea {
         for offset in root.count : MenuItem {
             title: (root.marked(root.commands[root.start + offset].action) ? "✓ " : "") +
                   root.commands[root.start + offset].title + root.shortcut-separator +
-                  root.commands[root.start + offset].binding.to-string();
+                  ShortcutLabels.display(root.commands[root.start + offset].binding);
             enabled: root.available(root.commands[root.start + offset].action);
             activated => {
                 if root.available(root.commands[root.start + offset].action) {

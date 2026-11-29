@@ -2,7 +2,7 @@
 
 ## Ziel
 
-Classic und Modern teilen sich die sechs Menüs **Datei**, **Bibliothek**, **Set**, **Ansicht**, **Einstellungen** und **Hilfe**. Rechts in der Kopfzeile zeigt der Schalter **Quantize** den aktiven Zustand an. Die Menüeinträge zeigen ihre Tastenkürzel. In der Trackliste lädt `Shift+←` den ausgewählten Track auf Deck A und `Shift+→` auf Deck B. Ein spielendes Zieldeck ist für das Laden gesperrt.
+Classic und Modern teilen sich die sechs Menüs **Datei**, **Bibliothek**, **Set**, **Ansicht**, **Einstellungen** und **Hilfe**. Rechts in der Kopfzeile zeigt der Schalter **Quantize** den aktiven Zustand an. Die Menüeinträge zeigen ihre Tastenkürzel. In der Trackliste lädt `Umschalt+←` den ausgewählten Track auf Deck A und `Umschalt+→` auf Deck B. Ein spielendes Zieldeck ist für das Laden gesperrt.
 
 Über **Einstellungen** lässt sich der gewünschte Bereich direkt öffnen. Beim Öffnen und Schließen läuft die Wiedergabe weiter.
 

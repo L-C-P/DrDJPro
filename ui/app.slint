@@ -21,7 +21,7 @@ export { SceneWindow } from "midi-scene.slint";
 export { CrateOrderWindow, OrderAnchorRow } from "crate-order.slint";
 export { CrashReportsWindow,CrashReportRow } from "crash-reports.slint";
 import { SettingsFrame, SettingsTab, QuantizeGridRow } from "settings.slint";
-import { AppMenuBar, MenuAction } from "app-menu.slint";
+import { AppMenuBar, MenuAction, ShortcutLabels } from "app-menu.slint";
 export { MenuAction } from "app-menu.slint";
 import { AiSettings, AiPage, AiOperation } from "ai-settings.slint";
 export { AiPage, AiOperation, AiForm, AiEntry, AiFeatureChoice, AiFoundModel } from "ai-settings.slint";
@@ -1962,7 +1962,7 @@ Rectangle {
                     HorizontalLayout {
                         height: 24px;
                         Text { text: entry.title; color: DjTheme.text-primary; width: 360px; }
-                        Text { text: entry.binding.to-string(); color: DjTheme.text-secondary; }
+                        Text { text: ShortcutLabels.display(entry.binding); color: DjTheme.text-secondary; }
                     }
                 }
             }

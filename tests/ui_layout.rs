@@ -113,6 +113,81 @@ fn six_menus_and_quantize_fit_the_header_in_both_layouts() {
 }
 
 #[test]
+fn menu_shortcuts_show_german_key_names_in_popups_and_overview() {
+    i_slint_backend_testing::init_no_event_loop();
+    let ui = AppWindow::new().unwrap();
+    ui.window().set_size(slint::LogicalSize::new(1280., 1400.));
+    ui.show().unwrap();
+
+    // Slint maps its logical Control binding to Command on macOS.
+    let mac = cfg!(target_os = "macos");
+    let items = [
+        (
+            "Datei",
+            "Musikordner importieren…",
+            if mac {
+                "Umschalt+Befehl+O"
+            } else {
+                "Strg+Umschalt+O"
+            },
+        ),
+        ("Bibliothek", "Auf Deck A laden", "Umschalt+←"),
+        ("Bibliothek", "Auf Deck B laden", "Umschalt+→"),
+        (
+            "Set",
+            "Set-Timeline öffnen…",
+            if mac { "Befehl+T" } else { "Strg+T" },
+        ),
+        (
+            "Ansicht",
+            "Externes Display öffnen",
+            if mac {
+                "Option+Umschalt+D"
+            } else {
+                "Alt+Umschalt+D"
+            },
+        ),
+        (
+            "Einstellungen",
+            "Alle Einstellungen…",
+            if mac { "Befehl+," } else { "Strg+," },
+        ),
+        (
+            "Hilfe",
+            "Tastenkürzel anzeigen",
+            if mac { "Befehl+F1" } else { "Strg+F1" },
+        ),
+    ];
+    let separator = if cfg!(target_os = "windows") {
+        "\t"
+    } else {
+        "   "
+    };
+    for (menu, title, shortcut) in items {
+        click(&ui, menu);
+        let label = format!("{title}{separator}{shortcut}");
+        assert!(
+            ElementHandle::find_by_accessible_label(&ui, &label)
+                .next()
+                .is_some(),
+            "{menu} should show {label:?}"
+        );
+        tap_key(&ui, slint::platform::Key::Escape);
+    }
+
+    ui.invoke_menu_dispatch(MenuAction::Shortcuts);
+    slint::platform::update_timers_and_animations();
+    for (_, _, shortcut) in items {
+        assert!(
+            ElementHandle::find_by_accessible_label(&ui, shortcut)
+                .next()
+                .is_some(),
+            "shortcut overview should show {shortcut}"
+        );
+    }
+}
+
+#[test]
 fn menu_shortcut_dispatches_once_and_leaves_focused_search_alone() {
     use slint::platform::{Key, PointerEventButton, WindowEvent};
 
