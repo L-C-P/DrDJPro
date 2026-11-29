@@ -92,6 +92,8 @@ export component DvsLicenseWindow inherits Window {
 export component AppWindow inherits Window {
     private property <bool> settings-open;
     in property <string> app-version;
+    in property <[string]> handbook-titles;
+    pure callback handbook-text(int) -> string;
     callback quit-requested();
     callback open-timeline();
     callback open-package();
@@ -1969,11 +1971,20 @@ Rectangle {
             if root.menu-info == MenuAction.about : Text {
                 text: "DrDJ Pro · Version " + root.app-version; color: DjTheme.text-primary;
             }
-            if root.menu-info == MenuAction.handbook : Text {
-                text: "Musik importierst du unter Datei. Wähle in der Bibliothek einen Track und lade ihn mit Umschalt+← auf Deck A oder mit Umschalt+→ auf Deck B. Am Deck steuerst du Play, Cue, Pitch und Loops. Unter Einstellungen wählst du den Audioausgang und das Vorhören. Das externe Display öffnest du unter Ansicht.";
-                wrap: word-wrap; color: DjTheme.text-primary;
+            if root.menu-info == MenuAction.handbook : VerticalLayout {
+                spacing: 8px;
+                chapters := ComboBox {
+                    model: root.handbook-titles;
+                    accessible-label: "Kapitel auswählen";
+                    selected => { chapter-text.content-y = 0px; }
+                }
+                chapter-text := TextEdit {
+                    read-only: true; wrap: word-wrap; vertical-stretch: 1;
+                    font-size: 16px; accessible-label: "Kapiteltext";
+                    text: root.handbook-text(chapters.current-index);
+                }
             }
-            if root.menu-info != MenuAction.shortcuts : Rectangle { vertical-stretch: 1; }
+            if root.menu-info == MenuAction.about : Rectangle { vertical-stretch: 1; }
         }
     }
     }

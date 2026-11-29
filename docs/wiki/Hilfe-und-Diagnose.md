@@ -7,7 +7,9 @@ Wenn ein Deck stumm bleibt, eine Datei fehlt oder ein Fehlerbericht erscheint, h
 | Audioausgang | **AUDIO** | **Einstellungen → Audioausgang…** |
 | MIDI-Verbindung | **RECONNECT MIDI** | **Einstellungen → MIDI-Controller… → RECONNECT MIDI** |
 | Absturzberichte | **REPORTS** in der unteren Leiste | **Hilfe → Fehlerberichte…** |
-| Integrierte Hilfe unter Windows | **HELP** | **Hilfe → Handbuch öffnen** |
+| Integriertes Handbuch | **HELP** unter Windows | **Hilfe → Handbuch öffnen** oder **F1** |
+
+Auf `main` liest du das deutsche Benutzerhandbuch offline. Unter Windows führt das Inhaltsverzeichnis zu jedem Kapitel und seinen Themen. Unter macOS und Linux wählst du das Kapitel im Handbuch direkt über der Leseansicht aus. Die aktuellen Menübefehle und ihre Tasten findest du unter **Hilfe → Tastenkürzel anzeigen**.
 
 ### Das Deck spielt, aber ich höre nichts
 

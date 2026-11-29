@@ -6,6 +6,8 @@ pub mod ai_registry;
 pub mod ai_router;
 pub mod ai_settings_ui;
 pub mod ai_transport;
+#[cfg(any(not(target_os = "windows"), test))]
+pub mod handbook;
 pub mod hid_finder;
 pub mod remote_display;
 mod remote_input;

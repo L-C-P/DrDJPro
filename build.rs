@@ -1,4 +1,8 @@
+#[path = "build_support/handbook.rs"]
+mod handbook;
+
 fn main() {
+    handbook::generate();
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         // Nested Slint window constructors exceed the default 1 MiB main stack
         // even in optimized builds.

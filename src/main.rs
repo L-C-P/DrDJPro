@@ -220,6 +220,8 @@ fn main() -> Result<(), slint::PlatformError> {
         .backend_name("winit".into())
         .select()?;
     let ui = AppWindow::new()?;
+    #[cfg(not(target_os = "windows"))]
+    handbook::wire(&ui);
     ui.set_app_version(env!("CARGO_PKG_VERSION").into());
     let weak = ui.as_weak();
     ui.on_quit_requested(move || {

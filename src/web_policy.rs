@@ -46,14 +46,9 @@ pub fn resource(value: &str) -> (&'static str, &'static [u8], u16) {
         return ("text/plain", b"Not found", 404);
     }
     match url.path() {
-        "/" | "/index.html" => (
+        "/" | "/index.html" | "/controls.html" => (
             "text/html; charset=utf-8",
-            include_bytes!("../res/help/index.html"),
-            200,
-        ),
-        "/controls.html" => (
-            "text/html; charset=utf-8",
-            include_bytes!("../res/help/controls.html"),
+            include_bytes!(concat!(env!("OUT_DIR"), "/handbook.html")),
             200,
         ),
         "/style.css" => (
@@ -108,6 +103,50 @@ mod tests {
         }
         assert!(CSP.contains("default-src 'none'"));
         assert!(!CSP.contains("unsafe-inline"));
+    }
+
+    #[test]
+    fn offline_handbook_has_links_and_sections_for_every_chapter() {
+        let (mime, bytes, status) = resource(HELP_URL);
+        assert_eq!((status, mime), (200, "text/html; charset=utf-8"));
+        let html = std::str::from_utf8(bytes).unwrap();
+        assert!(html.contains("lang=\"de\""));
+        assert_eq!(resource("http://drdjhelp.localhost/controls.html").1, bytes);
+
+        let chapters = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("res/help/chapters");
+        for entry in std::fs::read_dir(chapters).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().is_none_or(|ext| ext != "md") {
+                continue;
+            }
+            let stem = path.file_stem().unwrap().to_str().unwrap();
+            assert!(
+                html.contains(&format!("href=\"#{stem}\"")),
+                "missing contents link to {stem}"
+            );
+            let source = std::fs::read_to_string(path).unwrap();
+            for heading in source
+                .lines()
+                .filter_map(|line| line.trim().strip_prefix("## "))
+            {
+                let heading = heading
+                    .replace('&', "&amp;")
+                    .replace('<', "&lt;")
+                    .replace('>', "&gt;")
+                    .replace('"', "&quot;");
+                assert!(
+                    html.contains(&format!(">{heading}</h3>")),
+                    "missing topic {heading}"
+                );
+            }
+        }
+        for link in html.split("href=\"#").skip(1) {
+            let (fragment, _) = link.split_once('"').unwrap();
+            assert!(
+                html.contains(&format!("id=\"{fragment}\"")),
+                "missing target for {fragment}"
+            );
+        }
     }
     #[test]
     fn authentication_values_do_not_enter_host_display() {
