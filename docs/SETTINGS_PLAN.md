@@ -2,7 +2,9 @@
 
 ## Ziel
 
-Ein Zahnrad rechts oben öffnet in Classic und Modern dieselbe Einstellungsansicht. Die bestehenden Controller und Speicherpfade bleiben für ihre Einstellungen zuständig. Das Öffnen oder Schließen darf weder einen Track laden noch die laufende Wiedergabe unterbrechen.
+Classic und Modern teilen sich die sechs Menüs **Datei**, **Bibliothek**, **Set**, **Ansicht**, **Einstellungen** und **Hilfe**. Rechts in der Kopfzeile zeigt der Schalter **Quantize** den aktiven Zustand an. Die Menüeinträge zeigen ihre Tastenkürzel. In der Trackliste lädt `Shift+←` den ausgewählten Track auf Deck A und `Shift+→` auf Deck B. Ein spielendes Zieldeck ist für das Laden gesperrt.
+
+Über **Einstellungen** lässt sich der gewünschte Bereich direkt öffnen. Beim Öffnen und Schließen läuft die Wiedergabe weiter.
 
 | Ziel | Inhalte und Einstieg |
 | --- | --- |
@@ -11,8 +13,11 @@ Ein Zahnrad rechts oben öffnet in Classic und Modern dieselbe Einstellungsansic
 | Mixer | Vorhörkonfiguration. Der Direktzugriff auf das Vorhören bleibt in der Live-Ansicht. |
 | Library & Ansicht | Layout, Spalten einschließlich Cover und Remote-Display |
 | Controller | MIDI-Verbindung, USB-Finder, HID und bei aktiviertem Build DVS |
-| Library → Files | iTunes-XML importieren |
-| Mehr | Web, Hilfe und Fehlerberichte |
+| Datei | Musikdateien und Ordner importieren, iTunes-Mediathek öffnen |
+| Bibliothek | Crates, Analyse, Vorbereitungsliste und Laden eines Tracks |
+| Set | Setplanung, Reihenfolge, Timeline und portable Sets |
+| Ansicht | Layout, Deckplätze, externes Display und Webbrowser unter Windows |
+| Hilfe | Handbuch, Tastenkürzel, Fehlerberichte und Informationen zur App |
 | Live | Transport, FX, Sampler, EQ, Vorhören und globales Quantize bleiben erreichbar. Eine verlorene MIDI-Verbindung erhält eine kontextbezogene Wiederverbindung. |
 
 ## Ablauf und Abnahme

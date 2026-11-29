@@ -376,7 +376,7 @@ mod tests {
                 .unwrap_or_else(|| panic!("missing button {label}"))
                 .invoke_accessible_default_action();
         };
-        click("Open settings");
+        ui.invoke_menu_dispatch(crate::MenuAction::Settings);
         click("Settings: Controller");
         assert!(ui.get_usb_finder_open());
         assert_eq!(count.get(), 1);

@@ -31,11 +31,11 @@ Der Installer braucht keine Rust-Entwicklungsumgebung. Die Windows-Vorschau ist 
 | Hardware und zweiten Bildschirm nutzen | Der MC4000 steuert unter anderem Transport, Jogwheels, Mixer, Pads und Browse/Load. Für passende Geräte gibt es USB-Erkennung und HID-Profile. Ein separates 128 × 64-Statusfenster lässt sich auf einen zweiten Monitor ziehen. |
 | Hilfe und Diagnose | Die App verwaltet Absturzberichte lokal. Du kannst einen Bericht ansehen und die Übermittlung seines Textes freigeben. Binäre Dumps bleiben lokal. |
 
-**Welche Ansicht sehe ich?** Die veröffentlichte RC1 zeigt mehrere Direktknöpfe, etwa **AUDIO**, **iTunes** und **REPORTS**. Im aktuellen Hauptzweig öffnet das Zahnrad die fünf Bereiche **Decks**, **Audio**, **Mixer**, **Library & Ansicht** und **Controller**. Das Handbuch nennt bei verschobenen Funktionen beide Wege.
+**Welche Ansicht sehe ich?** Die veröffentlichte RC1 zeigt mehrere Direktknöpfe, etwa **AUDIO**, **iTunes** und **REPORTS**. Im aktuellen Hauptzweig siehst du die Menüs **Datei**, **Bibliothek**, **Set**, **Ansicht**, **Einstellungen** und **Hilfe**. Unter **Hilfe → Tastenkürzel anzeigen** findest du die Kürzel für alle Menübefehle. Das Handbuch nennt bei verschobenen Funktionen beide Wege.
 
 ## Musikdateien und optionale Erweiterungen
 
-Unter **Einstellungen → KI** kannst du lokale Modelle, eigene API-Schlüssel und ein berechtigtes ChatGPT-Konto einrichten. Du wählst pro Funktion das Modell und entscheidest, ob Titel und Interpret deinen Computer verlassen dürfen. [KI-Anbieter einrichten](docs/wiki/KI-Anbieter.md)
+Unter **Einstellungen → Analyse-Einstellungen…** kannst du lokale Modelle, eigene API-Schlüssel und ein berechtigtes ChatGPT-Konto einrichten. Du wählst pro Funktion das Modell und entscheidest, ob Titel und Interpret deinen Computer verlassen dürfen. [KI-Anbieter einrichten](docs/wiki/KI-Anbieter.md)
 
 MP3, WAV, FLAC, AIFF/AIF, M4A mit AAC-LC oder ALAC sowie Ogg mit Vorbis oder Opus gehören zum lokalen Ladepfad. Bei Opus werden einzelne Mono- und Stereostreams unterstützt. Der enthaltene Codec entscheidet über die Wiedergabe. Cover im JPEG- oder PNG-Format werden bei Bedarf als Miniaturen im Arbeitsspeicher gehalten. [Library und Vorbereitung](docs/wiki/Library-und-Vorbereitung.md)
 

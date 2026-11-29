@@ -19,6 +19,22 @@ fn click(ui: &AppWindow, label: &str) {
     control(ui, label).invoke_accessible_default_action();
 }
 
+fn open_settings_shortcut(ui: &AppWindow) {
+    use slint::platform::{Key, WindowEvent};
+    for event in [
+        WindowEvent::KeyPressed {
+            text: Key::Control.into(),
+        },
+        WindowEvent::KeyPressed { text: ",".into() },
+        WindowEvent::KeyReleased { text: ",".into() },
+        WindowEvent::KeyReleased {
+            text: Key::Control.into(),
+        },
+    ] {
+        ui.window().dispatch_event(event);
+    }
+}
+
 fn wait_for_worker(ui: &AppWindow) {
     let window = ui.as_weak();
     let start = Instant::now();
@@ -123,7 +139,7 @@ fn real_settings_adds_and_tests_api_provider_in_six_actions_and_clears_credentia
     ui.show().unwrap();
     let (url, server) = mock_provider();
     let start = Instant::now();
-    click(&ui, "Open settings"); // 1
+    open_settings_shortcut(&ui); // 1
     click(&ui, "Settings: KI"); // 2
     wait_for_worker(&ui);
     let page = ui.global::<AiPage>();
@@ -174,7 +190,7 @@ fn real_settings_adds_and_tests_api_provider_in_six_actions_and_clears_credentia
         .is_empty());
     // Stored credentials never refill a reopened editor.
     click(&ui, "Back to decks");
-    click(&ui, "Open settings");
+    open_settings_shortcut(&ui);
     wait_for_worker(&ui);
     assert!(control(&ui, "New AI credential")
         .accessible_value()

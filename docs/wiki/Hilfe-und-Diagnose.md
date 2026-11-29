@@ -4,10 +4,10 @@ Wenn ein Deck stumm bleibt, eine Datei fehlt oder ein Fehlerbericht erscheint, h
 
 | Gesucht | RC1 | Entwicklungsstand auf `main` |
 | --- | --- | --- |
-| Audioausgang | **AUDIO** | Zahnrad → **Audio** |
-| MIDI-Verbindung | **RECONNECT MIDI** | Zahnrad → **Controller** → **RECONNECT MIDI** |
-| Absturzberichte | **REPORTS** in der unteren Leiste | **Mehr → REPORTS** |
-| Integrierte Hilfe unter Windows | **HELP** | **Mehr → HELP** |
+| Audioausgang | **AUDIO** | **Einstellungen → Audioausgang…** |
+| MIDI-Verbindung | **RECONNECT MIDI** | **Einstellungen → MIDI-Controller… → RECONNECT MIDI** |
+| Absturzberichte | **REPORTS** in der unteren Leiste | **Hilfe → Fehlerberichte…** |
+| Integrierte Hilfe unter Windows | **HELP** | **Hilfe → Handbuch öffnen** |
 
 ### Das Deck spielt, aber ich höre nichts
 
@@ -29,7 +29,7 @@ Für den MC4000 prüfst du zuerst Stromversorgung und USB-Verbindung. Wähle dan
 
 ### Nach einem Absturz
 
-Öffne **REPORTS** und wähle den Eintrag mit der passenden Uhrzeit. Die Detailansicht zeigt unter anderem App-Version, Betriebssystem, Prozessorarchitektur und einen bereinigten Aufrufstapel. Bei ausstehenden Berichten kann die App das Fenster beim nächsten Start selbst öffnen. Automatisches Teilen ist anfangs ausgeschaltet. Binäre Speicherabbilder bleiben auf deinem Rechner.
+Öffne **Hilfe → Fehlerberichte…** (in RC1 **REPORTS**) und wähle den Eintrag mit der passenden Uhrzeit. Die Detailansicht zeigt unter anderem App-Version, Betriebssystem, Prozessorarchitektur und einen bereinigten Aufrufstapel. Bei ausstehenden Berichten kann die App das Fenster beim nächsten Start selbst öffnen. Automatisches Teilen ist anfangs ausgeschaltet. Binäre Speicherabbilder bleiben auf deinem Rechner.
 
 | Aktion | Wirkung |
 | --- | --- |

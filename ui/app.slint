@@ -21,6 +21,8 @@ export { SceneWindow } from "midi-scene.slint";
 export { CrateOrderWindow, OrderAnchorRow } from "crate-order.slint";
 export { CrashReportsWindow,CrashReportRow } from "crash-reports.slint";
 import { SettingsFrame, SettingsTab, QuantizeGridRow } from "settings.slint";
+import { AppMenuBar, MenuAction } from "app-menu.slint";
+export { MenuAction } from "app-menu.slint";
 import { AiSettings, AiPage, AiOperation } from "ai-settings.slint";
 export { AiPage, AiOperation, AiForm, AiEntry, AiFeatureChoice, AiFoundModel } from "ai-settings.slint";
 import { LayoutMode } from "layout-modes.slint";
@@ -89,7 +91,94 @@ export component DvsLicenseWindow inherits Window {
 }
 export component AppWindow inherits Window {
     private property <bool> settings-open;
-    private property <bool> more-open;
+    in property <string> app-version;
+    callback quit-requested();
+    callback open-timeline();
+    callback open-package();
+    private property <bool> menu-info-open;
+    private property <MenuAction> menu-info;
+    private property <bool> menu-key-repeat;
+    private property <bool> library-ready: root.audio-enabled && !root.loading
+        && !root.library-busy && !root.audio-device-switching;
+    private property <bool> selected-playable: root.library-ready && root.selected-track > 0
+        && !root.library-can-relocate-selected;
+    private property <bool> can-load-selected-a: root.selected-playable && !root.left-busy && !root.left-playing;
+    private property <bool> can-load-selected-b: root.selected-playable && !root.right-busy && !root.right-playing;
+    private property <bool> shortcuts-blocked: root.settings-open || root.menu-info-open
+        || root.controller-editor-open || root.controller-search-focused || root.crate-delete-pending
+        || root.import-review-open || root.tempo-comparison.open || root.metadata-diagnosis.open
+        || root.gig-planning-open || root.clip-check-open || root.local-keys-open || root.chord-pair-open
+        || root.samp-preview-open || root.sampler-open || root.fx-open || root.monitor-open
+        || root.audio-device-open || root.usb-finder-open;
+
+    pure function menu-available(action: MenuAction) -> bool {
+        if root.settings-open || root.menu-info-open { return false; }
+        if action == MenuAction.new-crate || action == MenuAction.smart-crate {
+            return root.library-ready && !root.crate-editor-open && !root.crate-delete-pending && !root.import-review-open;
+        }
+        if action == MenuAction.import-files || action == MenuAction.import-folder {
+            return root.library-ready && !root.import-review-open;
+        }
+        if action == MenuAction.itunes || action == MenuAction.plan
+            || action == MenuAction.timeline || action == MenuAction.package { return root.audio-enabled; }
+        if action == MenuAction.analyze { return root.library-ready && root.library-has-analysis-targets; }
+        if action == MenuAction.relocate { return root.library-ready && root.library-can-relocate-selected; }
+        if action == MenuAction.load-a { return root.can-load-selected-a; }
+        if action == MenuAction.load-b { return root.can-load-selected-b; }
+        if action == MenuAction.prep { return root.library-ready && root.selected-track > 0; }
+        if action == MenuAction.arrange { return root.library-ready && root.selected-crate > 0 && !root.selected-crate-smart; }
+        if action == MenuAction.web { return Platform.os == OperatingSystemType.windows; }
+        return true;
+    }
+    callback menu-dispatch(MenuAction);
+    menu-dispatch(action) => {
+        if !root.menu-available(action) { return; }
+        root.release-active-hot-cue-key();
+        if action == MenuAction.import-files { root.import-library(); }
+        else if action == MenuAction.import-folder { root.import-library-folder(); }
+        else if action == MenuAction.itunes { root.show-itunes(); }
+        else if action == MenuAction.quit { root.quit-requested(); }
+        else if action == MenuAction.new-crate || action == MenuAction.smart-crate {
+            if root.view-mode == LayoutMode.Modern { root.modern-library-open = true; }
+            if root.library-tab != 2 { root.library-tab-selected(2); }
+            if action == MenuAction.new-crate { root.new-crate(); } else { root.new-smart-crate(); }
+        }
+        else if action == MenuAction.analyze { root.analyze-library(); }
+        else if action == MenuAction.relocate { root.relocate-library-track(); }
+        else if action == MenuAction.load-a { root.load-library-left(); }
+        else if action == MenuAction.load-b { root.load-library-right(); }
+        else if action == MenuAction.prep { root.prep-action(0); }
+        else if action == MenuAction.plan { root.open-set-planning(); }
+        else if action == MenuAction.arrange { root.open-crate-order(); }
+        else if action == MenuAction.timeline { root.open-timeline(); }
+        else if action == MenuAction.package { root.open-package(); }
+        else if action == MenuAction.classic || action == MenuAction.modern {
+            let mode = action == MenuAction.classic ? LayoutMode.Classic : LayoutMode.Modern;
+            if root.view-mode != mode { root.view-mode = mode; root.layout-changed(); }
+        }
+        else if action == MenuAction.two-decks || action == MenuAction.four-slots {
+            let four = action == MenuAction.four-slots;
+            if root.four-decks != four { root.four-decks = four; root.layout-changed(); }
+        }
+        else if action == MenuAction.remote { root.show-remote-display(); }
+        else if action == MenuAction.web { root.show-browser(false); }
+        else if action == MenuAction.settings { root.open-settings(root.settings-tab); }
+        else if action == MenuAction.audio { root.open-settings(SettingsTab.audio); }
+        else if action == MenuAction.headphones { root.open-settings(SettingsTab.mixer); }
+        else if action == MenuAction.controller { root.open-settings(SettingsTab.controller); }
+        else if action == MenuAction.analysis-settings { root.open-settings(SettingsTab.ai); }
+        else if action == MenuAction.reports { root.show-crash-reports(); }
+        else if action == MenuAction.handbook && Platform.os == OperatingSystemType.windows { root.show-browser(true); }
+        else if action == MenuAction.shortcuts || action == MenuAction.about || action == MenuAction.handbook {
+            root.menu-info = action;
+            root.menu-info-open = true;
+            info-close.focus();
+        }
+    }
+    function close-menu-info() {
+        root.menu-info-open = false;
+        menu-bar.focus-back();
+    }
     private property <SettingsTab> settings-tab: SettingsTab.decks;
     private property <bool> controller-seen;
     function select-settings(tab: SettingsTab) {
@@ -104,15 +193,14 @@ export component AppWindow inherits Window {
             if root.hid-page { root.hid-refresh(); } else if root.dvs-page { root.dvs-refresh(); } else { root.usb-refresh(); }
         }
     }
-    function open-settings() {
+    function open-settings(tab: SettingsTab) {
         root.release-active-hot-cue-key();
         root.layout-changed();
         if root.fx-open { root.fx-tap-cancel(0); root.fx-tap-cancel(1); }
         root.fx-open = false;
         root.sampler-open = false;
-        root.more-open = false;
         root.settings-open = true;
-        root.select-settings(root.settings-tab);
+        root.select-settings(tab);
         settings-frame.focus-back();
     }
     function close-settings() {
@@ -121,7 +209,7 @@ export component AppWindow inherits Window {
         root.audio-device-open = false;
         root.monitor-open = false;
         root.usb-finder-open = false;
-        settings-button.focus();
+        menu-bar.focus-back();
     }
     callback show-remote-display();
     callback show-browser(bool);
@@ -353,7 +441,7 @@ export component AppWindow inherits Window {
     in-out property <string> library-performance;
     pure callback external-drop-target(float, float) -> int;
     external-drop-target(px, py) => {
-        if root.settings-open || !root.audio-enabled || root.audio-device-open || root.monitor-open || root.fx-open || root.sampler-open || root.usb-finder-open {
+        if root.menu-info-open || root.settings-open || !root.audio-enabled || root.audio-device-open || root.monitor-open || root.fx-open || root.sampler-open || root.usb-finder-open {
             return -1;
         }
         if root.view-mode == LayoutMode.Modern {
@@ -877,7 +965,7 @@ export component AppWindow inherits Window {
     callback apply-tempo-comparison();
     callback cancel-tempo-comparison();
     callback toggle-tempo-grid-lock();
-    private property <bool> prepare-visible: root.library-tab == 4 && !root.settings-open
+    private property <bool> prepare-visible: root.library-tab == 4 && !root.settings-open && !root.menu-info-open
         && (root.view-mode == LayoutMode.Classic || root.modern-library-open);
     out property <bool> reference-editor-visible: root.prepare-visible && root.cover-label-editor.open && !root.import-review-open;
     out property <bool> cue-trim-visible: root.prepare-visible && root.cue-trim-open
@@ -975,7 +1063,18 @@ export component AppWindow inherits Window {
     callback add-to-crate(); callback remove-from-crate();
     keyboard-scope := FocusScope {
         width: 100%; height: 100%;
+        for entry in menu-bar.entries : KeyBinding {
+            keys: entry.binding;
+            enabled: !root.shortcuts-blocked && root.menu-available(entry.action)
+                && ((entry.action != MenuAction.load-a && entry.action != MenuAction.load-b) || track-library.tracks-focused);
+            activated => { if !root.menu-key-repeat { root.menu-dispatch(entry.action); } }
+        }
         capture-key-pressed(event) => {
+            root.menu-key-repeat = event.repeat;
+            if root.menu-info-open {
+                if event.text == Key.Escape { root.close-menu-info(); return accept; }
+                return reject;
+            }
             if event.text == Key.Escape && root.samp-preview-open { root.close-sample-browser(); return accept; }
             if event.text == Key.Escape && root.cue-trim-visible { root.close-cue-trim(); root.focus-library-tracks(); return accept; }
             if event.text == Key.Escape && root.chord-pair-open { root.close-chord-pair(); root.focus-library-tracks(); return accept; }
@@ -993,22 +1092,12 @@ export component AppWindow inherits Window {
         }
         focus-lost(reason) => { root.release-active-hot-cue-key(); }
         key-pressed(event) => {
+            if root.menu-info-open { return reject; }
             if root.settings-open {
                 if event.text == Key.Escape { root.close-settings(); return accept; }
                 return reject;
             }
-            if root.more-open && event.text == Key.Escape { root.more-open = false; more-button.focus(); return accept; }
             if root.cover-label-editor.open || track-library.import-text-focused || track-library.diagnosis-text-focused || track-library.gig-text-focused || track-library.local-key-text-focused || track-library.chord-pair-text-focused || root.cue-trim-visible { return reject; }
-            if !event.modifiers.control && !event.modifiers.alt && !event.modifiers.meta && event.modifiers.shift {
-                if event.text == Key.LeftArrow {
-                    if !event.repeat { root.load-library-left(); }
-                    return accept;
-                }
-                if event.text == Key.RightArrow {
-                    if !event.repeat { root.load-library-right(); }
-                    return accept;
-                }
-            }
             if event.modifiers.control || event.modifiers.alt || event.modifiers.meta {
                 return reject;
             }
@@ -1039,41 +1128,24 @@ export component AppWindow inherits Window {
             return accept;
         }
     VerticalLayout {
-        visible: !root.settings-open;
+        visible: !root.settings-open && !root.menu-info-open;
         padding: 8px; spacing: 4px;
         HorizontalLayout {
             height: 32px; spacing: 8px;
             Text { text: "DRDJ PRO"; color: #f1f4fa; font-size: 21px; font-weight: 800; vertical-alignment: center; }
-            LibraryButton {
-                text: "2 DECKS"; active: !root.four-decks;
-                clicked => {
-                    if root.four-decks {
-                        root.four-decks = false;
-                        root.layout-changed();
-                    }
+            menu-bar := AppMenuBar {
+                available(action) => { return root.menu-available(action); }
+                marked(action) => {
+                    return (action == MenuAction.classic && root.view-mode == LayoutMode.Classic)
+                        || (action == MenuAction.modern && root.view-mode == LayoutMode.Modern)
+                        || (action == MenuAction.two-decks && !root.four-decks)
+                        || (action == MenuAction.four-slots && root.four-decks);
                 }
+                opening => { root.release-active-hot-cue-key(); }
+                activate(action) => { root.menu-dispatch(action); }
             }
-            LibraryButton {
-                text: "4 SLOTS"; active: root.four-decks;
-                clicked => {
-                    if !root.four-decks {
-                        root.four-decks = true;
-                        root.layout-changed();
-                    }
-                }
-            }
+            Rectangle { horizontal-stretch: 1; }
             CheckBox { text: "QUANTIZE"; accessible-label: "Global Quantize"; accessible-description: "Enable selected cue and auto-loop quantization on both decks; disabling cancels queued cue triggers and retains deck preferences"; checked <=> root.quantize-enabled; enabled: root.quantize-preferences-ready; toggled => { root.quantize-mode-changed(); } }
-            Rectangle { horizontal-stretch: 1; }
-            more-button := Button { text: "Mehr"; accessible-label: "More actions"; clicked => { root.more-open = !root.more-open; } }
-            settings-button := Button { text: "⚙ Einstellungen"; accessible-label: "Open settings"; clicked => { root.open-settings(); } }
-        }
-
-        if root.more-open : HorizontalLayout {
-            height: 28px; spacing: 6px;
-            Button {text:"WEB";accessible-label:"Open web browser";clicked=>{root.more-open=false;root.show-browser(false);}}
-            Button {text:"Hilfe";accessible-label:"Hilfe öffnen";clicked=>{root.more-open=false;root.show-browser(true);}}
-            Button {text:"REPORTS";accessible-label:"Open crash report manager";clicked=>{root.more-open=false;root.show-crash-reports();}}
-            Rectangle { horizontal-stretch: 1; }
         }
         if root.audio-startup-warning != "" : Rectangle {
             height:28px;background:#6a2e20;
@@ -1618,7 +1690,7 @@ Rectangle {
         y: modern-view.absolute-position.y - root.absolute-position.y;
         width: modern-view.width;
         height: modern-view.height;
-        enabled: !root.settings-open && root.view-mode == LayoutMode.Modern;
+        enabled: !root.settings-open && !root.menu-info-open && root.view-mode == LayoutMode.Modern;
         pure function deck-at(position: Point) -> int {
             return root.external-drop-target((self.absolute-position.x + position.x) / 1px,
                 (self.absolute-position.y + position.y) / 1px);
@@ -1867,5 +1939,42 @@ Rectangle {
             }
         }
         }
+    info-view := Rectangle {
+        visible: root.menu-info-open;
+        background: DjTheme.panel-dark;
+        accessible-role: groupbox;
+        accessible-label: root.menu-info == MenuAction.about ? "Über DrDJ Pro" :
+            root.menu-info == MenuAction.shortcuts ? "Tastenkürzel" : "Handbuch";
+        VerticalLayout {
+            padding: 16px; spacing: 12px;
+            HorizontalLayout {
+                height: 36px; spacing: 12px;
+                Text { text: info-view.accessible-label; color: DjTheme.text-primary; font-size: 21px; horizontal-stretch: 1; }
+                info-close := Button { text: "Zurück zu den Decks"; accessible-label: "Information schließen"; clicked => { root.close-menu-info(); } }
+            }
+            if root.menu-info == MenuAction.shortcuts : ListView {
+                for entry[index] in menu-bar.entries : VerticalLayout {
+                    spacing: 2px;
+                    if index == 0 || entry.group != menu-bar.entries[index - 1].group : Text {
+                        height: 30px; text: entry.group; color: DjTheme.deck-a;
+                        font-size: 15px; font-weight: 700; vertical-alignment: center;
+                    }
+                    HorizontalLayout {
+                        height: 24px;
+                        Text { text: entry.title; color: DjTheme.text-primary; width: 360px; }
+                        Text { text: entry.binding.to-string(); color: DjTheme.text-secondary; }
+                    }
+                }
+            }
+            if root.menu-info == MenuAction.about : Text {
+                text: "DrDJ Pro · Version " + root.app-version; color: DjTheme.text-primary;
+            }
+            if root.menu-info == MenuAction.handbook : Text {
+                text: "Musik importierst du unter Datei. Wähle in der Bibliothek einen Track und lade ihn mit Umschalt+← auf Deck A oder mit Umschalt+→ auf Deck B. Am Deck steuerst du Play, Cue, Pitch und Loops. Unter Einstellungen wählst du den Audioausgang und das Vorhören. Das externe Display öffnest du unter Ansicht.";
+                wrap: word-wrap; color: DjTheme.text-primary;
+            }
+            if root.menu-info != MenuAction.shortcuts : Rectangle { vertical-stretch: 1; }
+        }
+    }
     }
 }

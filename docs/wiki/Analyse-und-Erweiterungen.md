@@ -33,6 +33,6 @@ Für Anwendungen mit **Model Context Protocol (MCP)** kann derselbe Assistent se
 
 ## Webansicht und lokale Hilfe
 
-Unter Windows öffnen **WEB** und **HELP** eigene Fenster. In RC1 stehen beide Schaltflächen direkt in der unteren Leiste, im neueren Entwicklungsstand unter **Mehr**. Dazu benötigt Windows die WebView2-Laufzeit ab Version 102. Unter macOS steht der eingebettete Browser derzeit nicht zur Verfügung.
+Unter Windows öffnen **WEB** und **HELP** eigene Fenster. In RC1 stehen beide Schaltflächen direkt in der unteren Leiste. Auf `main` öffnest du den Browser über **Ansicht → Webbrowser öffnen** und das Handbuch über **Hilfe → Handbuch öffnen**. Dazu benötigt Windows die WebView2-Laufzeit ab Version 102. Unter macOS steht der eingebettete Browser derzeit nicht zur Verfügung.
 
 **HELP** zeigt die mitgelieferte Hilfe auch ohne Internetverbindung. In **WEB** gibst du eine HTTPS-Adresse ein und bestätigst mit **GO** oder der Eingabetaste. **BACK**, **NEXT**, **RELOAD** und **HOME** dienen zur Navigation. Webseitenton wird außerhalb des DJ-Mixers wiedergegeben. Für einen Titel auf Deck A oder B brauchst du eine unterstützte lokale Audiodatei.

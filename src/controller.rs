@@ -16688,7 +16688,7 @@ mod tests {
         engine.load_a(track.path()).unwrap();
         engine.play(DeckId::A);
         ui.show().unwrap();
-        control(&ui, "Open settings").invoke_accessible_default_action();
+        ui.invoke_menu_dispatch(crate::MenuAction::Settings);
         control(&ui, "Settings: Audio").invoke_accessible_default_action();
         let deadline = std::time::Instant::now() + Duration::from_secs(5);
         while c.device_scan.borrow().is_some() {
@@ -17020,7 +17020,7 @@ mod tests {
         }
 
         press(Left);
-        control(&ui, "Open settings").invoke_accessible_default_action();
+        ui.invoke_menu_dispatch(crate::MenuAction::Settings);
         release_at(b, Left);
         assert!(c.pending.borrow().is_none(), "settings opened during drag");
         control(&ui, "Back to decks").invoke_accessible_default_action();
@@ -17445,7 +17445,7 @@ mod tests {
                 Arc::new(|| Ok(vec![])),
             );
             c.restore_library(Ok(db.clone()), vec![]);
-            control(&ui, "Open settings").invoke_accessible_default_action();
+            ui.invoke_menu_dispatch(crate::MenuAction::Settings);
             control(&ui, "Settings: Audio").invoke_accessible_default_action();
             assert!(ui.get_audio_device_scanning());
             assert_eq!(
@@ -21229,7 +21229,7 @@ mod tests {
         assert_eq!(ui.get_status(), "Library import cancelled");
         for (width, height) in [(850.0, 860.0), (1280.0, 860.0)] {
             ui.window().set_size(slint::LogicalSize::new(width, height));
-            control(&ui, "Open settings").invoke_accessible_default_action();
+            ui.invoke_menu_dispatch(crate::MenuAction::Settings);
             control(&ui, "Settings: Audio").invoke_accessible_default_action();
             let output_pair = control(&ui, "Audio output pair");
             assert!(output_pair.size().width > 0. && output_pair.size().height > 0.);
@@ -22875,7 +22875,7 @@ mod tests {
         i_slint_backend_testing::init_no_event_loop();
         let ui = AppWindow::new().unwrap();
         ui.show().unwrap();
-        control(&ui, "Open settings").invoke_accessible_default_action();
+        ui.invoke_menu_dispatch(crate::MenuAction::Settings);
         assert!(!ui.get_virtual_decks_visible());
         assert_eq!(control(&ui, "Deck view").accessible_enabled(), Some(false));
         ui.set_mc4000_connected(true);
@@ -22905,7 +22905,7 @@ mod tests {
             let status = control(&ui, "Application status");
             assert!(status.absolute_position().y + status.size().height <= height + 1.);
         }
-        control(&ui, "Open settings").invoke_accessible_default_action();
+        ui.invoke_menu_dispatch(crate::MenuAction::Settings);
         control(&ui, "Deck view").mock_single_click(slint::platform::PointerEventButton::Left);
         ui.window()
             .dispatch_event(slint::platform::WindowEvent::KeyPressed {
@@ -22929,7 +22929,7 @@ mod tests {
             0
         );
         control(&ui, "DECK A waveform overview");
-        control(&ui, "Open settings").invoke_accessible_default_action();
+        ui.invoke_menu_dispatch(crate::MenuAction::Settings);
         control(&ui, "Deck view").mock_single_click(slint::platform::PointerEventButton::Left);
         ui.window()
             .dispatch_event(slint::platform::WindowEvent::KeyPressed {

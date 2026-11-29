@@ -15,6 +15,171 @@ fn click(ui: &impl i_slint_backend_testing::ElementRoot, label: &str) {
     controls[0].invoke_accessible_default_action();
 }
 
+fn chord(
+    ui: &AppWindow,
+    modifiers: &[slint::platform::Key],
+    text: impl Into<slint::SharedString>,
+    repeat: bool,
+) {
+    use slint::platform::WindowEvent;
+    let text = text.into();
+    for modifier in modifiers {
+        ui.window().dispatch_event(WindowEvent::KeyPressed {
+            text: (*modifier).into(),
+        });
+    }
+    ui.window()
+        .dispatch_event(WindowEvent::KeyPressed { text: text.clone() });
+    if repeat {
+        ui.window()
+            .dispatch_event(WindowEvent::KeyPressRepeated { text: text.clone() });
+    }
+    ui.window()
+        .dispatch_event(WindowEvent::KeyReleased { text });
+    for modifier in modifiers.iter().rev() {
+        ui.window().dispatch_event(WindowEvent::KeyReleased {
+            text: (*modifier).into(),
+        });
+    }
+}
+
+fn tap_key(ui: &AppWindow, key: slint::platform::Key) {
+    chord(ui, &[], key, false);
+}
+
+#[test]
+fn six_menus_and_quantize_fit_the_header_in_both_layouts() {
+    use slint::platform::{Key, PointerEventButton};
+
+    i_slint_backend_testing::init_no_event_loop();
+    for mode in [LayoutMode::Classic, LayoutMode::Modern] {
+        let ui = AppWindow::new().unwrap();
+        ui.set_audio_enabled(true);
+        ui.set_quantize_preferences_ready(true);
+        ui.set_view_mode(mode);
+        let imports = Rc::new(Cell::new(0));
+        let observed = imports.clone();
+        ui.on_import_library(move || observed.set(observed.get() + 1));
+        ui.show().unwrap();
+
+        let find = |label: &str| {
+            ElementHandle::find_by_accessible_label(&ui, label)
+                .next()
+                .unwrap_or_else(|| panic!("missing {label}"))
+        };
+        for width in [850., 1280.] {
+            ui.window().set_size(slint::LogicalSize::new(width, 860.));
+            let quantize = find("Global Quantize");
+            let quantize_center = quantize.absolute_position().y + quantize.size().height / 2.;
+            let mut previous_right = 0.;
+            for label in [
+                "Datei",
+                "Bibliothek",
+                "Set",
+                "Ansicht",
+                "Einstellungen",
+                "Hilfe",
+                "Global Quantize",
+            ] {
+                let element = find(label);
+                let position = element.absolute_position();
+                let size = element.size();
+                assert!(size.width > 0. && size.height > 0., "{label}");
+                assert!(
+                    position.x >= previous_right - 0.5,
+                    "{label} overlaps at {width}"
+                );
+                assert!(
+                    position.y <= quantize_center && quantize_center <= position.y + size.height,
+                    "{label} is outside header"
+                );
+                previous_right = position.x + size.width;
+            }
+            assert!(previous_right <= width + 0.5);
+
+            let before = ui.get_quantize_enabled();
+            quantize.mock_single_click(PointerEventButton::Left);
+            assert_ne!(ui.get_quantize_enabled(), before);
+            let before = imports.get();
+            find("Datei").mock_single_click(PointerEventButton::Left);
+            tap_key(&ui, Key::Escape);
+            assert_eq!(imports.get(), before);
+            find("Datei").mock_single_click(PointerEventButton::Left);
+            tap_key(&ui, Key::DownArrow);
+            tap_key(&ui, Key::Return);
+            assert_eq!(imports.get(), before + 1);
+        }
+    }
+}
+
+#[test]
+fn menu_shortcut_dispatches_once_and_leaves_focused_search_alone() {
+    use slint::platform::{Key, PointerEventButton, WindowEvent};
+
+    i_slint_backend_testing::init_no_event_loop();
+    let ui = AppWindow::new().unwrap();
+    ui.set_audio_enabled(true);
+    let imports = Rc::new(Cell::new(0));
+    let observed = imports.clone();
+    ui.on_import_library(move || observed.set(observed.get() + 1));
+    ui.window().set_size(slint::LogicalSize::new(1280., 860.));
+    ui.show().unwrap();
+    ui.window()
+        .dispatch_event(WindowEvent::WindowActiveChanged(true));
+    ui.invoke_focus_library_tracks();
+
+    chord(&ui, &[Key::Control], "o", true);
+    assert_eq!(imports.get(), 1);
+    ElementHandle::find_by_accessible_label(&ui, "Library search")
+        .next()
+        .unwrap()
+        .mock_single_click(PointerEventButton::Left);
+    assert!(ui.get_controller_search_focused());
+    chord(&ui, &[Key::Control], "o", false);
+    assert_eq!(imports.get(), 1);
+    chord(&ui, &[], "x", false);
+    assert!(ui.get_library_query().ends_with('x'));
+}
+
+#[test]
+fn library_menu_shortcuts_respect_each_playing_deck_and_allow_prep() {
+    use slint::platform::{Key, WindowEvent};
+
+    i_slint_backend_testing::init_no_event_loop();
+    let ui = AppWindow::new().unwrap();
+    ui.set_audio_enabled(true);
+    ui.set_selected_track(42);
+    ui.set_left_loaded(true);
+    ui.set_left_playing(true);
+    let loads = Rc::new(Cell::new((0, 0)));
+    let a = loads.clone();
+    ui.on_load_library_left(move || a.set((a.get().0 + 1, a.get().1)));
+    let b = loads.clone();
+    ui.on_load_library_right(move || b.set((b.get().0, b.get().1 + 1)));
+    let additions = Rc::new(Cell::new(0));
+    let count = additions.clone();
+    ui.on_prep_action(move |action| {
+        assert_eq!(action, 0);
+        count.set(count.get() + 1);
+    });
+    ui.show().unwrap();
+    ui.window()
+        .dispatch_event(WindowEvent::WindowActiveChanged(true));
+    ui.invoke_focus_library_tracks();
+    chord(&ui, &[Key::Shift], Key::LeftArrow, false);
+    chord(&ui, &[Key::Shift], Key::RightArrow, true);
+    assert_eq!(loads.get(), (0, 1));
+    ui.set_library_busy(true);
+    chord(&ui, &[Key::Shift], Key::RightArrow, false);
+    assert_eq!(loads.get(), (0, 1));
+    ui.set_library_busy(false);
+    ui.set_right_loaded(true);
+    ui.set_right_playing(true);
+    chord(&ui, &[Key::Control], "p", false);
+    assert_eq!(additions.get(), 1);
+    assert!(ui.get_left_playing() && ui.get_right_playing());
+}
+
 #[test]
 fn preparation_tools_are_reachable_in_both_layouts() {
     i_slint_backend_testing::init_no_event_loop();
@@ -1108,7 +1273,7 @@ fn prepare_tempo_comparison_exposes_variants_and_protects_the_grid_in_both_layou
 }
 
 #[test]
-fn prepare_tempo_comparison_cancels_when_the_user_leaves_the_preview() {
+fn prepare_previews_close_when_the_user_leaves_the_workspace() {
     i_slint_backend_testing::init_no_event_loop();
     let ui = AppWindow::new().unwrap();
     ui.set_audio_enabled(true);
@@ -1121,7 +1286,7 @@ fn prepare_tempo_comparison_cancels_when_the_user_leaves_the_preview() {
         observed.set(observed.get() + 1);
         weak.unwrap().set_tempo_comparison(Default::default());
     });
-    for exit in 0..5 {
+    for exit in 0..6 {
         ui.set_library_tab(4);
         ui.set_selected_track(1);
         ui.set_modern_library_open(true);
@@ -1136,12 +1301,29 @@ fn prepare_tempo_comparison_cancels_when_the_user_leaves_the_preview() {
             1 => ui.set_library_tab(0),
             2 => ui.set_modern_library_open(false),
             3 => ui.set_selected_track(2),
-            _ => click(&ui, "Open settings"),
+            4 => ui.invoke_menu_dispatch(MenuAction::Shortcuts),
+            _ => ui.invoke_menu_dispatch(MenuAction::Settings),
         }
         slint::platform::update_timers_and_animations();
         assert_eq!(cancellations.get(), exit + 1);
         assert!(!ui.get_tempo_comparison().open);
+        if exit == 4 {
+            click(&ui, "Information schließen");
+        }
     }
+    click(&ui, "Back to decks");
+    let weak = ui.as_weak();
+    ui.on_close_cue_trim(move || weak.unwrap().set_cue_trim_open(false));
+    ui.set_cue_trim_track(1);
+    ui.set_cue_trim_open(true);
+    slint::platform::update_timers_and_animations();
+    assert!(ui.get_cue_trim_visible());
+    ui.invoke_menu_dispatch(MenuAction::About);
+    slint::platform::update_timers_and_animations();
+    assert!(
+        !ui.get_cue_trim_open(),
+        "About must close the active preview"
+    );
 }
 
 #[test]
@@ -1175,7 +1357,7 @@ fn settings_routes_preserve_playback_and_keep_live_shortcuts_out_of_setup() {
             .unwrap()
             .absolute_position();
         assert_eq!(ui.invoke_external_drop_target(dest.x + 2., dest.y + 2.), 1);
-        click(&ui, "Open settings");
+        ui.invoke_menu_dispatch(MenuAction::Settings);
         click(&ui, "Settings: Decks");
         let loops = ElementHandle::find_by_accessible_label(&ui, "Deck A snap loops in settings")
             .next()
@@ -1216,13 +1398,20 @@ fn settings_routes_preserve_playback_and_keep_live_shortcuts_out_of_setup() {
         assert_eq!(ui.invoke_external_drop_target(dest.x + 2., dest.y + 2.), 1);
         assert!(ui.get_left_playing());
         assert_eq!(ui.get_selected_track(), 9);
-        click(&ui, "More actions");
-        click(&ui, "Hilfe öffnen");
-        assert!(ElementHandle::find_by_accessible_label(&ui, "Hilfe öffnen")
-            .next()
-            .is_none());
+        click(&ui, "Hilfe");
+        tap_key(&ui, Key::DownArrow);
+        tap_key(&ui, Key::Return);
+        if !cfg!(target_os = "windows") {
+            assert!(ElementHandle::find_by_accessible_label(&ui, "Handbuch")
+                .next()
+                .is_some());
+            click(&ui, "Information schließen");
+        }
     }
-    assert_eq!(help_requests.get(), 2);
+    assert_eq!(
+        help_requests.get(),
+        if cfg!(target_os = "windows") { 2 } else { 0 }
+    );
     ui.set_library_tab(1);
     click(&ui, "Open iTunes Music XML library");
     assert!(imported.get());
@@ -1255,8 +1444,8 @@ fn layout_modes_preserve_deck_and_library_state_and_route_independently() {
     ui.on_toggle_right(move || count.set(count.get() + 1));
     ui.show().unwrap();
     for _ in 0..3 {
-        for (label, slots) in [("4 SLOTS", 4), ("2 DECKS", 2)] {
-            click(&ui, label);
+        for (key, slots) in [("4", 4), ("2", 2)] {
+            chord(&ui, &[slint::platform::Key::Alt], key, false);
             assert_eq!(ui.get_visible_layout_slots(), slots);
             assert_eq!(ui.get_supported_audio_deck_count(), 2);
             assert_eq!(ui.get_left_position(), 23.5);
@@ -1377,7 +1566,8 @@ fn unsupported_slots_have_no_transport_routes_and_editors_stay_reachable() {
             .next()
             .is_some()
     );
-    click(&ui, "2 DECKS");
+    ui.invoke_menu_dispatch(MenuAction::TwoDecks);
+    assert_eq!(ui.get_visible_layout_slots(), 2);
     assert!(ui.get_left_cue_editing());
     assert!(
         ElementHandle::find_by_accessible_label(&ui, "DECK A cue name")

@@ -1,5 +1,10 @@
 fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
+        // Nested Slint window constructors exceed the default 1 MiB main stack
+        // even in optimized builds.
+        if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
+            println!("cargo:rustc-link-arg-bin=drdjpro-ui-spike=/STACK:4194304");
+        }
         const ICON: &str = "res/branding/dr-dj-pro.ico";
         println!("cargo:rerun-if-changed={ICON}");
         winresource::WindowsResource::new()

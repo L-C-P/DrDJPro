@@ -220,6 +220,14 @@ fn main() -> Result<(), slint::PlatformError> {
         .backend_name("winit".into())
         .select()?;
     let ui = AppWindow::new()?;
+    ui.set_app_version(env!("CARGO_PKG_VERSION").into());
+    let weak = ui.as_weak();
+    ui.on_quit_requested(move || {
+        if let Some(ui) = weak.upgrade() {
+            ui.window()
+                .dispatch_event(slint::platform::WindowEvent::CloseRequested);
+        }
+    });
     ui.set_audio_enabled(audio_engine.is_some());
     ui.set_audio_startup_warning(startup_audio_warning.into());
     let performance = if performance_output.is_some() {

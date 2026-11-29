@@ -1,6 +1,6 @@
 # KI-Anbieter einrichten
 
-Öffne in Classic oder Modern über das Zahnrad die **Einstellungen** und wähle **KI**. Bei einer neuen Installation sind alle drei KI-Funktionen ausgeschaltet. Du kannst deine Decks und die Library sofort wie gewohnt benutzen.
+Öffne in Classic oder Modern **Einstellungen → Analyse-Einstellungen…**. Bei einer neuen Installation sind alle drei KI-Funktionen ausgeschaltet. Du kannst deine Decks und die Library sofort wie gewohnt benutzen.
 
 ## Einen Anbieter verbinden
 
@@ -15,7 +15,7 @@ Im Anbieterformular kannst du Modelle vom Server abrufen oder eine Modellkennung
 ## Mit einem Track arbeiten
 
 1. Markiere einen Track in der Library.
-2. Öffne **Einstellungen → KI** und wähle unter den Funktionen **Assistent**, **Embeddings** oder **Erklärungen**.
+2. Öffne **Einstellungen → Analyse-Einstellungen…** und wähle unter den Funktionen **Assistent**, **Embeddings** oder **Erklärungen**.
 3. Wähle den Anbieter und das Modell. Bei einem Cloud-Anbieter zeigt die App die Datenklasse an und fragt nach deiner Freigabe für diese Zuordnung.
 4. Klicke auf **Zuordnen** und anschließend auf **Für gewählten Titel ausführen**. Du erhältst einen Vorschlag zum ausgewählten Track oder die Dimension des erzeugten Vektors. Streaming-fähige Modelle können Text schon während der Antwort anzeigen.
 

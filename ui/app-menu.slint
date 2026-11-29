@@ -1,0 +1,171 @@
+import { Button } from "std-widgets.slint";
+
+export enum MenuAction {
+    import-files, import-folder, itunes, quit,
+    new-crate, smart-crate, analyze, relocate, load-a, load-b, prep,
+    plan, arrange, timeline, package,
+    classic, modern, two-decks, four-slots, remote, web,
+    settings, audio, headphones, controller, analysis-settings,
+    handbook, shortcuts, reports, about
+}
+
+export struct AppMenuEntry {
+    action: MenuAction,
+    title: string,
+    binding: keys,
+    group: string,
+}
+
+component MenuHeading inherits ContextMenuArea {
+    in property <int> start;
+    in property <int> count;
+    in property <[AppMenuEntry]> commands;
+    in property <string> title;
+    pure callback available(action: MenuAction) -> bool;
+    pure callback marked(action: MenuAction) -> bool;
+    callback activate(action: MenuAction);
+    callback opening();
+
+    // Win32 reserves a tab for the right-aligned accelerator column.
+    private property <string> shortcut-separator: Platform.os == OperatingSystemType.windows ? "\u{9}" : "   ";
+
+    Menu {
+        for offset in root.count : MenuItem {
+            title: (root.marked(root.commands[root.start + offset].action) ? "✓ " : "") +
+                  root.commands[root.start + offset].title + root.shortcut-separator +
+                  root.commands[root.start + offset].binding.to-string();
+            enabled: root.available(root.commands[root.start + offset].action);
+            activated => {
+                if root.available(root.commands[root.start + offset].action) {
+                    root.activate(root.commands[root.start + offset].action);
+                }
+            }
+        }
+    }
+
+    button := Button {
+        width: parent.width; height: parent.height;
+        text: root.title;
+        accessible-label: root.title;
+        clicked => {
+            root.opening();
+            root.show({x: 0px, y: root.height});
+        }
+    }
+
+    public function focus-back() {
+        button.focus();
+    }
+}
+
+export component AppMenuBar inherits HorizontalLayout {
+    spacing: 2px;
+    horizontal-stretch: 0;
+    out property <[AppMenuEntry]> entries: [
+        { group: "Datei", title: "Musikdateien importieren…", binding: @keys(Control + O), action: MenuAction.import-files },
+        { group: "Datei", title: "Musikordner importieren…", binding: @keys(Control + Shift + O), action: MenuAction.import-folder },
+        { group: "Datei", title: "iTunes-Mediathek öffnen…", binding: @keys(Alt + Shift + I), action: MenuAction.itunes },
+        { group: "Datei", title: "Beenden", binding: @keys(Control + Q), action: MenuAction.quit },
+        { group: "Bibliothek", title: "Crate erstellen…", binding: @keys(Control + N), action: MenuAction.new-crate },
+        { group: "Bibliothek", title: "Smart Crate erstellen…", binding: @keys(Control + Shift + N), action: MenuAction.smart-crate },
+        { group: "Bibliothek", title: "Bibliothek analysieren", binding: @keys(Control + Shift + A), action: MenuAction.analyze },
+        { group: "Bibliothek", title: "Fehlende Datei suchen…", binding: @keys(Control + Shift + R), action: MenuAction.relocate },
+        { group: "Bibliothek", title: "Auf Deck A laden", binding: @keys(Shift + LeftArrow), action: MenuAction.load-a },
+        { group: "Bibliothek", title: "Auf Deck B laden", binding: @keys(Shift + RightArrow), action: MenuAction.load-b },
+        { group: "Bibliothek", title: "Zur Vorbereitungsliste hinzufügen", binding: @keys(Control + P), action: MenuAction.prep },
+        { group: "Set", title: "Set planen…", binding: @keys(Control + Shift + P), action: MenuAction.plan },
+        { group: "Set", title: "Setliste zusammenstellen…", binding: @keys(Alt + Shift + A), action: MenuAction.arrange },
+        { group: "Set", title: "Set-Timeline öffnen…", binding: @keys(Control + T), action: MenuAction.timeline },
+        { group: "Set", title: "Portables Set exportieren…", binding: @keys(Control + Shift + E), action: MenuAction.package },
+        { group: "Ansicht", title: "Classic", binding: @keys(Control + "1"), action: MenuAction.classic },
+        { group: "Ansicht", title: "Modern", binding: @keys(Control + "2"), action: MenuAction.modern },
+        { group: "Ansicht", title: "2 Decks", binding: @keys(Alt + "2"), action: MenuAction.two-decks },
+        { group: "Ansicht", title: "4 Slots", binding: @keys(Alt + "4"), action: MenuAction.four-slots },
+        { group: "Ansicht", title: "Externes Display öffnen", binding: @keys(Alt + Shift + D), action: MenuAction.remote },
+        { group: "Ansicht", title: "Webbrowser öffnen", binding: @keys(Alt + Shift + W), action: MenuAction.web },
+        { group: "Einstellungen", title: "Alle Einstellungen…", binding: @keys(Control + ","), action: MenuAction.settings },
+        { group: "Einstellungen", title: "Audioausgang…", binding: @keys(Alt + Shift + O), action: MenuAction.audio },
+        { group: "Einstellungen", title: "Kopfhörer und Vorhören…", binding: @keys(Alt + Shift + H), action: MenuAction.headphones },
+        { group: "Einstellungen", title: "MIDI-Controller…", binding: @keys(Alt + Shift + C), action: MenuAction.controller },
+        { group: "Einstellungen", title: "Analyse-Einstellungen…", binding: @keys(Alt + Shift + K), action: MenuAction.analysis-settings },
+        { group: "Hilfe", title: "Handbuch öffnen", binding: @keys(F1), action: MenuAction.handbook },
+        { group: "Hilfe", title: "Tastenkürzel anzeigen", binding: @keys(Control + F1), action: MenuAction.shortcuts },
+        { group: "Hilfe", title: "Fehlerberichte…", binding: @keys(Alt + Shift + R), action: MenuAction.reports },
+        { group: "Hilfe", title: "Über DrDJ Pro", binding: @keys(Shift + F1), action: MenuAction.about }
+    ];
+    pure callback available(action: MenuAction) -> bool;
+    pure callback marked(action: MenuAction) -> bool;
+    callback activate(action: MenuAction);
+    callback opening();
+
+    MenuHeading {
+        title: "Datei";
+        start: 0;
+        count: 4;
+        commands: root.entries;
+        available(action) => { return root.available(action); }
+        marked(action) => { return root.marked(action); }
+        activate(action) => { root.activate(action); }
+        opening => { root.opening(); }
+        width: 56px;
+    }
+    MenuHeading {
+        title: "Bibliothek";
+        start: 4;
+        count: 7;
+        commands: root.entries;
+        available(action) => { return root.available(action); }
+        marked(action) => { return root.marked(action); }
+        activate(action) => { root.activate(action); }
+        opening => { root.opening(); }
+        width: 80px;
+    }
+    MenuHeading {
+        title: "Set";
+        start: 11;
+        count: 4;
+        commands: root.entries;
+        available(action) => { return root.available(action); }
+        marked(action) => { return root.marked(action); }
+        activate(action) => { root.activate(action); }
+        opening => { root.opening(); }
+        width: 47px;
+    }
+    MenuHeading {
+        title: "Ansicht";
+        start: 15;
+        count: 6;
+        commands: root.entries;
+        available(action) => { return root.available(action); }
+        marked(action) => { return root.marked(action); }
+        activate(action) => { root.activate(action); }
+        opening => { root.opening(); }
+        width: 72px;
+    }
+    settings-heading := MenuHeading {
+        title: "Einstellungen";
+        start: 21;
+        count: 5;
+        commands: root.entries;
+        available(action) => { return root.available(action); }
+        marked(action) => { return root.marked(action); }
+        activate(action) => { root.activate(action); }
+        opening => { root.opening(); }
+        width: 109px;
+    }
+    MenuHeading {
+        title: "Hilfe";
+        start: 26;
+        count: 4;
+        commands: root.entries;
+        available(action) => { return root.available(action); }
+        marked(action) => { return root.marked(action); }
+        activate(action) => { root.activate(action); }
+        opening => { root.opening(); }
+        width: 53px;
+    }
+
+    public function focus-back() {
+        settings-heading.focus-back();
+    }
+}

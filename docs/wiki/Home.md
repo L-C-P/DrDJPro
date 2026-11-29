@@ -16,6 +16,6 @@
 | ein Audio- oder Library-Problem eingrenzen oder einen Fehler melden | [Hilfe und Diagnose](Hilfe-und-Diagnose.md) |
 | das Projekt mit Logo, Kurzbeschreibung und Downloadlink vorstellen | [Pressekit](Pressekit.md) |
 
-Dieses Handbuch gilt für die Desktop-Vorschau **0.1.0 RC1** und beschreibt zusätzlich die Einstellungen auf **main**. Siehst du die Direktknöpfe **AUDIO** und **REPORTS**, folge den Wegen für RC1. Siehst du das Zahnrad und **Mehr**, folge den Wegen für main. Schaltflächen sind mit ihrer Beschriftung in der App angegeben.
+Dieses Handbuch gilt für die Desktop-Vorschau **0.1.0 RC1** und beschreibt zusätzlich die Einstellungen auf **main**. Siehst du die Direktknöpfe **AUDIO** und **REPORTS**, folge den Wegen für RC1. Siehst du die Menüleiste mit **Datei**, **Bibliothek**, **Set**, **Ansicht**, **Einstellungen** und **Hilfe**, folge den Wegen für main. Schaltflächen sind mit ihrer Beschriftung in der App angegeben.
 
 [Downloads für alle Plattformen](https://github.com/yovannyr/DrDJPro/releases) · [Projekt auf GitHub](https://github.com/yovannyr/DrDJPro)

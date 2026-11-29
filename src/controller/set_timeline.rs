@@ -269,19 +269,7 @@ impl State {
     }
 }
 impl AudioController {
-    pub(super) fn wire_timeline_entry(self: &Rc<Self>, planning: &crate::SetPlanningWindow) {
-        let weak = Rc::downgrade(self);
-        planning.on_open_project(move || {
-            if let Some(c) = weak.upgrade() {
-                if let Err(e) = c.open_timeline() {
-                    if let Some(ui) = c.ui.upgrade() {
-                        ui.set_status(e.into());
-                    }
-                }
-            }
-        });
-    }
-    fn open_timeline(self: &Rc<Self>) -> Result<(), String> {
+    pub(super) fn open_timeline(self: &Rc<Self>) -> Result<(), String> {
         if let Some(v) = &self.timeline.borrow().view {
             return v.show().map_err(|e| e.to_string());
         }

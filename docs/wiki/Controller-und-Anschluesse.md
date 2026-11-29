@@ -4,15 +4,15 @@ Für das Abspielen genügt ein Stereoausgang. Möchtest du einen Titel im Kopfh�
 
 ## Wo finde ich die Einstellungen?
 
-| Aufgabe | Aktueller Entwicklungsstand mit Zahnrad | Desktop Preview RC1 |
+| Aufgabe | Aktueller Entwicklungsstand auf `main` | Desktop Preview RC1 |
 | --- | --- | --- |
-| Audiogerät oder Master-Ausgangspaar wechseln | Zahnrad rechts oben → **Audio** | **AUDIO** in der Mixerleiste, Ausgangspaar oben neben dem Programmnamen |
-| Vorhören und Split Cue einrichten | **MON** in der Mixerleiste oder Zahnrad → **Mixer** | **MON** in der Mixerleiste |
-| MC4000 neu verbinden | Zahnrad → **Controller → RECONNECT MIDI** | **RECONNECT MIDI** in der unteren Leiste |
-| USB-Geräte ansehen oder HID-Profil öffnen | Zahnrad → **Controller** | **USB / HID** in der unteren Leiste |
-| Separates Display und Standard-MIDI-Pads öffnen | Zahnrad → **Library & Ansicht → REMOTE** | **REMOTE** in der unteren Leiste |
+| Audiogerät oder Master-Ausgangspaar wechseln | **Einstellungen → Audioausgang…** | **AUDIO** in der Mixerleiste, Ausgangspaar oben neben dem Programmnamen |
+| Vorhören und Split Cue einrichten | **MON** in der Mixerleiste oder **Einstellungen → Kopfhörer und Vorhören…** | **MON** in der Mixerleiste |
+| MC4000 neu verbinden | **Einstellungen → MIDI-Controller… → RECONNECT MIDI** | **RECONNECT MIDI** in der unteren Leiste |
+| USB-Geräte ansehen oder HID-Profil öffnen | **Einstellungen → MIDI-Controller…** | **USB / HID** in der unteren Leiste |
+| Separates Display und Standard-MIDI-Pads öffnen | **Ansicht → Externes Display öffnen** | **REMOTE** in der unteren Leiste |
 
-Die Zahnrad-Navigation gilt für **Classic** und **Modern**. Mit `Esc` oder **Zurück zu den Decks** schließt du sie. In RC1 sind die oben genannten Direktzugriffe in beiden Layouts verfügbar.
+Die Menüleiste gibt es in **Classic** und **Modern**. Mit `Esc` oder **Zurück zu den Decks** schließt du die Einstellungen. In RC1 sind die oben genannten Direktzugriffe in beiden Layouts verfügbar.
 
 ## Master und Kopfhörer anschließen
 

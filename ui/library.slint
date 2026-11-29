@@ -214,6 +214,7 @@ export component TrackLibrary inherits Rectangle {
     in property <int> prep-queue-count;
     callback prep-action(int);
     out property <bool> search-focused: search-input.has-focus;
+    out property <bool> tracks-focused: nav.has-focus;
     callback focus-tracks();
     focus-tracks => { nav.focus(); }
     callback reveal-row(int);

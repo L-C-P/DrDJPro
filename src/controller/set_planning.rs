@@ -116,17 +116,28 @@ fn row_model(rows: impl Iterator<Item = String>) -> ModelRc<slint::SharedString>
 }
 impl AudioController {
     pub(super) fn wire_set_planning(self: &Rc<Self>, ui: &AppWindow) {
+        ui.on_open_set_planning(self.planning_window_action(Self::open_set_planning));
+        ui.on_open_timeline(self.planning_window_action(Self::open_timeline));
+        ui.on_open_package(self.planning_window_action(Self::open_package));
+    }
+
+    fn planning_window_action(
+        self: &Rc<Self>,
+        open: fn(&Rc<Self>) -> Result<(), String>,
+    ) -> impl Fn() + 'static {
         let weak = Rc::downgrade(self);
-        ui.on_open_set_planning(move || {
-            if let Some(c) = weak.upgrade() {
-                if let Err(e) = c.open_set_planning() {
-                    if let Some(ui) = c.ui.upgrade() {
-                        ui.set_status(e.into());
-                    }
+        move || {
+            let Some(controller) = weak.upgrade() else {
+                return;
+            };
+            if let Err(error) = open(&controller) {
+                if let Some(ui) = controller.ui.upgrade() {
+                    ui.set_status(error.into());
                 }
             }
-        });
+        }
     }
+
     fn open_set_planning(self: &Rc<Self>) -> Result<(), String> {
         if let Some(s) = &self.set_planning.borrow().session {
             return s.view.show().map_err(|e| e.to_string());
@@ -142,16 +153,7 @@ impl AudioController {
                 }
             }
         });
-        let weak = Rc::downgrade(self);
-        view.on_open_package(move || {
-            if let Some(c) = weak.upgrade() {
-                if let Err(e) = c.open_package() {
-                    if let Some(ui) = c.ui.upgrade() {
-                        ui.set_status(e.into());
-                    }
-                }
-            }
-        });
+        view.on_open_package(self.planning_window_action(Self::open_package));
         let weak = Rc::downgrade(self);
         view.on_open_passages(move || {
             if let Some(c) = weak.upgrade() {
@@ -173,7 +175,7 @@ impl AudioController {
             }
         });
         self.wire_bridges(&view);
-        self.wire_timeline_entry(&view);
+        view.on_open_project(self.planning_window_action(Self::open_timeline));
         let weak = Rc::downgrade(self);
         view.on_set_anchor(move || {
             if let Some(c) = weak.upgrade() {
