@@ -18,7 +18,7 @@
 
 ## Vorschläge für den markierten Titel
 
-1. Markiere einen Track in der Library.
+1. Markiere einen Track in der Bibliothek.
 2. Öffne Einstellungen → Analyse-Einstellungen… und wähle unter den Funktionen Assistent, Embeddings oder Erklärungen.
 3. Wähle den Anbieter und das Modell. Bei einem Cloud-Anbieter zeigt die App die Datenklasse an und fragt nach deiner Freigabe für diese Zuordnung.
 4. Klicke auf Zuordnen und anschließend auf Für gewählten Titel ausführen. Du erhältst einen Vorschlag zum ausgewählten Track oder die Dimension des erzeugten Vektors. Streaming-fähige Modelle können Text schon während der Antwort anzeigen.

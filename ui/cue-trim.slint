@@ -1,3 +1,4 @@
+import { MessageText } from "message-text.slint";
 import { ComboBox, LineEdit } from "std-widgets.slint";
 import { LibraryButton } from "controls.slint";
 import { DjTheme } from "theme.slint";
@@ -32,7 +33,7 @@ export component CueTrimPanel inherits Rectangle {
         position-input.text = root.position-seconds;
         if root.visible { slot-choice.focus(); }
     }
-    accessible-role: groupbox; accessible-label: "Cue trim";
+    accessible-role: groupbox; accessible-label: @tr("Cue trim");
     background: DjTheme.panel-dark;
     min-height: root.visible ? 107px : 0px;
     preferred-height: root.visible ? 115px : 0px;
@@ -41,53 +42,53 @@ export component CueTrimPanel inherits Rectangle {
         padding: 4px; spacing: 3px;
         HorizontalLayout {
             spacing: 5px;
-            Text { text: "Cue trim"; color: DjTheme.text-primary; vertical-alignment: center; }
+            Text { text: @tr("Cue trim"); color: DjTheme.text-primary; vertical-alignment: center; }
             slot-choice := ComboBox {
                 model: root.slots; current-index: root.slot;
-                accessible-label: "Hot cue to edit";
+                accessible-label: @tr("Hot cue to edit");
                 enabled: !root.busy && root.slots.length > 0;
                 selected => { root.select-slot(self.current-index); }
             }
             Rectangle { horizontal-stretch: 1; }
-            LibraryButton { text: "Save cue"; accessible-label: "Save edited cue position"; enabled: root.ready; clicked => { root.save(); } }
-            LibraryButton { text: "Cancel"; accessible-label: "Discard cue trim"; clicked => { root.close(); } }
+            LibraryButton { text: @tr("Save cue"); accessible-label: @tr("Save edited cue position"); enabled: root.ready; clicked => { root.save(); } }
+            LibraryButton { text: @tr("Cancel"); accessible-label: @tr("Discard cue trim"); clicked => { root.close(); } }
         }
         HorizontalLayout {
             spacing: 3px;
-            Text { text: "Reference"; color: DjTheme.text-primary; vertical-alignment: center; }
-            LibraryButton { text: "Free"; active: root.reference == -2; enabled: root.ready; clicked => { root.select-reference(-2); } }
-            LibraryButton { text: "Beatgrid"; active: root.reference == -1; enabled: root.ready; clicked => { root.select-reference(-1); } }
+            Text { text: @tr("Reference"); color: DjTheme.text-primary; vertical-alignment: center; }
+            LibraryButton { text: @tr("Free"); active: root.reference == -2; enabled: root.ready; clicked => { root.select-reference(-2); } }
+            LibraryButton { text: @tr("Beatgrid"); active: root.reference == -1; enabled: root.ready; clicked => { root.select-reference(-1); } }
             for label[i] in root.slots : LibraryButton {
                 text: "" + (i + 1); active: root.reference == i; enabled: root.ready && i != root.slot;
-                accessible-label: "Use cue " + (i + 1) + " as reference"; accessible-description: label;
+                accessible-label: @tr("Use cue ") + (i + 1) + @tr(" as reference"); accessible-description: label;
                 clicked => { root.select-reference(i); }
             }
             if root.suggested >= 0 && root.suggested < root.slots.length && root.suggested != root.slot : LibraryButton {
-                text: "Suggested: " + (root.suggested + 1);
-                accessible-label: "Use suggested cue " + (root.suggested + 1) + " as reference";
+                text: @tr("Suggested: ") + (root.suggested + 1);
+                accessible-label: @tr("Use suggested cue ") + (root.suggested + 1) + @tr(" as reference");
                 enabled: root.ready; clicked => { root.select-reference(root.suggested); }
             }
             Rectangle { horizontal-stretch: 1; }
         }
         HorizontalLayout {
             spacing: 4px;
-            Text { text: "Position (s)"; color: DjTheme.text-primary; vertical-alignment: center; }
+            Text { text: @tr("Position (s)"); color: DjTheme.text-primary; vertical-alignment: center; }
             position-input := LineEdit {
-                width: 85px; height: 23px; accessible-label: "Cue position in seconds";
+                width: 85px; height: 23px; accessible-label: @tr("Cue position in seconds");
                 enabled: root.has-slot && !root.busy;
                 accepted => { root.apply-position(); }
             }
-            LibraryButton { text: "Set"; accessible-label: "Apply entered position to draft"; enabled: root.has-slot && !root.busy && root.edited-position; clicked => { root.apply-position(); } }
-            LibraryButton { text: root.reference == -2 ? "−1 frame" : "−¼ beat"; accessible-label: root.reference == -2 ? "Move one frame earlier" : "Move one quarter beat earlier"; enabled: root.ready; clicked => { root.move-step(-1); } }
-            LibraryButton { text: root.reference == -2 ? "+1 frame" : "+¼ beat"; accessible-label: root.reference == -2 ? "Move one frame later" : "Move one quarter beat later"; enabled: root.ready; clicked => { root.move-step(1); } }
-            LibraryButton { text: "PFL"; accessible-label: "Audition from edited cue in headphones"; enabled: root.ready && root.route; clicked => { root.audition(); } }
-            LibraryButton { text: "Stop"; accessible-label: "Stop cue audition"; enabled: root.route || root.busy; clicked => { root.stop(); } }
+            LibraryButton { text: @tr("Set"); accessible-label: @tr("Apply entered position to draft"); enabled: root.has-slot && !root.busy && root.edited-position; clicked => { root.apply-position(); } }
+            LibraryButton { text: root.reference == -2 ? @tr("−1 frame") : @tr("−¼ beat"); accessible-label: root.reference == -2 ? @tr("Move one frame earlier") : @tr("Move one quarter beat earlier"); enabled: root.ready; clicked => { root.move-step(-1); } }
+            LibraryButton { text: root.reference == -2 ? @tr("+1 frame") : @tr("+¼ beat"); accessible-label: root.reference == -2 ? @tr("Move one frame later") : @tr("Move one quarter beat later"); enabled: root.ready; clicked => { root.move-step(1); } }
+            LibraryButton { text: @tr("PFL"); accessible-label: @tr("Audition from edited cue in headphones"); enabled: root.ready && root.route; clicked => { root.audition(); } }
+            LibraryButton { text: @tr("Stop"); accessible-label: @tr("Stop cue audition"); enabled: root.route || root.busy; clicked => { root.stop(); } }
             Rectangle { horizontal-stretch: 1; }
         }
         Text {
-            text: (root.route ? "" : "PFL needs separate headphones. ") + root.status;
+            text: (root.route ? "" : @tr("PFL needs separate headphones. ")) + MessageText.display(root.status);
             color: DjTheme.text-secondary; overflow: elide;
-            accessible-role: text; accessible-label: "Cue trim status"; accessible-description: self.text;
+            accessible-role: text; accessible-label: @tr("Cue trim status"); accessible-description: self.text;
         }
     }
 }

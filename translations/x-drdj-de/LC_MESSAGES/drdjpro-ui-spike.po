@@ -1,0 +1,4213 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid " (selected)"
+msgstr " (ausgewählt)"
+
+msgid " / MC4000"
+msgstr " / MC4000"
+
+msgid " / TRAINING"
+msgstr " / TRAINING"
+
+msgid " BPM "
+msgstr " BPM "
+
+msgid " BPM, pitch "
+msgstr " BPM, Pitch "
+
+msgid " EQ / TRIM"
+msgstr " EQ / TRIM"
+
+msgid " Energy "
+msgstr " Energie "
+
+msgid " FX 1 → 2 → 3 (serial)"
+msgstr " FX 1 → 2 → 3 (seriell)"
+
+msgid " FX beat division"
+msgstr " FX-Taktteilung"
+
+msgid " FX slot"
+msgstr " FX-Slot"
+
+msgid " FX tap tempo; hold one second to reset"
+msgstr " FX-Tap-Tempo; eine Sekunde gedrückt halten zum Zurücksetzen"
+
+msgid " FX time base"
+msgstr " FX-Zeitbasis"
+
+msgid " GRID"
+msgstr " GRID"
+
+msgid " Gain dB "
+msgstr " Gain dB "
+
+msgid " Hold left mouse button and drag around the platter to scratch."
+msgstr " Linke Maustaste gedrückt halten und über die Platte ziehen, um zu scratchen."
+
+msgid " Key "
+msgstr " Key "
+
+msgid " KiB in preview cache"
+msgstr " KiB im Vorschau-Cache"
+
+msgid " Metadata unavailable: "
+msgstr " Metadaten nicht verfügbar: "
+
+msgid " PFL"
+msgstr " PFL"
+
+msgid " Scratch unavailable."
+msgstr " Scratch nicht verfügbar."
+
+msgid " anchor draft at playhead"
+msgstr " Ankerentwurf am Playhead"
+
+msgid " arm selected target for the next bar"
+msgstr " bewaffneten Abschnittssprung für den nächsten Takt vorbereiten"
+
+msgid " armed section jump"
+msgstr " bewaffneter Abschnittssprung"
+
+msgid " as reference"
+msgstr " als Referenz"
+
+msgid " auto loop"
+msgstr " Auto-Loop"
+
+msgid " auto loop beat snap"
+msgstr " Auto-Loop Takt-Snap"
+
+msgid " auto loop length"
+msgstr " Auto-Loop-Länge"
+
+msgid " bar jump status"
+msgstr " Takt-Sprungstatus"
+
+msgid " bar label"
+msgstr " Taktbezeichnung"
+
+msgid " base meter denominator"
+msgstr " Nenner der Basiszählung"
+
+msgid " beat line"
+msgstr " Beat-Linie"
+
+msgid " bipolar filter"
+msgstr " Bipolarer Filter"
+
+msgid " cancel armed section jump"
+msgstr " bewaffneten Abschnittssprung abbrechen"
+
+msgid " cancel beatgrid"
+msgstr " Beatgrid abbrechen"
+
+msgid " cancel hot cue"
+msgstr " Hot Cue abbrechen"
+
+msgid " cancel nudge"
+msgstr " Nudge abbrechen"
+
+msgid " choose next-bar jump target"
+msgstr " Ziel für den nächsten Takt-Sprung wählen"
+
+msgid " clear"
+msgstr " löschen"
+
+msgid " clear beatgrid"
+msgstr " Beatgrid löschen"
+
+msgid " clear clip hold"
+msgstr " Clip-Hold löschen"
+
+msgid " clear draft grid"
+msgstr " Entwurfs-Grid löschen"
+
+msgid " continuous sync"
+msgstr " kontinuierliche Synchronisation"
+
+msgid " cover art"
+msgstr " Cover-Art"
+
+msgid " cover labels"
+msgstr " Cover-Labels"
+
+msgid " cover placeholder"
+msgstr " Cover-Platzhalter"
+
+msgid " cue"
+msgstr " Cue"
+
+msgid " cue RGB"
+msgstr " Cue RGB"
+
+msgid " cue name"
+msgstr " Cue-Name"
+
+msgid " cue or phrase target"
+msgstr " Cue- oder Phrase-Ziel"
+
+msgid " dB"
+msgstr " dB"
+
+msgid " data placeholder"
+msgstr " Daten-Platzhalter"
+
+msgid " deck tools panel"
+msgstr " Deck-Tools-Panel"
+
+msgid " degrees"
+msgstr " Grad"
+
+msgid " degrees."
+msgstr " Grad."
+
+msgid " delay dry wet"
+msgstr " Delay Dry/Wet"
+
+msgid " delay enabled"
+msgstr " Delay aktiviert"
+
+msgid " delay feedback"
+msgstr " Delay Feedback"
+
+msgid " delay preset slot"
+msgstr " Delay-Preset-Slot"
+
+msgid " delay time"
+msgstr " Delay-Zeit"
+
+msgid " delete hot cue"
+msgstr " Hot Cue löschen"
+
+msgid " delete hot cue slot"
+msgstr " Hot Cue-Slot löschen"
+
+msgid " delete loop slot"
+msgstr " Loop-Slot löschen"
+
+msgid " detail cue label "
+msgstr " Detail-Cue-Label "
+
+msgid " detail cue marker "
+msgstr " Detail-Cue-Marker "
+
+msgid " detail loop in"
+msgstr " Detail-Loop-Start"
+
+msgid " detail loop out"
+msgstr " Detail-Loop-Ende"
+
+msgid " detail loop range"
+msgstr " Detail-Loop-Bereich"
+
+msgid " detail playhead"
+msgstr " Detail-Playhead"
+
+msgid " detail waveform"
+msgstr " Detail-Wellenform"
+
+msgid " detailed waveform"
+msgstr " Detaillierte Wellenform"
+
+msgid " double loop"
+msgstr " Loop verdoppeln"
+
+msgid " draft BPM"
+msgstr " Draft-BPM"
+
+msgid " edit beatgrid"
+msgstr " Beatgrid bearbeiten"
+
+msgid " edit hot cue"
+msgstr " Hot Cue bearbeiten"
+
+msgid " effect type"
+msgstr " Effekttyp"
+
+msgid " eject"
+msgstr " Auswerfen"
+
+msgid " files · "
+msgstr " Dateien · "
+
+msgid " filter off"
+msgstr " Filter aus"
+
+msgid " half loop"
+msgstr " Loop halbieren"
+
+msgid " hardware pad mode"
+msgstr " Hardware-Pad-Modus"
+
+msgid " high EQ dB"
+msgstr " High-EQ dB"
+
+msgid " hot cue "
+msgstr " Hot Cue "
+
+msgid " jump details"
+msgstr " Details springen"
+
+msgid " keylock"
+msgstr " Keylock"
+
+msgid " left"
+msgstr " Links"
+
+msgid " legacy FX knobs"
+msgstr " Legacy-FX-Knobs"
+
+msgid " library tab"
+msgstr " Bibliothek-Tab"
+
+msgid " load"
+msgstr " Laden"
+
+msgid " load delay preset"
+msgstr " Delay-Preset laden"
+
+msgid " load track"
+msgstr " Track laden"
+
+msgid " loop in"
+msgstr " Loop ein"
+
+msgid " loop jog edit mode"
+msgstr " Loop Jog-Edit-Modus"
+
+msgid " loop on/off"
+msgstr " Loop ein/aus"
+
+msgid " loop out"
+msgstr " Loop aus"
+
+msgid " loop state"
+msgstr " Loop-Status"
+
+msgid " low EQ dB"
+msgstr " Low-EQ dB"
+
+msgid " manual BPM"
+msgstr " Manuelle BPM"
+
+msgid " match tempo"
+msgstr " Tempo matchen"
+
+msgid " meter change bar"
+msgstr " Taktwechsel Zähler"
+
+msgid " meter change denominator"
+msgstr " Taktwechsel Nenner"
+
+msgid " meter change numerator"
+msgstr " Taktwechsel Zähler"
+
+msgid " meter numerator"
+msgstr " Taktzähler"
+
+msgid " mid EQ dB"
+msgstr " Mid-EQ dB"
+
+msgid " modern platter"
+msgstr " Moderner Plattenteller"
+
+msgid " ms"
+msgstr " ms"
+
+msgid " nudge down"
+msgstr " Nudge runter"
+
+msgid " nudge up"
+msgstr " Nudge hoch"
+
+msgid " overview cue label "
+msgstr " Overview-Cue-Label "
+
+msgid " overview cue marker "
+msgstr " Overview-Cue-Marker "
+
+msgid " overview loop in"
+msgstr " Overview-Loop ein"
+
+msgid " overview loop out"
+msgstr " Overview-Loop aus"
+
+msgid " overview loop range"
+msgstr " Overview-Loop-Bereich"
+
+msgid " overview waveform"
+msgstr " Overview-Wellenform"
+
+msgid " passage start seconds"
+msgstr " Passage-Start Sekunden"
+
+msgid " phase alignment mode"
+msgstr " Phasenangleichungsmodus"
+
+msgid " phase sync"
+msgstr " Phasen-Sync"
+
+msgid " pitch"
+msgstr " Pitch"
+
+msgid " pitch fine down"
+msgstr " Pitch fein runter"
+
+msgid " pitch fine up"
+msgstr " Pitch fein hoch"
+
+msgid " pitch range"
+msgstr " Pitch-Bereich"
+
+msgid " pitch semitones"
+msgstr " Pitch Halbtöne"
+
+msgid " pitch values"
+msgstr " Pitch-Werte"
+
+msgid " platter cover art"
+msgstr " Plattenteller-Cover-Art"
+
+msgid " play"
+msgstr " Abspielen"
+
+msgid " play/pause"
+msgstr " Abspielen/Pause"
+
+msgid " position"
+msgstr " Position"
+
+msgid " position marker at "
+msgstr " Positionsmarker bei "
+
+msgid " pre-fader sample peak"
+msgstr " Pre-Fader-Sample-Peak"
+
+msgid " presentation mode"
+msgstr " Präsentationsmodus"
+
+msgid " quantization step"
+msgstr " Quantisierungsschritt"
+
+msgid " quantize cue triggers"
+msgstr " Cue-Trigger quantisieren"
+
+msgid " quantize new cues"
+msgstr " Neue Cues quantisieren"
+
+msgid " queued. LOAD keeps entries; remove explicitly."
+msgstr " Warteschlange. LOAD behält Einträge; explizit entfernen."
+
+msgid " recall loop slot"
+msgstr " Loop-Slot abrufen"
+
+msgid " reloop"
+msgstr " Reloop"
+
+msgid " remove meter change"
+msgstr " Meteränderung entfernen"
+
+msgid " remove tempo change"
+msgstr " Tempoänderung entfernen"
+
+msgid " remove warp marker"
+msgstr " Warp-Marker entfernen"
+
+msgid " reset EQ"
+msgstr " EQ zurücksetzen"
+
+msgid " reset pitch"
+msgstr " Pitch zurücksetzen"
+
+msgid " right"
+msgstr " Rechts"
+
+msgid " round virtual platter"
+msgstr " Virtuellen Plattenteller runden"
+
+msgid " s"
+msgstr " s"
+
+msgid " save beatgrid"
+msgstr " Beatgrid speichern"
+
+msgid " save delay preset"
+msgstr " Delay-Preset speichern"
+
+msgid " save hot cue"
+msgstr " Hot Cue speichern"
+
+msgid " save loop slot"
+msgstr " Loop-Slot speichern"
+
+msgid " saved loop description"
+msgstr " Gespeicherte Loop-Beschreibung"
+
+msgid " saved loop name"
+msgstr " Gespeicherte Loop-Name"
+
+msgid " saved loop slot"
+msgstr " Gespeicherter Loop-Slot"
+
+msgid " scratch drag hand"
+msgstr " Scratch-Ziehhand"
+
+msgid " senden"
+msgstr " Senden"
+
+msgid " set meter change"
+msgstr " Meteränderung setzen"
+
+msgid " set tempo change"
+msgstr " Tempoänderung setzen"
+
+msgid " set warp marker at playhead"
+msgstr " Warp-Marker an Playhead setzen"
+
+msgid " settings grid step"
+msgstr " Raster-Schritt in Einstellungen"
+
+msgid " shift grid earlier"
+msgstr " Raster früher verschieben"
+
+msgid " shift grid later"
+msgstr " Raster später verschieben"
+
+msgid " snap cues in settings"
+msgstr " Cues in Einstellungen einrasten"
+
+msgid " snap loops in settings"
+msgstr " Loops in Einstellungen einrasten"
+
+msgid " software playhead"
+msgstr " Software-Playhead"
+
+msgid " source and current BPM"
+msgstr " Quell- und aktuelles BPM"
+
+msgid " source time"
+msgstr " Quellzeit"
+
+msgid " start in seconds"
+msgstr " Start in Sekunden"
+
+msgid " stop"
+msgstr " Stopp"
+
+msgid " stutter"
+msgstr " Stottern"
+
+msgid " tempo change BPM"
+msgstr " Tempoänderung BPM"
+
+msgid " tempo change beat"
+msgstr " Tempoänderung Beat"
+
+msgid " tempo factor"
+msgstr " Tempofaktor"
+
+msgid " track start"
+msgstr " Track-Start"
+
+msgid " tracks)"
+msgstr " Tracks)"
+
+msgid " training platter"
+msgstr " Trainings-Plattenteller"
+
+msgid " trigger on grid in settings"
+msgstr " Trigger auf Raster in Einstellungen"
+
+msgid " trim dB"
+msgstr " dB trimmen"
+
+msgid " use BPM suggestion"
+msgstr " BPM-Vorschlag verwenden"
+
+msgid " use draft BPM suggestion"
+msgstr " Draft-BPM-Vorschlag verwenden"
+
+msgid " virtual deck BPM"
+msgstr " Virtueller Deck BPM"
+
+msgid " virtual deck pitch"
+msgstr " Virtueller Deck Pitch"
+
+msgid " virtual deck source time"
+msgstr " Virtueller Deck Quellzeit"
+
+msgid " virtual deck time and position"
+msgstr " Virtueller Deck Zeit und Position"
+
+msgid " virtual deck transport state"
+msgstr " Virtuelles Deck-Transportzustand"
+
+msgid " warp marker"
+msgstr " Warp-Marker"
+
+msgid " warp marker beat"
+msgstr " Warp-Marker-Beat"
+
+msgid " waveform overview"
+msgstr " Wellenformübersicht"
+
+msgid " waveform playhead"
+msgstr " Wellenform-Playhead"
+
+msgid " zoom in"
+msgstr " Vergrößern"
+
+msgid " zoom out"
+msgstr " Verkleinern"
+
+msgid " · 8.25 s analysis window"
+msgstr " · 8,25 s Analysefenster"
+
+msgid " · A "
+msgstr " · A "
+
+msgid " · B "
+msgstr " · B "
+
+msgid " · Jump on next bar"
+msgstr " · Zum nächsten Takt springen"
+
+msgid " · PLAYING"
+msgstr " · WIEDERGABE"
+
+msgid " · PREPARING"
+msgstr " · VORBEREITUNG"
+
+msgid " • C/D read-only placeholders"
+msgstr " • C/D schreibgeschützte Platzhalter"
+
+msgid "% · One-shot / retrigger · 4 voices"
+msgstr "% · One-Shot / Neuauslösung · 4 Stimmen"
+
+msgid "% → MASTER"
+msgstr "% → MASTER"
+
+msgid "% → MASTER mono R"
+msgstr "% → MASTER mono R"
+
+msgid "+ Smart"
+msgstr "+ Smart"
+
+msgid "+ Sub"
+msgstr "+ Sub"
+
+msgid "+1 frame"
+msgstr "+1 Frame"
+
+msgid "+10ms"
+msgstr "+10 ms"
+
+msgid "+¼ beat"
+msgstr "+¼ Beat"
+
+msgid ", energy "
+msgstr ", Energie "
+
+msgid ", energy unknown"
+msgstr ", Energie unbekannt"
+
+msgid ", rotation "
+msgstr ", Drehung "
+
+msgid ", selected"
+msgstr ", ausgewählt"
+
+msgid ". Click to switch. GUI and keyboard hot cues stay independent."
+msgstr ". Klicken zum Umschalten. GUI- und Tastatur-Hot Cues bleiben unabhängig."
+
+msgid ". Hold to preview from a paused deck."
+msgstr ". Gedrückt halten, um von einem pausierten Deck zu previewen."
+
+msgid ". Latest complete 50 ms window after EQ/filter/trim and before faders; LAST marks inactive transport and shows the latest produced window. Not true peak or hardware timing."
+msgstr ". Letztes vollständiges 50-ms-Fenster nach EQ/Filter/Trim und vor Fader; LAST markiert inaktiven Transport und zeigt das zuletzt erzeugte Fenster. Kein True Peak oder Hardware-Timing."
+
+msgid ". Latest completed 50 ms producer window across all channels; retained when rendering stops. Not hardware timing or true peak."
+msgstr ". Letztes abgeschlossenes 50-ms-Produktionsfenster über alle Kanäle; bleibt beim Stoppen des Renderings erhalten. Kein Hardware-Timing oder True Peak."
+
+msgid ". Software playback position; not physical platter position."
+msgstr ". Software-Wiedergabeposition; keine physische Plattentellerposition."
+
+msgid "0 = kein weiches Limit"
+msgstr "0 = kein weiches Limit"
+
+msgid "0 tracks"
+msgstr "0 Titel"
+
+msgid "1 beat"
+msgstr "1 Beat"
+
+msgid "1/16 beat"
+msgstr "1/16 Beat"
+
+msgid "1/2 beat"
+msgstr "1/2 Beat"
+
+msgid "1/4 beat"
+msgstr "1/4 Beat"
+
+msgid "1/8 beat"
+msgstr "1/8 Beat"
+
+msgid "128 x 32"
+msgstr "128 x 32"
+
+msgid "128 x 64"
+msgstr "128 x 64"
+
+msgid "16 beats"
+msgstr "16 Beats"
+
+msgid "1×"
+msgstr "1×"
+
+msgid "2 Decks"
+msgstr "2 Decks"
+
+msgid "2 beats"
+msgstr "2 Beats"
+
+msgid "3 beats"
+msgstr "3 Beats"
+
+msgid "32 beats"
+msgstr "32 Beats"
+
+msgid "4 Slots"
+msgstr "4 Slots"
+
+msgid "4 beats"
+msgstr "4 Beats"
+
+msgid "5 beats"
+msgstr "5 Beats"
+
+msgid "7 beats"
+msgstr "7 Takte"
+
+msgid "8 beats"
+msgstr "8 Takte"
+
+msgid "A / DETAIL"
+msgstr "A / DETAIL"
+
+msgid "A PRE —"
+msgstr "A PRE —"
+
+msgid "A separate headphone output is needed for audition."
+msgstr "Für die Vorabhörer ist ein separater Kopfhörerausgang erforderlich."
+
+msgid "A separate headphone output is required for audition."
+msgstr "Für die Vorabhörer ist ein separater Kopfhörerausgang erforderlich."
+
+msgid "A · "
+msgstr "A · "
+
+msgid "A/B supported"
+msgstr "A/B unterstützt"
+
+msgid "A: stopped"
+msgstr "A: gestoppt"
+
+msgid "ACTIVE"
+msgstr "AKTIV"
+
+msgid "AI connection kind"
+msgstr "Art der KI-Verbindung"
+
+msgid "AI default model"
+msgstr "KI-Standardmodell"
+
+msgid "AI feature"
+msgstr "KI-Funktion"
+
+msgid "AI provider "
+msgstr "KI-Anbieter "
+
+msgid "AI provider base URL"
+msgstr "KI-Anbieter-Basis-URL"
+
+msgid "AI provider name"
+msgstr "Name des KI-Anbieters"
+
+msgid "AI provider preset"
+msgstr "KI-Anbieter-Voreinstellung"
+
+msgid "AI response"
+msgstr "KI-Antwort"
+
+msgid "API-Schlüssel"
+msgstr "API-Schlüssel"
+
+msgid "API-Zugang · Der Anbieter rechnet Anfragen über das API-Konto ab."
+msgstr "API-Zugang · Der Anbieter rechnet Anfragen über das API-Konto ab."
+
+msgid "APPLE METADATA"
+msgstr "APPLE-METADATEN"
+
+msgid "APPLE PLAYLIST"
+msgstr "APPLE-PLAYLISTE"
+
+msgid "APPLY NOW"
+msgstr "JETZT ANWENDEN"
+
+msgid "ARM A"
+msgstr "SPUR A ARM"
+
+msgid "ARM B"
+msgstr "SPUR B ARM"
+
+msgid "AUDIO INPUT — stereo channels 1/2"
+msgstr "AUDIOEINGANG — Stereo-Kanäle 1/2"
+
+msgid "AUDIO OUTPUT NOTICE — check AUDIO settings before playback"
+msgstr "HINWEIS ZUR AUDIOAUSGABE — Überprüfen Sie die AUDIO-Einstellungen vor der Wiedergabe"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "AUTO LOOP"
+msgstr "AUTO LOOP"
+
+msgid "Abbrechen"
+msgstr "Abbrechen"
+
+msgid "Accompaniment"
+msgstr "Begleitung"
+
+msgid "Active gig"
+msgstr "Aktiver Gig"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Add audio files to your library"
+msgstr "Audio-Dateien zur Bibliothek hinzufügen"
+
+msgid "Add crate"
+msgstr "Kiste hinzufügen"
+
+msgid "Add files"
+msgstr "Dateien hinzufügen"
+
+msgid "Add folder"
+msgstr "Ordner hinzufügen"
+
+msgid "Add library track"
+msgstr "Bibliotheks-Spur hinzufügen"
+
+msgid "Add phrase cues"
+msgstr "Phrase-Cues hinzufügen"
+
+msgid "Add prep queue"
+msgstr "Prep-Warteschlange hinzufügen"
+
+msgid "Add selected track"
+msgstr "Ausgewählte Spur hinzufügen"
+
+msgid "Add selected track to crate"
+msgstr "Ausgewählte Spur zur Kiste hinzufügen"
+
+msgid "Add selected track to prep queue"
+msgstr "Ausgewählte Spur zur Prep-Warteschlange hinzufügen"
+
+msgid "Add suggested phrase cues to empty slots"
+msgstr "Vorgeschlagene Phrase-Cues zu leeren Slots hinzufügen"
+
+msgid "Aligned chord passages"
+msgstr "Ausgerichtete Akkordpassagen"
+
+msgid "All library tracks"
+msgstr "Alle Bibliotheksspur"
+
+msgid "All tracks"
+msgstr "Alle Titel"
+
+msgid "Alle Einstellungen…"
+msgstr "Alle Einstellungen…"
+
+msgid "Alle KI-Zugangsdaten endgültig löschen"
+msgstr "Alle KI-Zugangsdaten endgültig löschen"
+
+msgid "Alle KI-Zugangsdaten entfernen"
+msgstr "Alle KI-Zugangsdaten entfernen"
+
+msgid "Analyse-Einstellungen…"
+msgstr "Analyse-Einstellungen…"
+
+msgid "Analyze Files"
+msgstr "Dateien analysieren"
+
+msgid "Analyze all library files"
+msgstr "Alle Bibliothekstitel analysieren"
+
+msgid "Analyze both chord passages"
+msgstr "Beide Akkordpassagen analysieren"
+
+msgid "Analyze deck or master audio"
+msgstr "Deck- oder Master-Audio analysieren"
+
+msgid "Anbieter"
+msgstr "Anbieter"
+
+msgid "Anchor track"
+msgstr "Anker-Titel"
+
+msgid "Ansicht"
+msgstr "Ansicht"
+
+msgid "Application action; result is published by the existing controller."
+msgstr "Anwendungshandlung; Ergebnis wird vom bestehenden Controller veröffentlicht."
+
+msgid "Application settings"
+msgstr "Anwendungseinstellungen"
+
+msgid "Application status"
+msgstr "Anwendungsstatus"
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "Apply audio device now"
+msgstr "Audio-Gerät jetzt anwenden"
+
+msgid "Apply edits"
+msgstr "Bearbeitungen anwenden"
+
+msgid "Apply entered position to draft"
+msgstr "Eingegebene Position auf Entwurf anwenden"
+
+msgid "Apply grid"
+msgstr "Grid anwenden"
+
+msgid "Apply groove"
+msgstr "Groove anwenden"
+
+msgid "Apply import"
+msgstr "Import anwenden"
+
+msgid "Apply mapping"
+msgstr "Mapping anwenden"
+
+msgid "Apply order"
+msgstr "Reihenfolge anwenden"
+
+msgid "Apply reviewed import"
+msgstr "Überprüften Import anwenden"
+
+msgid "Apply tempo interpretation"
+msgstr "Tempo-Interpretation anwenden"
+
+msgid "Apply this entry’s cue slots to the library track"
+msgstr "Cue-Slots dieses Eintrags auf Bibliothekstitel anwenden"
+
+msgid "Approved"
+msgstr "Genehmigt"
+
+msgid "Arm DVS deck A"
+msgstr "DVS-Deck A armen"
+
+msgid "Arm DVS deck B"
+msgstr "DVS-Deck B armen"
+
+msgid "Arm jump"
+msgstr "Jump armen"
+
+msgid "Arrange setlist"
+msgstr "Setliste arrangieren"
+
+msgid "Assign selected sample to slot"
+msgstr "Ausgewählte Sample einem Slot zuweisen"
+
+msgid "Assign to slot "
+msgstr "Slot zuweisen "
+
+msgid "Assistent"
+msgstr "Assistent"
+
+msgid "At (s)"
+msgstr "Bei (s)"
+
+msgid "At bar"
+msgstr "Bei Takt"
+
+msgid "At beat"
+msgstr "Bei Beat"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Audio device settings panel"
+msgstr "Audio-Geräteeinstellungen-Panel"
+
+msgid "Audio output device selection"
+msgstr "Auswahl des Audio-Ausgabegeräts"
+
+msgid "Audio output pair"
+msgstr "Audio-Ausgabepaar"
+
+msgid "Audio output profile"
+msgstr "Audio-Ausgabeprofil"
+
+msgid "Audio phrase"
+msgstr "Audio-Phrase"
+
+msgid "Audio startup fallback warning"
+msgstr "Warnung bei Audio-Start-Fallback"
+
+msgid "Audioausgang…"
+msgstr "Audioausgang…"
+
+msgid "Audition bridge to destination in headphones"
+msgstr "Audition Bridge zum Ziel in Kopfhörern"
+
+msgid "Audition chord pair in headphones"
+msgstr "Audition Akkordpaar in Kopfhörern"
+
+msgid "Audition from edited cue in headphones"
+msgstr "Audition vom bearbeiteten Cue in Kopfhörern"
+
+msgid "Audition reference chord"
+msgstr "Audition Referenzakkord"
+
+msgid "Audition reference root"
+msgstr "Audition Referenztonika"
+
+msgid "Audition start to bridge in headphones"
+msgstr "Audition Start zu Bridge in Kopfhörern"
+
+msgid "Audition · PFL"
+msgstr "Audition · PFL"
+
+msgid "Auf Deck A laden"
+msgstr "Auf Deck A laden"
+
+msgid "Auf Deck B laden"
+msgstr "Auf Deck B laden"
+
+msgid "Ausgewählter Einstellungsbereich"
+msgstr "Ausgewählter Einstellungsbereich"
+
+msgid "Authorize and send selected crash text"
+msgstr "Autorisieren und ausgewählten Crash-Text senden"
+
+msgid "Automatically send pending and future text crash reports"
+msgstr "Ausstehende und zukünftige Text-Crashberichte automatisch senden"
+
+msgid "Automation curve"
+msgstr "Automatisierungskurve"
+
+msgid "Automation value"
+msgstr "Automatisierungswert"
+
+msgid "Available AI models"
+msgstr "Verfügbare KI-Modelle"
+
+msgid "Avoid tonight"
+msgstr "Für heute vermeiden"
+
+msgid "B / DETAIL"
+msgstr "B / DETAIL"
+
+msgid "B PRE —"
+msgstr "B PRE —"
+
+msgid "B delay (s)"
+msgstr "B-Verzögerung (s)"
+
+msgid "B mix offset seconds"
+msgstr "B-Mixversatz Sekunden"
+
+msgid "B offset (s)"
+msgstr "B-Offset (s)"
+
+msgid "B · "
+msgstr "B · "
+
+msgid "B ×"
+msgstr "B ×"
+
+msgid "B: stopped"
+msgstr "B: gestoppt"
+
+msgid "BACK"
+msgstr "ZURÜCK"
+
+msgid "BEAT SNAP"
+msgstr "BEAT SNAP"
+
+msgid "BPM"
+msgstr "BPM"
+
+msgid "BPM / key info"
+msgstr "BPM / Key-Info"
+
+msgid "BPM and key sources"
+msgstr "BPM- und Key-Quellen"
+
+msgid "BROWSE"
+msgstr "BROWSE"
+
+msgid "BUS PEAK —"
+msgstr "BUS PEAK —"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Back to decks"
+msgstr "Zurück zu den Decks"
+
+msgid "Bar "
+msgstr "Takt "
+
+msgid "Bar 4/4"
+msgstr "Takt 4/4"
+
+msgid "Bar jump"
+msgstr "Takt-Sprung"
+
+msgid "Bars"
+msgstr "Takte"
+
+msgid "Base · 4 bars"
+msgstr "Basis · 4 Takte"
+
+msgid "Basis-URL"
+msgstr "Basis-URL"
+
+msgid "Beat"
+msgstr "Beat"
+
+msgid "Beat animation"
+msgstr "Beat-Animation"
+
+msgid "Beatgrid"
+msgstr "Beatgrid"
+
+msgid "Beenden"
+msgstr "Beenden"
+
+msgid "Befehl+"
+msgstr "Befehl+"
+
+msgid "Bibliothek"
+msgstr "Bibliothek"
+
+msgid "Bibliothek analysieren"
+msgstr "Bibliothek analysieren"
+
+msgid "Bound AI model"
+msgstr "Gebundenes KI-Modell"
+
+msgid "Bound AI provider"
+msgstr "Gebundener KI-Anbieter"
+
+msgid "Bridge candidates and both transition assessments"
+msgstr "Bridge-Kandidaten und beide Übergangsbewertungen"
+
+msgid "Bridge tracks"
+msgstr "Bridge-Tracks"
+
+msgid "Browse samples for slot "
+msgstr "Samples für Slot durchsuchen "
+
+msgid "Bypassed by global Quantize"
+msgstr "Von globaler Quantize umgangen"
+
+msgid "C / DETAIL"
+msgstr "C / DETAIL"
+
+msgid "C:maj"
+msgstr "C:maj"
+
+msgid "CANCEL"
+msgstr "ABBRECHEN"
+
+msgid "CENSOR · "
+msgstr "ZENSUR · "
+
+msgid "CHOOSE XML"
+msgstr "XML WÄHLEN"
+
+msgid "CLEAR"
+msgstr "LÖSCHEN"
+
+msgid "CLIP"
+msgstr "CLIP"
+
+msgid "CLOSE"
+msgstr "SCHLIESSEN"
+
+msgid "CLOSE AUDIO"
+msgstr "AUDIO SCHLIESSEN"
+
+msgid "CLOSE FX"
+msgstr "FX SCHLIESSEN"
+
+msgid "CLOSE MON"
+msgstr "MON SCHLIESSEN"
+
+msgid "CROSSFADER"
+msgstr "CROSSFADER"
+
+msgid "CROSSFADER / A — B"
+msgstr "CROSSFADER / A — B"
+
+msgid "CUE"
+msgstr "CUE"
+
+msgid "CUE A (pre-fader)"
+msgstr "CUE A (Pre-Fader)"
+
+msgid "CUE B (pre-fader)"
+msgstr "CUE B (Pre-Fader)"
+
+msgid "CUE mono L ← BALANCE "
+msgstr "CUE mono L ← BALANCE "
+
+msgid "CUE ← MIX "
+msgstr "CUE ← MIX "
+
+msgid "CUES"
+msgstr "CUES"
+
+msgid "CURRENT: "
+msgstr "AKTUELL: "
+
+msgid "Cached Apple album artwork"
+msgstr "Zwischengespeichererte Apple-Album-Cover"
+
+msgid "Camelot"
+msgstr "Camelot"
+
+msgid "Camelot "
+msgstr "Camelot "
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Cancel background load or import"
+msgstr "Hintergrundladen oder Import abbrechen"
+
+msgid "Cancel chord track selection"
+msgstr "Akkord-Track-Auswahl abbrechen"
+
+msgid "Cancel cover labels"
+msgstr "Cover-Labels abbrechen"
+
+msgid "Cancel crate dialog"
+msgstr "Crate-Dialog abbrechen"
+
+msgid "Cancel fill"
+msgstr "Füllen abbrechen"
+
+msgid "Cancel jump"
+msgstr "Sprung abbrechen"
+
+msgid "Cancel operation"
+msgstr "Vorgang abbrechen"
+
+msgid "Cancel reviewed import"
+msgstr "Überprüften Import abbrechen"
+
+msgid "Cancel tempo comparison"
+msgstr "Tempo-Vergleich abbrechen"
+
+msgid "Catalog sets"
+msgstr "Katalogsätze"
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Channel A fader"
+msgstr "Kanal-A-Fader"
+
+msgid "Channel B fader"
+msgstr "Kanal-B-Fader"
+
+msgid "Channel volume"
+msgstr "Kanal-Lautstärke"
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "ChatGPT-Abo"
+msgstr "ChatGPT-Abo"
+
+msgid "ChatGPT-Abo · Freigegebene Anfragen nutzen deinen ChatGPT-Tarif."
+msgstr "ChatGPT-Abo · Freigegebene Anfragen nutzen deinen ChatGPT-Tarif."
+
+msgid "ChatGPT-Nutzung verwalten"
+msgstr "ChatGPT-Nutzung verwalten"
+
+msgid "ChatGPT-Tarif derzeit nicht verfügbar"
+msgstr "ChatGPT-Tarif derzeit nicht verfügbar"
+
+msgid "Check sources"
+msgstr "Quellen prüfen"
+
+msgid "Choose a separate headphone output to hear the piano."
+msgstr "Wählen Sie einen separaten Kopfhörerausgang, um das Klavier zu hören."
+
+msgid "Choose a separate headphone output to preview. You can still assign a sample."
+msgstr "Wählen Sie einen separaten Kopfhörerausgang zur Vorschau. Sie können weiterhin eine Sample zuweisen."
+
+msgid "Choose a track in the library"
+msgstr "Wählen Sie einen Track in der Bibliothek"
+
+msgid "Choose an XML export or a cached source"
+msgstr "Wählen Sie einen XML-Export oder eine zwischengespeicherte Quelle"
+
+msgid "Choose an input, then explicitly arm a deck"
+msgstr "Wählen Sie einen Eingang und armen Sie dann explizit ein Deck"
+
+msgid "Choose an output for the next program start"
+msgstr "Wählen Sie einen Ausgang für den nächsten Programmstart"
+
+msgid "Choose another track in the library"
+msgstr "Wählen Sie einen anderen Track in der Bibliothek"
+
+msgid "Choose folder"
+msgstr "Ordner wählen"
+
+msgid "Choose library track for "
+msgstr "Bibliotheks-Track für  auswählen "
+
+msgid "Choose order variant"
+msgstr "Reihenfolgevariante wählen"
+
+msgid "Choose sample folder"
+msgstr "Sample-Ordner wählen"
+
+msgid "Choose second sample and apply"
+msgstr "Zweites Sample auswählen und anwenden"
+
+msgid "Choose training or round virtual decks"
+msgstr "Training oder virtuelle Decks runden wählen"
+
+msgid "Chord"
+msgstr "Akkord"
+
+msgid "Chord comparison status"
+msgstr "Akkordvergleichsstatus"
+
+msgid "Chord interval "
+msgstr "Akkordintervall "
+
+msgid "Chord pair"
+msgstr "Akkordpaar"
+
+msgid "Chord passage comparison"
+msgstr "Akkordpassagenvergleich"
+
+msgid "Chromatic or out-of-range pitch"
+msgstr "Chromatischer oder außerhalb des Bereichs liegender Ton"
+
+msgid "Classic"
+msgstr "Klassisch"
+
+msgid "Clear"
+msgstr "Löschen"
+
+msgid "Clear gig rule"
+msgstr "Gig-Regel löschen"
+
+msgid "Clear library search"
+msgstr "Bibliothekssuche löschen"
+
+msgid "Click to seek and focus; use + or - while focused to zoom this deck from 2 to 32 source seconds."
+msgstr "Klicken Sie, um zu suchen und zu fokussieren; verwenden Sie + oder -, während fokussiert, um dieses Deck von 2 auf 32 Sekunden zu zoomen."
+
+msgid "Click to seek within the track."
+msgstr "Klicken, um im Titel zu suchen."
+
+msgid "Clip check"
+msgstr "Clip-Prüfung"
+
+msgid "Clip inspection status"
+msgstr "Clip-Inspektionsstatus"
+
+msgid "Clip time (s)"
+msgstr "Clip-Zeit (s)"
+
+msgid "Clipped peak inspection"
+msgstr "Inspektion abgeschnittener Peaks"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Close DVS license"
+msgstr "DVS-Lizenz schließen"
+
+msgid "Close USB device finder"
+msgstr "USB-Gerätefinder schließen"
+
+msgid "Close audio device settings"
+msgstr "Audio-Geräteeinstellungen schließen"
+
+msgid "Close chord comparison timeline"
+msgstr "Akkordvergleichs-Zeitachse schließen"
+
+msgid "Close chord passage setup"
+msgstr "Akkordpassagen-Einrichtung schließen"
+
+msgid "Close clipped peak inspection"
+msgstr "Inspektion abgeschnittener Peaks schließen"
+
+msgid "Close crash reports without changing consent"
+msgstr "Absturzberichte schließen, ohne die Zustimmung zu ändern"
+
+msgid "Close delay effects"
+msgstr "Verzögerungseffekte schließen"
+
+msgid "Close gig planning"
+msgstr "Gig-Planung schließen"
+
+msgid "Close headphone monitor"
+msgstr "Kopfhörer-Monitor schließen"
+
+msgid "Close local key timeline"
+msgstr "Lokale Tonhöhen-Zeitachse schließen"
+
+msgid "Close metadata diagnosis"
+msgstr "Metadaten-Diagnose schließen"
+
+msgid "Close sample browser"
+msgstr "Sample-Browser schließen"
+
+msgid "Close sampler"
+msgstr "Sampler schließen"
+
+msgid "Close set planning"
+msgstr "Set-Planung schließen"
+
+msgid "Close track columns"
+msgstr "Track-Spalten schließen"
+
+msgid "Columns"
+msgstr "Spalten"
+
+msgid "Columns · visibility and order"
+msgstr "Spalten · Sichtbarkeit und Reihenfolge"
+
+msgid "Combination name"
+msgstr "Kombinationsname"
+
+msgid "Compare"
+msgstr "Vergleichen"
+
+msgid "Compare BPM"
+msgstr "BPM vergleichen"
+
+msgid "Compare half and double tempo"
+msgstr "Halbe und doppelte Tempo vergleichen"
+
+msgid "Compare the key with a reference piano in your headphones."
+msgstr "Vergleichen Sie den Key mit einem Referenzklavier in Ihren Kopfhörern."
+
+msgid "Compare two chord passages"
+msgstr "Zwei Akkordpassagen vergleichen"
+
+msgid "Configure track columns"
+msgstr "Track-Spalten konfigurieren"
+
+msgid "Confirm A"
+msgstr "A bestätigen"
+
+msgid "Confirm A source chord"
+msgstr "A-Quellakkord bestätigen"
+
+msgid "Confirm B"
+msgstr "B bestätigen"
+
+msgid "Confirm B source chord"
+msgstr "B-Quellakkord bestätigen"
+
+msgid "Confirm bank"
+msgstr "Bank bestätigen"
+
+msgid "Confirm crate deletion"
+msgstr "Crate-Löschung bestätigen"
+
+msgid "Confirm delete"
+msgstr "Löschen bestätigen"
+
+msgid "Confirm remote endpoint"
+msgstr "Remote-Endpunkt bestätigen"
+
+msgid "Confirm timing / key"
+msgstr "Timing / Key bestätigen"
+
+msgid "Confirm tuning"
+msgstr "Stimmung bestätigen"
+
+msgid "Confirmed Camelot key"
+msgstr "Bestätigter Camelot-Key"
+
+msgid "Confirmed energy"
+msgstr "Bestätigte Energie"
+
+msgid "Confirmed sample root MIDI note"
+msgstr "Bestätigte Sample-Root-MIDI-Note"
+
+msgid "Consent to cloud track metadata"
+msgstr "Zustimmung zur Cloud-Track-Metadaten"
+
+msgid "Context window tokens"
+msgstr "Context-Window-Tokens"
+
+msgid "Continue with ChatGPT"
+msgstr "Mit ChatGPT fortfahren"
+
+msgid "Controller"
+msgstr "Controller"
+
+msgid "Controller mode active"
+msgstr "Controller-Modus aktiv"
+
+msgid "Correct original source chord"
+msgstr "Original-Quellakkord korrigieren"
+
+msgid "Correction (ct)"
+msgstr "Korrektur (ct)"
+
+msgid "Coupled sampler lanes"
+msgstr "Gekoppelte Sampler-Spuren"
+
+msgid "Cover label status"
+msgstr "Cover-Label-Status"
+
+msgid "Cover labels / Piano"
+msgstr "Cover-Labels / Klavier"
+
+msgid "Cover thumbnails"
+msgstr "Cover-Thumbnails"
+
+msgid "Crash capture status"
+msgstr "Crash-Erfassungsstatus"
+
+msgid "Crash report HTTPS destination"
+msgstr "Crash-Bericht HTTPS-Ziel"
+
+msgid "Crash report action status"
+msgstr "Crash-Bericht-Aktionsstatus"
+
+msgid "Crash report details and redacted stack"
+msgstr "Crash-Bericht-Details und redigierter Stack"
+
+msgid "Crash reporting notice"
+msgstr "Hinweis zur Crash-Berichterstattung"
+
+msgid "Crash reports and sharing"
+msgstr "Crash-Berichte und Freigabe"
+
+msgid "Crash sharing settings notice"
+msgstr "Hinweis zu Crash-Freigabeeinstellungen"
+
+msgid "Crate "
+msgstr "Kiste "
+
+msgid "Crate erstellen…"
+msgstr "Kiste erstellen…"
+
+msgid "Crate name"
+msgstr "Kistenname"
+
+msgid "Crate navigation"
+msgstr "Kisten-Navigation"
+
+msgid "Crates"
+msgstr "Kisten"
+
+msgid "Crates: select on the left; + / + Sub / + Smart create groups. Add / Remove manage the selected track."
+msgstr "Kisten: Links auswählen; + / + Untergruppe / + Smart erstellen Gruppen. Hinzufügen / Entfernen verwählt den ausgewählten Titel."
+
+msgid "Create"
+msgstr "Erstellen"
+
+msgid "Create gig"
+msgstr "Gig erstellen"
+
+msgid "Crossfader"
+msgstr "Crossfader"
+
+msgid "Crossfader (0–1)"
+msgstr "Crossfader (0–1)"
+
+msgid "Cue am Raster starten"
+msgstr "Cue am Raster starten"
+
+msgid "Cue mono left, master mono right; mix and level remain active"
+msgstr "Cue mono links, Master mono rechts; Mix und Pegel bleiben aktiv"
+
+msgid "Cue name"
+msgstr "Cue-Name"
+
+msgid "Cue position in seconds"
+msgstr "Cue-Position in Sekunden"
+
+msgid "Cue practice"
+msgstr "Cue-Übung"
+
+msgid "Cue trim"
+msgstr "Cue-Trim"
+
+msgid "Cue trim status"
+msgstr "Cue-Trim-Status"
+
+msgid "Cues"
+msgstr "Cues"
+
+msgid "Cues einrasten"
+msgstr "Cues einrasten"
+
+msgid "Custom endpoint connection kind"
+msgstr "Benutzerdefinierter Endpunkt-Verbindungsmodus"
+
+msgid "D / DETAIL"
+msgstr "D / DETAIL"
+
+msgid "DECK "
+msgstr "DECK "
+
+msgid "DECK A"
+msgstr "DECK A"
+
+msgid "DECK B"
+msgstr "DECK B"
+
+msgid "DECK C"
+msgstr "DECK C"
+
+msgid "DECK D"
+msgstr "DECK D"
+
+msgid "DELETE"
+msgstr "LÖSCHEN"
+
+msgid "DELETE LOCAL"
+msgstr "LOKAL LÖSCHEN"
+
+msgid "DEMO TRACK"
+msgstr "DEMO-TITEL"
+
+msgid "DVS AUDIO"
+msgstr "DVS AUDIO"
+
+msgid "DVS audio input"
+msgstr "DVS-Audioeingang"
+
+msgid "DVS calibration offset milliseconds"
+msgstr "DVS-Kalibrierungsversatz in Millisekunden"
+
+msgid "DVS decoder license and source"
+msgstr "DVS-Decoder-Lizenz und -Quelle"
+
+msgid "DVS decoder license and source text"
+msgstr "DVS-Decoder-Lizenz und -Quelle (Text)"
+
+msgid "DVS license and source"
+msgstr "DVS-Lizenz und -Quelle"
+
+msgid "DVS record edition"
+msgstr "DVS-Aufnahmeausgabe"
+
+msgid "Datei"
+msgstr "Datei"
+
+msgid "Daten an einen anderen Rechner senden · zulassen"
+msgstr "Daten an einen anderen Rechner senden · zulassen"
+
+msgid "Deaktiviert. Wähle einen Anbieter und speichere die Zuordnung."
+msgstr "Deaktiviert. Wähle einen Anbieter und speichere die Zuordnung."
+
+msgid "Deck "
+msgstr "Deck "
+
+msgid "Deck A"
+msgstr "Deck A"
+
+msgid "Deck A headphone cue"
+msgstr "Deck A Headphone-Cue"
+
+msgid "Deck A · pre-fader"
+msgstr "Deck A · Pre-Fader"
+
+msgid "Deck B"
+msgstr "Deck B"
+
+msgid "Deck B headphone cue"
+msgstr "Deck B Headphone-Cue"
+
+msgid "Deck B · pre-fader"
+msgstr "Deck B · Pre-Fader"
+
+msgid "Deck BPM"
+msgstr "Deck-BPM"
+
+msgid "Deck C"
+msgstr "Deck C"
+
+msgid "Deck D"
+msgstr "Deck D"
+
+msgid "Deck view"
+msgstr "Deck-Ansicht"
+
+msgid "Decks"
+msgstr "Decks"
+
+msgid "Decline sharing selected crash report"
+msgstr "Freigabe des ausgewählten Absturzberichts ablehnen"
+
+msgid "Delay"
+msgstr "Verzögerung"
+
+msgid "Delay (ms)"
+msgstr "Verzögerung (ms)"
+
+msgid "Delay effects panel"
+msgstr "Verzögerungseffekte-Panel"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete crate"
+msgstr "Kiste löschen"
+
+msgid "Delete point"
+msgstr "Punkt löschen"
+
+msgid "Delete selected local crash report and dump"
+msgstr "Ausgewählten lokalen Absturzbericht und Dump löschen"
+
+msgid "Der Assistent benötigt Chat und Tool-Aufrufe."
+msgstr "Der Assistent benötigt Chat und Tool-Aufrufe."
+
+msgid "Destination C"
+msgstr "Ziel C"
+
+msgid "Destination track"
+msgstr "Ziel-Track"
+
+msgid "Dieses Modell unterstützt keine Embeddings."
+msgstr "Dieses Modell unterstützt keine Embeddings."
+
+msgid "Difficult transitions"
+msgstr "Schwierige Übergänge"
+
+msgid "Discard"
+msgstr "Verwerfen"
+
+msgid "Discard cue trim"
+msgstr "Cue-Schnitt verwerfen"
+
+msgid "Discovered local models"
+msgstr "Entdeckte lokale Modelle"
+
+msgid "Dismiss ChatGPT plan introduction"
+msgstr "ChatGPT-Plan-Einführung verwerfen"
+
+msgid "Display-only slot. No Deck C/D audio engine or input routing."
+msgstr "Nur-Anzeige-Slot. Keine Deck C/D-Audio-Engine oder Eingaberoutung."
+
+msgid "Down"
+msgstr "Nach unten"
+
+msgid "Dr. DJ Pro – Hilfe"
+msgstr "Dr. DJ Pro – Hilfe"
+
+msgid "DrDJ Pro · Version "
+msgstr "DrDJ Pro · Version "
+
+msgid "DrDJ Web"
+msgstr "DrDJ Web"
+
+msgid "DrDJ generic remote display"
+msgstr "DrDJ generisches Remote-Display"
+
+msgid "Drums · B minus A   "
+msgstr "Drums · B minus A   "
+
+msgid "Dry/Wet "
+msgstr "Dry/Wet "
+
+msgid "Du verwendest deinen ChatGPT-Tarif"
+msgstr "Du verwendest deinen ChatGPT-Tarif"
+
+msgid "Duplizieren"
+msgstr "Duplizieren"
+
+msgid "Duration"
+msgstr "Dauer"
+
+msgid "Duration (s)"
+msgstr "Dauer (s)"
+
+msgid "E"
+msgstr "E"
+
+msgid "EDIT"
+msgstr "BEARBEITEN"
+
+msgid "EDIT GRID"
+msgstr "RASTER BEARBEITEN"
+
+msgid "EJECT"
+msgstr "AUSWERFEN"
+
+msgid "ENABLE"
+msgstr "AKTIVIEREN"
+
+msgid "EQ"
+msgstr "EQ"
+
+msgid "Edit chord comparison timing"
+msgstr "Chord-Vergleichszeitpunkt bearbeiten"
+
+msgid "Edit confirmed cover labels"
+msgstr "Bestätigte Cover-Labels bearbeiten"
+
+msgid "Einstellungen"
+msgstr "Einstellungen"
+
+msgid "Embeddings"
+msgstr "Embeddings"
+
+msgid "Empty slot"
+msgstr "Leerer Slot"
+
+msgid "Enable selected HID controller"
+msgstr "Ausgewählten HID-Controller aktivieren"
+
+msgid "Enable selected cue and auto-loop quantization on both decks; disabling cancels queued cue triggers and retains deck preferences"
+msgstr "Ausgewählte Cue- und Auto-Loop-Quantisierung auf beiden Decks aktivieren; Deaktivierung hebt wartende Cue-Auslöser auf und behält Deck-Einstellungen bei"
+
+msgid "Enabled (unchecked = bypass)"
+msgstr "Aktiviert (abgewählt = Umgehung)"
+
+msgid "End"
+msgstr "Ende"
+
+msgid "End run"
+msgstr "Ende der Wiederholung"
+
+msgid "End take"
+msgstr "Ende des Takes"
+
+msgid "Energy"
+msgstr "Energie"
+
+msgid "Entfernen"
+msgstr "Entfernen"
+
+msgid "Entfernen bestätigen"
+msgstr "Entfernen bestätigen"
+
+msgid "Entry (s)"
+msgstr "Einstieg (s)"
+
+msgid "Entry time in seconds"
+msgstr "Einstiegszeit in Sekunden"
+
+msgid "Entry · "
+msgstr "Einstieg · "
+
+msgid "Erklärungen"
+msgstr "Erklärungen"
+
+msgid "Erklärungen benötigen Chat."
+msgstr "Erklärungen benötigen Chat."
+
+msgid "Erneut laden"
+msgstr "Neu laden"
+
+msgid "Events"
+msgstr "Ereignisse"
+
+msgid "Exact word or phrase, or leave blank for all"
+msgstr "Genauer Wortlaut oder Phrase, oder leer lassen für alle"
+
+msgid "Exclude this file"
+msgstr "Diese Datei ausschließen"
+
+msgid "Excluded from import"
+msgstr "Vom Import ausgeschlossen"
+
+msgid "Existing automation points"
+msgstr "Vorhandene Automatisierungspunkte"
+
+msgid "Exit (s)"
+msgstr "Ausstieg (s)"
+
+msgid "Exit time in seconds"
+msgstr "Ausstiegszeit in Sekunden"
+
+msgid "Exit · "
+msgstr "Ausstieg · "
+
+msgid "Explicit target MIDI pitch"
+msgstr "Explizites Ziel-MIDI-Pitch"
+
+msgid "Exponential"
+msgstr "Exponentiell"
+
+msgid "Export WAV"
+msgstr "WAV exportieren"
+
+msgid "Export WAV copy"
+msgstr "WAV-Kopie exportieren"
+
+msgid "Export accompaniment MIDI"
+msgstr "Begleitung MIDI exportieren"
+
+msgid "Export confirmed chords from source passage A"
+msgstr "Bestätigte Akkorde aus Quellpassage A exportieren"
+
+msgid "Export confirmed chords from source passage B"
+msgstr "Bestätigte Akkorde aus Quellpassage B exportieren"
+
+msgid "Export interval end"
+msgstr "Export-Intervallende"
+
+msgid "Export interval start"
+msgstr "Export-Intervallstart"
+
+msgid "Export melody MIDI"
+msgstr "Melodie MIDI exportieren"
+
+msgid "Export package…"
+msgstr "Paket exportieren…"
+
+msgid "Export processed WAV copy"
+msgstr "Verarbeitete WAV-Kopie exportieren"
+
+msgid "Export video"
+msgstr "Video exportieren"
+
+msgid "Externes Display öffnen"
+msgstr "Externes Display öffnen"
+
+msgid "FILTER OFF"
+msgstr "FILTER AUS"
+
+msgid "FOLDER"
+msgstr "ORDNER"
+
+msgid "FX"
+msgstr "FX"
+
+msgid "FX session only"
+msgstr "Nur FX-Sitzung"
+
+msgid "Faster"
+msgstr "Schneller"
+
+msgid "Faster tempo interpretation"
+msgstr "Schnellere Tempo-Interpretation"
+
+msgid "Feedback "
+msgstr "Feedback "
+
+msgid "Fehlende Datei suchen…"
+msgstr "Fehlende Datei suchen…"
+
+msgid "Fehlerberichte…"
+msgstr "Fehlerberichte…"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Fill · 1 bar"
+msgstr "Füllen · 1 Takt"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Filter intensity "
+msgstr "Filterintensität "
+
+msgid "Find bridges"
+msgstr "Brücken finden"
+
+msgid "Find clipped peaks"
+msgstr "Abgeschnittene Peaks finden"
+
+msgid "Find keys at entry and exit"
+msgstr "Schlüssel am Ein- und Ausgang finden"
+
+msgid "Find transposition variants"
+msgstr "Transpositionsvarianten finden"
+
+msgid "Find variants"
+msgstr "Varianten finden"
+
+msgid "Find vocal overlaps"
+msgstr "Vokale Überlappungen finden"
+
+msgid "Fine-tune a hot cue"
+msgstr "Hot Cue feinjustieren"
+
+msgid "First"
+msgstr "Erster"
+
+msgid "First beat (s)"
+msgstr "Erster Schlag (s)"
+
+msgid "First note"
+msgstr "Erster Ton"
+
+msgid "First source beat seconds"
+msgstr "Erster Quellen-Schlag Sekunden"
+
+msgid "Follow the other playing deck; toggle off to release"
+msgstr "Dem anderen spielenden Deck folgen; zum Lösen ausschalten"
+
+msgid "Four MC4000 pads: "
+msgstr "Vier MC4000-Pads: "
+
+msgid "Four-slot sampler"
+msgstr "Sampler mit vier Slots"
+
+msgid "Free"
+msgstr "Kostenlos"
+
+msgid "Freigabe widerrufen"
+msgstr "Freigabe widerrufen"
+
+msgid "Freigegebene Anfragen nutzen deinen ChatGPT-Tarif. In den ChatGPT-Nutzungseinstellungen kannst du Verbrauch und Limits verwalten."
+msgstr "Freigegebene Anfragen nutzen deinen ChatGPT-Tarif. In den ChatGPT-Nutzungseinstellungen kannst du Verbrauch und Limits verwalten."
+
+msgid "Full mix · B minus A   "
+msgstr "Full Mix · B minus A   "
+
+msgid "Funktionen"
+msgstr "Funktionen"
+
+msgid "Für gewählten Titel ausführen"
+msgstr "Für ausgewählten Titel ausführen"
+
+msgid "GO"
+msgstr "LOS"
+
+msgid "GRID OFF"
+msgstr "GRID AUS"
+
+msgid "Gain"
+msgstr "Gain"
+
+msgid "Generate bass and chord variants"
+msgstr "Bass- und Akkordvarianten generieren"
+
+msgid "Generate variants"
+msgstr "Varianten generieren"
+
+msgid "Generic remote framebuffer"
+msgstr "Generisches Remote-Framebuffer"
+
+msgid "Gespeicherter Schlüssel · zum Ersetzen hier eingeben"
+msgstr "Gespeicherter Schlüssel · zum Ersetzen hier eingeben"
+
+msgid "Gig plan"
+msgstr "Gig-Plan"
+
+msgid "Gig planning"
+msgstr "Gig-Planung"
+
+msgid "Gig planning notice"
+msgstr "Hinweis zur Gig-Planung"
+
+msgid "Gig rule reason"
+msgstr "Gig-Regelgrund"
+
+msgid "Gig warning for selected track"
+msgstr "Gig-Warnung für ausgewählten Titel"
+
+msgid "Global Quantize"
+msgstr "Globales Quantize"
+
+msgid "HEADPHONE CUE — OUT 3/4"
+msgstr "HEADPHONE CUE — OUT 3/4"
+
+msgid "HEADPHONE LEVEL "
+msgstr "HEADPHONE LEVEL "
+
+msgid "HID"
+msgstr "HID"
+
+msgid "HID collection details"
+msgstr "HID-Sammlungsdetails"
+
+msgid "HID collection selection"
+msgstr "HID-Sammlungsselektion"
+
+msgid "HIDE LIBRARY"
+msgstr "LIBRARY AUSBLINDEN"
+
+msgid "HIGH "
+msgstr "HIGH "
+
+msgid "HOLD +2%"
+msgstr "HALTEN +2%"
+
+msgid "HOLD −2%"
+msgstr "HALTEN −2%"
+
+msgid "HOME"
+msgstr "STARTSEITE"
+
+msgid "HP "
+msgstr "HP "
+
+msgid "HTTP an einen anderen Rechner · nur ohne Schlüssel zulassen"
+msgstr "HTTP an einen anderen Rechner zulassen – nur ohne Schlüssel"
+
+msgid "HTTPS destination (save before sending)"
+msgstr "HTTPS-Ziel (vor dem Senden speichern)"
+
+msgid "Handbuch"
+msgstr "Handbuch"
+
+msgid "Handbuch öffnen"
+msgstr "Handbuch öffnen"
+
+msgid "Headphone cue master mix"
+msgstr "Headphone-Cue-Mastermix"
+
+msgid "Headphone monitor gain"
+msgstr "Headphone-Monitor-Verstärkung"
+
+msgid "Headphone monitor panel"
+msgstr "Headphone-Monitor-Panel"
+
+msgid "Headphone preview"
+msgstr "Headphone-Preview"
+
+msgid "Hear A → B"
+msgstr "Höre A → B"
+
+msgid "Hear B → C"
+msgstr "Höre B → C"
+
+msgid "Hear bass"
+msgstr "Bass hören"
+
+msgid "Hear chords"
+msgstr "Akkorde hören"
+
+msgid "Hear first 16 s"
+msgstr "Erste 16 s hören"
+
+msgid "Hear loudness-matched processed passage"
+msgstr "Lautstärken-gleichgemachten verarbeiteten Abschnitt hören"
+
+msgid "Hear notes"
+msgstr "Noten hören"
+
+msgid "Hear original"
+msgstr "Original hören"
+
+msgid "Hear original passage"
+msgstr "Originalabschnitt hören"
+
+msgid "Hear overlap"
+msgstr "Überlappung hören"
+
+msgid "Hear pair"
+msgstr "Paar hören"
+
+msgid "Hear sampler groove"
+msgstr "Sampler-Groove hören"
+
+msgid "Hear source"
+msgstr "Quelle hören"
+
+msgid "Hear take"
+msgstr "Take hören"
+
+msgid "Hear target"
+msgstr "Ziel hören"
+
+msgid "Hear tempo interpretations from diagnosis"
+msgstr "Tempo-Interpretationen aus Diagnose hören"
+
+msgid "Hear transition"
+msgstr "Übergang hören"
+
+msgid "Hearing a take requires a separate headphone output."
+msgstr "Zum Hören eines Takes ist ein separater Kopfhörerausgang erforderlich."
+
+msgid "Hide track library"
+msgstr "Titelbibliothek ausblenden"
+
+msgid "High"
+msgstr "Hoch"
+
+msgid "High-pass"
+msgstr "Hochpass"
+
+msgid "Hilfe"
+msgstr "Hilfe"
+
+msgid "Hilfe wird geöffnet …"
+msgstr "Hilfe wird geöffnet …"
+
+msgid "History"
+msgstr "Verlauf"
+
+msgid "Hold pointer, Space or Return; first input owns the gesture until release"
+msgstr "Zeiger, Leertaste oder Eingabetaste gedrückt halten; die erste Eingabe hat die Geste bis zur Loslassung inne"
+
+msgid "Hook practice"
+msgstr "Hook-Übung"
+
+msgid "Hot cue to edit"
+msgstr "Hot Cue zum Bearbeiten"
+
+msgid "IMPORT / SYNC"
+msgstr "IMPORT / SYNC"
+
+msgid "IN"
+msgstr "IN"
+
+msgid "Import comparison details"
+msgstr "Vergleichsdetails importieren"
+
+msgid "Import file number"
+msgstr "Importierte Dateinummer"
+
+msgid "Import into the target crate on the left. Files stay in their original location."
+msgstr "In die Ziel-Crate links importieren. Dateien verbleiben am ursprünglichen Speicherort."
+
+msgid "Import library files"
+msgstr "Bibliotheksdateien importieren"
+
+msgid "Import library folder"
+msgstr "Bibliotheksordner importieren"
+
+msgid "Import review status"
+msgstr "Überprüfungsstatus importieren"
+
+msgid "In (s)"
+msgstr "In (s)"
+
+msgid "Include / exclude clip"
+msgstr "Clip ein-/ausschließen"
+
+msgid "Include this file"
+msgstr "Diese Datei einbeziehen"
+
+msgid "Independent cue unavailable"
+msgstr "Unabhängiger Cue nicht verfügbar"
+
+msgid "Independent headphone cue requires an output device with at least four channels."
+msgstr "Unabhängige Headphone-Cue erfordert ein Ausgabegerät mit mindestens vier Kanälen."
+
+msgid "Information schließen"
+msgstr "Informationen schließen"
+
+msgid "Initial BPM for a new grid. Use Edit Grid for an existing grid."
+msgstr "Initiales BPM für ein neues Grid. Verwenden Sie „Grid bearbeiten“ für ein bestehendes Grid."
+
+msgid "Inspect local key changes"
+msgstr "Lokale Tonartänderungen prüfen"
+
+msgid "Intensity (%)"
+msgstr "Intensität (%)"
+
+msgid "JOG IN"
+msgstr "JOG IN"
+
+msgid "JOG OFF"
+msgstr "JOG OFF"
+
+msgid "JOG OUT"
+msgstr "JOG OUT"
+
+msgid "JUMP"
+msgstr "SPRINGEN"
+
+msgid "Jog touched"
+msgstr "Jog berührt"
+
+msgid "KEEP LOCAL"
+msgstr "LOKAL BEHALTEN"
+
+msgid "KEY "
+msgstr "TONART "
+
+msgid "KEY —"
+msgstr "TONART —"
+
+msgid "KEYLOCK"
+msgstr "KEYLOCK"
+
+msgid "KI"
+msgstr "KI"
+
+msgid "Kapitel auswählen"
+msgstr "Kapitel auswählen"
+
+msgid "Kapiteltext"
+msgstr "Kapiteltext"
+
+msgid "Keep"
+msgstr "Beibehalten"
+
+msgid "Keep editing"
+msgstr "Bearbeitung fortsetzen"
+
+msgid "Keep incoming file"
+msgstr "Eingehende Datei beibehalten"
+
+msgid "Keep original pitch"
+msgstr "Original-Pitch beibehalten"
+
+msgid "Keep position "
+msgstr "Position beibehalten "
+
+msgid "Key"
+msgstr "Tonart"
+
+msgid "Key at entry"
+msgstr "Tonart beim Eintritt"
+
+msgid "Key at exit"
+msgstr "Tonart beim Austritt"
+
+msgid "Key unknown"
+msgstr "Tonart unbekannt"
+
+msgid "Key variants"
+msgstr "Tonartvarianten"
+
+msgid "Kontext"
+msgstr "Kontext"
+
+msgid "Konto trennen"
+msgstr "Konto trennen"
+
+msgid "Konto verbunden · Tarifzugang derzeit nicht verfügbar"
+msgstr "Konto verbunden · Tarifzugang derzeit nicht verfügbar"
+
+msgid "Kopfhörer und Vorhören…"
+msgstr "Kopfhörer und Vorhören…"
+
+msgid "LOAD"
+msgstr "LOAD"
+
+msgid "LOAD A"
+msgstr "LOAD A"
+
+msgid "LOAD B"
+msgstr "LOAD B"
+
+msgid "LOAD MAPPING"
+msgstr "LOAD MAPPING"
+
+msgid "LOOP"
+msgstr "LOOP"
+
+msgid "LOW "
+msgstr "LOW "
+
+msgid "LP "
+msgstr "LP "
+
+msgid "Last crash upload result"
+msgstr "Ergebnis des letzten Absturz-Uploads"
+
+msgid "Layer"
+msgstr "Layer"
+
+msgid "Layer combination name"
+msgstr "Name der Layer-Kombination"
+
+msgid "Layers"
+msgstr "Layers"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Legacy knobs: Wet / Feedback / Time"
+msgstr "Legacy-Knobs: Wet / Feedback / Time"
+
+msgid "Length (s)"
+msgstr "Länge (s)"
+
+msgid "Level (%)"
+msgstr "Level (%)"
+
+msgid "Level (dB)"
+msgstr "Level (dB)"
+
+msgid "Levels"
+msgstr "Lautstärken"
+
+msgid "Library"
+msgstr "Bibliothek"
+
+msgid "Library & Ansicht"
+msgstr "Bibliothek & Ansicht"
+
+msgid "Library analysis progress"
+msgstr "Bibliotheksanalysefortschritt"
+
+msgid "Library page"
+msgstr "Bibliotheksseite"
+
+msgid "Library search"
+msgstr "Bibliothekssuche"
+
+msgid "Library storage status"
+msgstr "Bibliotheksspeicherstatus"
+
+msgid "Library track "
+msgstr "Bibliothekstitel "
+
+msgid "Library-Auswahl · Titel und Interpret"
+msgstr "Bibliotheksauswahl · Titel und Interpret"
+
+msgid "Linear"
+msgstr "Linear"
+
+msgid "Link selected audio"
+msgstr "Ausgewähltes Audio verknüpfen"
+
+msgid "Load A"
+msgstr "In Deck A laden"
+
+msgid "Load B"
+msgstr "In Deck B laden"
+
+msgid "Load HID mapping profile"
+msgstr "HID-Zuordnungsprofil laden"
+
+msgid "Load selected into deck A"
+msgstr "Ausgewähltes in Deck A laden"
+
+msgid "Load selected into deck B"
+msgstr "Ausgewähltes in Deck B laden"
+
+msgid "Loading browser"
+msgstr "Browser wird geladen"
+
+msgid "Local AI only"
+msgstr "Nur lokale KI"
+
+msgid "Local key sections"
+msgstr "Lokale Key-Abschnitte"
+
+msgid "Local key status"
+msgstr "Lokaler Key-Status"
+
+msgid "Local key timeline"
+msgstr "Lokale Key-Zeitachse"
+
+msgid "Local keys"
+msgstr "Lokale Keys"
+
+msgid "Lock grid"
+msgstr "Raster sperren"
+
+msgid "Logarithmic"
+msgstr "Logarithmisch"
+
+msgid "Lokale KI erkennen"
+msgstr "Lokale KI erkennen"
+
+msgid "Lokaler Modellserver · Schlüssel optional"
+msgstr "Lokaler Modellserver · Key optional"
+
+msgid "Loop"
+msgstr "Loop"
+
+msgid "Loop name"
+msgstr "Loop-Name"
+
+msgid "Loops einrasten"
+msgstr "Loops einrasten"
+
+msgid "Low"
+msgstr "Tief"
+
+msgid "Low EQ (dB)"
+msgstr "Low EQ (dB)"
+
+msgid "Low-level phono signal"
+msgstr "Low-Level-Phonosignal"
+
+msgid "Low-pass"
+msgstr "Tiefpass"
+
+msgid "MATCH"
+msgstr "MATCH"
+
+msgid "MC: HOT CUES"
+msgstr "MC: HOT CUES"
+
+msgid "MC: SAMPLER"
+msgstr "MC: SAMPLER"
+
+msgid "MID "
+msgstr "MITTE "
+
+msgid "MIDI A"
+msgstr "MIDI A"
+
+msgid "MIDI B"
+msgstr "MIDI B"
+
+msgid "MIDI scene"
+msgstr "MIDI-Szene"
+
+msgid "MIDI scene editor"
+msgstr "MIDI-Szeneneditor"
+
+msgid "MIDI-Controller…"
+msgstr "MIDI-Controller…"
+
+msgid "MISSING"
+msgstr "FEHLEND"
+
+msgid "MON"
+msgstr "MON"
+
+msgid "Major"
+msgstr "Dur"
+
+msgid "Map notes"
+msgstr "Noten zuordnen"
+
+msgid "Mark as "
+msgstr "Markieren als "
+
+msgid "Mark clip"
+msgstr "Clip markieren"
+
+msgid "Mark overlap"
+msgstr "Überlappung markieren"
+
+msgid "Marked interval and duration"
+msgstr "Markierter Intervall und Dauer"
+
+msgid "Master"
+msgstr "Master"
+
+msgid "Master mix"
+msgstr "Master-Mix"
+
+msgid "Master-Ausgang"
+msgstr "Master-Ausgang"
+
+msgid "Match file…"
+msgstr "Datei abgleichen…"
+
+msgid "Match title, artist, album or path"
+msgstr "Titel, Künstler, Album oder Pfad abgleichen"
+
+msgid "Max BPM Δ"
+msgstr "Max. BPM-Δ"
+
+msgid "Max semitones"
+msgstr "Max. Halbtöne"
+
+msgid "Max shift (ms)"
+msgstr "Max. Verschiebung (ms)"
+
+msgid "Maximum BPM difference"
+msgstr "Maximale BPM-Differenz"
+
+msgid "Maximum absolute transposition in semitones"
+msgstr "Maximale absolute Tonhöhenverschiebung in Halbtönen"
+
+msgid "Maximum bridge transposition in semitones"
+msgstr "Maximale Bridge-Transposition in Halbtönen"
+
+msgid "Measure loudness"
+msgstr "Lautstärke messen"
+
+msgid "Measure size"
+msgstr "Taktgröße"
+
+msgid "Melody"
+msgstr "Melodie"
+
+msgid "Mid"
+msgstr "Mitten"
+
+msgid "Milliseconds"
+msgstr "Millisekunden"
+
+msgid "Missing"
+msgstr "Fehlend"
+
+msgid "Missing file: "
+msgstr "Fehlende Datei: "
+
+msgid "Mix in (s)"
+msgstr "Mix ein (s)"
+
+msgid "Mix out (s)"
+msgstr "Mix aus (s)"
+
+msgid "Mix window seconds"
+msgstr "Mix-Fenster in Sekunden"
+
+msgid "Mixer"
+msgstr "Mixer"
+
+msgid "Modell"
+msgstr "Modell"
+
+msgid "Modelle abrufen"
+msgstr "Modelle abrufen"
+
+msgid "Modellserver"
+msgstr "Modellserver"
+
+msgid "Modern"
+msgstr "Modern"
+
+msgid "Mono/stereo, up to10s /480000 source frames. Restored samples stay stopped."
+msgstr "Mono/Stereo, bis zu 10s / 480000 Quellframes. Wiederhergestellte Samples bleiben gestoppt."
+
+msgid "Move column "
+msgstr "Spalte verschieben "
+
+msgid "Move one frame earlier"
+msgstr "Ein Frame früher verschieben"
+
+msgid "Move one frame later"
+msgstr "Ein Frame später verschieben"
+
+msgid "Move one quarter beat earlier"
+msgstr "Ein Viertel-Takt früher verschieben"
+
+msgid "Move one quarter beat later"
+msgstr "Ein Viertel-Takt später verschieben"
+
+msgid "Move prep track down"
+msgstr "Vorbereitungsspur nach unten verschieben"
+
+msgid "Move prep track up"
+msgstr "Vorbereitungsspur nach oben verschieben"
+
+msgid "Musikdateien importieren…"
+msgstr "Musikdateien importieren…"
+
+msgid "Musikordner importieren…"
+msgstr "Musikordner importieren…"
+
+msgid "Must play"
+msgstr "Muss spielen"
+
+msgid "Must play · fulfilled"
+msgstr "Must Play · erfüllt"
+
+msgid "Must play · pending"
+msgstr "Must Play · ausstehend"
+
+msgid "My scene"
+msgstr "Meine Szene"
+
+msgid "My set"
+msgstr "Mein Set"
+
+msgid "NEXT"
+msgstr "NÄCHSTE"
+
+msgid "NO EST."
+msgstr "KEINE SCHÄTZUNG"
+
+msgid "NUDGE"
+msgstr "NUDGE"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Native web content"
+msgstr "Native Web-Inhalte"
+
+msgid "Natural minor"
+msgstr "Natürliches Moll"
+
+msgid "Nearest beat"
+msgstr "Nächster Beat"
+
+msgid "Neuer Anbieter"
+msgstr "Neuer Anbieter"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "New AI credential"
+msgstr "Neue KI-Anmeldung"
+
+msgid "New crate"
+msgstr "Neue Crate"
+
+msgid "New gig name"
+msgstr "Neuer Gig-Name"
+
+msgid "New mark on selected track"
+msgstr "Neue Markierung auf ausgewähltem Track"
+
+msgid "New smart crate"
+msgstr "Neue Smart Crate"
+
+msgid "New subcrate"
+msgstr "Neue Subcrate"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Next chord interval"
+msgstr "Nächster Chord-Intervall"
+
+msgid "Next grid"
+msgstr "Nächster Grid"
+
+msgid "Next import file"
+msgstr "Nächste Importdatei"
+
+msgid "Next library page"
+msgstr "Nächste Bibliotheksseite"
+
+msgid "Next page"
+msgstr "Nächste Seite"
+
+msgid "Next sample"
+msgstr "Nächstes Sample"
+
+msgid "No active gig"
+msgstr "Kein aktiver Gig"
+
+msgid "No data connected"
+msgstr "Keine Datenverbindung"
+
+msgid "No report selected"
+msgstr "Kein Bericht ausgewählt"
+
+msgid "No saved rule"
+msgstr "Keine gespeicherte Regel"
+
+msgid "No second sample"
+msgstr "Kein zweites Sample"
+
+msgid "No track data. Transport and scratch unavailable."
+msgstr "Keine Trackdaten. Transport und Scratch nicht verfügbar."
+
+msgid "No track loaded"
+msgstr "Kein Track geladen"
+
+msgid "Normal pads"
+msgstr "Normale Pads"
+
+msgid "Nur lokale KI"
+msgstr "Nur lokale KI"
+
+msgid "Nur lokale KI ist aktiv. Für Cloud-Tests und Anfragen oben ausschalten."
+msgstr "Nur lokale KI ist aktiv. Für Cloud-Tests und Anfragen oben ausschalten."
+
+msgid "OFF"
+msgstr "AUS"
+
+msgid "OFFSET ms"
+msgstr "OFFSET ms"
+
+msgid "OPEN PADS"
+msgstr "PADS ÖFFNEN"
+
+msgid "OUT"
+msgstr "OUT"
+
+msgid "OUT 1/2"
+msgstr "OUT 1/2"
+
+msgid "OUTPUT DEVICE — apply now with paused decks, or save for next start"
+msgstr "OUTPUT DEVICE — jetzt anwenden mit pausierten Decks oder für nächsten Start speichern"
+
+msgid "One-shot tempo and selected beat or bar phase; both decks playing, loops off"
+msgstr "One-Shot-Tempo und ausgewählter Beat oder Taktphase; beide Decks spielen, Loops aus"
+
+msgid "One-shot tempo from other deck manual grid; phase unchanged"
+msgstr "One-Shot-Tempo vom anderen Deck manuelles Grid; Phase unverändert"
+
+msgid "Only redacted text is sent. Binary minidumps stay on this computer."
+msgstr "Nur redigierter Text wird gesendet. Binäre Minidumps bleiben auf diesem Computer."
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Open generic remote display"
+msgstr "Generisches Remote-Display öffnen"
+
+msgid "Open gig planning"
+msgstr "Gig-Planung öffnen"
+
+msgid "Open iTunes Music XML library"
+msgstr "iTunes Music XML-Bibliothek öffnen"
+
+msgid "Open metadata diagnosis"
+msgstr "Metadaten-Diagnose öffnen"
+
+msgid "Open package…"
+msgstr "Paket öffnen…"
+
+msgid "Open saved set"
+msgstr "Gespeicherte Set öffnen"
+
+msgid "Open set planning"
+msgstr "Set-Planung öffnen"
+
+msgid "Open the finder to scan USB devices"
+msgstr "Finder öffnen, um USB-Geräte zu scannen"
+
+msgid "Opt in to automatic text crash sharing"
+msgstr "Zustimmung zur automatischen Text-Crashfreigabe"
+
+msgid "Option+"
+msgstr "Option+"
+
+msgid "Optional"
+msgstr "Optional"
+
+msgid "Optional media-folder override"
+msgstr "Optionale Medien-Ordner-Überschreibung"
+
+msgid "Optional standard MIDI input is stopped"
+msgstr "Optionales Standard-MIDI-Eingabe ist gestoppt"
+
+msgid "Optional standard MIDI pads: notes 1-8 control A cues, 9-16 B cues"
+msgstr "Optionale Standard-MIDI-Pads: Notes 1-8 steuern A-Cues, 9-16 B-Cues"
+
+msgid "Optional. Leave blank for unknown energy."
+msgstr "Optional. Für unbekannte Energie leer lassen."
+
+msgid "Order variation seed"
+msgstr "Seed für Reihenfolgenvariation"
+
+msgid "Ordered iTunes tracks"
+msgstr "Sortierte iTunes-Tracks"
+
+msgid "Original"
+msgstr "Original"
+
+msgid "Original / isolated file"
+msgstr "Original / isolierte Datei"
+
+msgid "Original only"
+msgstr "Nur Original"
+
+msgid "Original order · check positions to keep"
+msgstr "Originalreihenfolge · Positionen zum Beibehalten prüfen"
+
+msgid "Out (s)"
+msgstr "Aus (s)"
+
+msgid "Output length seconds"
+msgstr "Ausgabedauer in Sekunden"
+
+msgid "Outside range"
+msgstr "Außerhalb des Bereichs"
+
+msgid "Overlapping vocals on transition timeline"
+msgstr "Überlappende Vocals auf der Übergangs-Zeitachse"
+
+msgid "PAUSE"
+msgstr "PAUSE"
+
+msgid "PAUSED"
+msgstr "PAUSIERT"
+
+msgid "PFL"
+msgstr "PFL"
+
+msgid "PFL needs separate headphones"
+msgstr "PFL benötigt separate Kopfhörer"
+
+msgid "PFL needs separate headphones (3/4)"
+msgstr "PFL benötigt separate Kopfhörer (3/4)"
+
+msgid "PFL needs separate headphones. "
+msgstr "PFL benötigt separate Kopfhörer. "
+
+msgid "PHASE"
+msgstr "PHASE"
+
+msgid "PITCH"
+msgstr "PITCH"
+
+msgid "PITCH "
+msgstr "PITCH "
+
+msgid "PLAY"
+msgstr "PLAY"
+
+msgid "PLAYING"
+msgstr "PLAYING"
+
+msgid "POSITION "
+msgstr "POSITION "
+
+msgid "PROCESS QUEUE"
+msgstr "PROZESSWARTESCHLANGE"
+
+msgid "PROFILE: "
+msgstr "PROFIL: "
+
+msgid "Pad "
+msgstr "Pad "
+
+msgid "Pad 1"
+msgstr "Pad 1"
+
+msgid "Pad 2"
+msgstr "Pad 2"
+
+msgid "Pad 3"
+msgstr "Pad 3"
+
+msgid "Pad 4"
+msgstr "Pad 4"
+
+msgid "Pad playback correction in cents"
+msgstr "Pad-Playback-Korrektur in Cents"
+
+msgid "Pad tools"
+msgstr "Pad-Tools"
+
+msgid "Pan (L/R)"
+msgstr "Pan (L/R)"
+
+msgid "Passage comparison"
+msgstr "Passagenvergleich"
+
+msgid "Passage duration, one to sixteen seconds"
+msgstr "Passagen-Dauer, ein bis sechzehn Sekunden"
+
+msgid "Passage start in seconds"
+msgstr "Passagenstart in Sekunden"
+
+msgid "Passages"
+msgstr "Passagen"
+
+msgid "Pattern target"
+msgstr "Muster-Ziel"
+
+msgid "Pattern transport"
+msgstr "Muster-Transport"
+
+msgid "Patterns / Fill"
+msgstr "Patterns / Fill"
+
+msgid "Paused"
+msgstr "Pausiert"
+
+msgid "Percussive / tonal"
+msgstr "Percussive / tonal"
+
+msgid "Percussive and tonal energy on the track timeline"
+msgstr "Percussive und tonale Energie auf der Track-Zeitachse"
+
+msgid "Performance layout"
+msgstr "Performance-Layout"
+
+msgid "Piano · Start (s)"
+msgstr "Klavier · Start (s)"
+
+msgid "Pick "
+msgstr "Auswählen "
+
+msgid "Pitch"
+msgstr "Tonhöhe"
+
+msgid "Pitch (st)"
+msgstr "Tonhöhe (Stufe)"
+
+msgid "Play base"
+msgstr "Basis abspielen"
+
+msgid "Play selected hook"
+msgstr "Ausgewählten Hook abspielen"
+
+msgid "Playable set (all media)"
+msgstr "Spielbare Setliste (alle Medien)"
+
+msgid "Playback history"
+msgstr "Wiedergabeverlauf"
+
+msgid "Playhead"
+msgstr "Playhead"
+
+msgid "Playing"
+msgstr "Wiedergabe"
+
+msgid "Point time relative to clip"
+msgstr "Punktzeit relativ zum Clip"
+
+msgid "Portable sets"
+msgstr "Portable Sets"
+
+msgid "Portables Set exportieren…"
+msgstr "Portable Sets exportieren…"
+
+msgid "Position (s)"
+msgstr "Position (s)"
+
+msgid "Post-crash consent request"
+msgstr "Post-Crash-Einwilligungsanfrage"
+
+msgid "Post-fader bus sample peak"
+msgstr "Post-Fader-Bus-Sample-Peak"
+
+msgid "Pre-fader headphone cue"
+msgstr "Pre-Fader-Headphone-Cue"
+
+msgid "Prep Queue"
+msgstr "Vorbereitungs-Warteschlange"
+
+msgid "Prepare"
+msgstr "Vorbereiten"
+
+msgid "Prepare analysis results"
+msgstr "Analyseergebnisse vorbereiten"
+
+msgid "Prepared bass stem"
+msgstr "Vorbereiteter Bass-Stem"
+
+msgid "Prepared vocal stem"
+msgstr "Vorbereiteter Vocal-Stem"
+
+msgid "Preparing Sync; activate to cancel"
+msgstr "Sync wird vorbereitet; zum Abbrechen aktivieren"
+
+msgid "Preview and arrange the selected crate"
+msgstr "Ausgewählten Crate vorselektieren und arrangieren"
+
+msgid "Previous"
+msgstr "Vorheriger"
+
+msgid "Previous chord interval"
+msgstr "Vorheriger Chord-Intervall"
+
+msgid "Previous crash reports found. Would you like to send their text? Select a report and choose SEND TEXT or KEEP LOCAL. Closing leaves the decision pending."
+msgstr "Vorherige Absturzberichte gefunden. Möchten Sie deren Text senden? Wählen Sie einen Bericht aus und wählen Sie TEXT SENDEN oder LOKAL BEHALTEN. Schließen lässt die Entscheidung offen."
+
+msgid "Previous import file"
+msgstr "Vorherige Importdatei"
+
+msgid "Previous library page"
+msgstr "Vorherige Bibliotheksseite"
+
+msgid "Previous sample"
+msgstr "Vorheriges Sample"
+
+msgid "Processed"
+msgstr "Verarbeitet"
+
+msgid "Project BPM"
+msgstr "Projekt-BPM"
+
+msgid "Project end"
+msgstr "Projektende"
+
+msgid "Project start seconds"
+msgstr "Projektstart Sekunden"
+
+msgid "Project tempo"
+msgstr "Projekttempo"
+
+msgid "Provider session token limit"
+msgstr "Provider-Sitzungstoken-Limit"
+
+msgid "QUANTIZE"
+msgstr "QUANTIZE"
+
+msgid "Quantisierungsraster "
+msgstr "Quantisierungsraster "
+
+msgid "Queue fill"
+msgstr "Warteschlückenfüllung"
+
+msgid "Queued reports can retry at the same destination with auto-sharing off. After a destination change, choose SEND TEXT again. KEEP LOCAL stops future attempts."
+msgstr "In der Warteschlange befindliche Berichte können bei ausgeschaltetem Auto-Sharing am selben Ziel erneut versucht werden. Nach einer Zieländerung erneut TEXT SENDEN wählen. LOKAL BEHALTEN stoppt zukünftige Versuche."
+
+msgid "READ DEVICE STRINGS"
+msgstr "GERÄTEZEICHEN KLEINLESEN"
+
+msgid "READ ONLY"
+msgstr "NUR LESEN"
+
+msgid "READ ONLY / NO AUDIO"
+msgstr "NUR LESEN / KEIN AUDIO"
+
+msgid "READING…"
+msgstr "LÄUFT…"
+
+msgid "RECALL"
+msgstr "ZURÜCKRUFEN"
+
+msgid "RECONNECT MIDI"
+msgstr "MIDI NEU VERBINDEN"
+
+msgid "REFRESH"
+msgstr "AKTUALISIEREN"
+
+msgid "RELOAD"
+msgstr "NEU LADEN"
+
+msgid "RELOOP"
+msgstr "RELOOP"
+
+msgid "REMOTE"
+msgstr "REMOTE"
+
+msgid "REMOVE"
+msgstr "ENTFERNEN"
+
+msgid "REOPEN CURRENT"
+msgstr "AKTUELLES NEU ÖFFNEN"
+
+msgid "RESET"
+msgstr "ZURÜCKSETZEN"
+
+msgid "RRGGBB"
+msgstr "RRGGBB"
+
+msgid "Re-analyze all"
+msgstr "Alle neu analysieren"
+
+msgid "Re-analyze all available library files"
+msgstr "Alle verfügbaren Bibliotheksdateien neu analysieren"
+
+msgid "Read selected USB device strings"
+msgstr "Ausgewählte USB-Geräte-Strings lesen"
+
+msgid "Reason (optional)"
+msgstr "Grund (optional)"
+
+msgid "Recall saved cue at next selected grid step"
+msgstr "Gespeicherten Cue beim nächsten ausgewählten Rasterschritt abrufen"
+
+msgid "Reconnect MC4000 controller"
+msgstr "MC4000-Controller neu verbinden"
+
+msgid "Reconnect disconnected controller"
+msgstr "Getrennten Controller neu verbinden"
+
+msgid "Record"
+msgstr "Aufnehmen"
+
+msgid "Record pad phrases and play drum fills"
+msgstr "Pad-Phrasen aufnehmen und Drum-Fills abspielen"
+
+msgid "Recording status"
+msgstr "Aufnahmestatus"
+
+msgid "Recording tempo"
+msgstr "Aufnahmetempo"
+
+msgid "Reference"
+msgstr "Referenz"
+
+msgid "Reference piano status"
+msgstr "Referenz-Piano-Status"
+
+msgid "Reference · PFL"
+msgstr "Referenz · PFL"
+
+msgid "Refresh USB devices"
+msgstr "USB-Geräte aktualisieren"
+
+msgid "Refresh audio devices"
+msgstr "Audio-Geräte aktualisieren"
+
+msgid "Refresh saved sets"
+msgstr "Gespeicherte Sets aktualisieren"
+
+msgid "Registered AI providers"
+msgstr "Registrierte KI-Anbieter"
+
+msgid "Registrierte Anbieter"
+msgstr "Registrierte Anbieter"
+
+msgid "Regular waveform"
+msgstr "Reguläre Wellenform"
+
+msgid "Relink source"
+msgstr "Quelle neu verknüpfen"
+
+msgid "Reload crate"
+msgstr "Crate neu laden"
+
+msgid "Relocate"
+msgstr "Verschieben"
+
+msgid "Relocate selected missing library track"
+msgstr "Ausgewählte fehlende Bibliothekstitel verschieben"
+
+msgid "Remote MIDI input"
+msgstr "Remote-MIDI-Eingang"
+
+msgid "Remote deck"
+msgstr "Remote-Deck"
+
+msgid "Remote first pad note"
+msgstr "Remote-erste Pad-Note"
+
+msgid "Remote pad channel"
+msgstr "Remote-Pad-Kanal"
+
+msgid "Remote pad status"
+msgstr "Remote-Pad-Status"
+
+msgid "Remote resolution"
+msgstr "Remote-Auflösung"
+
+msgid "Remote track metadata"
+msgstr "Remote-Track-Metadaten"
+
+msgid "Remote velocity curve"
+msgstr "Remote-Velocity-Kurve"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Remove clip"
+msgstr "Clip entfernen"
+
+msgid "Remove selected track from crate"
+msgstr "Ausgewählten Titel aus dem Crate entfernen"
+
+msgid "Remove selected track from prep queue"
+msgstr "Ausgewählten Titel aus der Prep-Warteschlange entfernen"
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid "Rename crate"
+msgstr "Crate umbenennen"
+
+msgid "Reopen current audio output"
+msgstr "Aktuellen Audioausgang wieder öffnen"
+
+msgid "Replace"
+msgstr "Ersetzen"
+
+msgid "Replace target"
+msgstr "Ziel ersetzen"
+
+msgid "Replace this unsaved project?"
+msgstr "Dieses ungespeicherte Projekt ersetzen?"
+
+msgid "Request"
+msgstr "Anfrage"
+
+msgid "Require maximum BPM difference on both transitions"
+msgstr "Maximale BPM-Differenz bei beiden Übergängen erfordern"
+
+msgid "Require maximum transposition on both transitions"
+msgstr "Maximale Transposition bei beiden Übergängen erfordern"
+
+msgid "Rescan"
+msgstr "Neu scannen"
+
+msgid "Rescan import files"
+msgstr "Importierte Dateien neu scannen"
+
+msgid "Rescan once this file is accessible"
+msgstr "Neu scannen, sobald diese Datei verfügbar ist"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Reset key"
+msgstr "Key zurücksetzen"
+
+msgid "Restart at Loop In"
+msgstr "Bei Loop-In neu starten"
+
+msgid "Restore analyzed key"
+msgstr "Analysierten Key wiederherstellen"
+
+msgid "Retry authorized crash reports"
+msgstr "Autorisierte Absturzberichte erneut senden"
+
+msgid "Retry library save"
+msgstr "Bibliotheksspeicherung erneut versuchen"
+
+msgid "Retry save"
+msgstr "Speicherung erneut versuchen"
+
+msgid "Review import"
+msgstr "Import überprüfen"
+
+msgid "Review library import"
+msgstr "Bibliotheksimport überprüfen"
+
+msgid "Root"
+msgstr "Grundton"
+
+msgid "Root (MIDI)"
+msgstr "Grundton (MIDI)"
+
+msgid "Run AI feature on selected track"
+msgstr "KI-Funktion für ausgewählten Track ausführen"
+
+msgid "Runtime crash log status"
+msgstr "Status des Runtime-Absturzprotokolls"
+
+msgid "SAMPLER"
+msgstr "SAMPLER"
+
+msgid "SAMPLER LEVEL "
+msgstr "SAMPLER-LEVEL "
+
+msgid "SAVE"
+msgstr "SPEICHERN"
+
+msgid "SAVE FOR NEXT START"
+msgstr "FÜR NÄCHSTEN START SPEICHERN"
+
+msgid "SAVE SETTINGS"
+msgstr "EINSTELLUNGEN SPEICHERN"
+
+msgid "SAVING…"
+msgstr "WIRD GESPEICHERT…"
+
+msgid "SCANNING…"
+msgstr "SCANNER…"
+
+msgid "SEND TEXT"
+msgstr "TEXT SENDEN"
+
+msgid "SET 1"
+msgstr "SET 1"
+
+msgid "SET METER"
+msgstr "SETZ METER"
+
+msgid "SET TEMPO"
+msgstr "TEMPO SETZEN"
+
+msgid "SET WARP"
+msgstr "WARP SETZEN"
+
+msgid "SHOW LIBRARY"
+msgstr "BIBLIOTHEK ANZEIGEN"
+
+msgid "SIMULATION"
+msgstr "SIMULATION"
+
+msgid "SLOT"
+msgstr "SLOT"
+
+msgid "SLOTS"
+msgstr "SLOTS"
+
+msgid "SMART"
+msgstr "SMART"
+
+msgid "SPLIT CUE"
+msgstr "CUE TEILEN"
+
+msgid "START"
+msgstr "START"
+
+msgid "STOP"
+msgstr "STOP"
+
+msgid "STOP A"
+msgstr "STOP A"
+
+msgid "STOP ALL"
+msgstr "ALLE STOPPEN"
+
+msgid "STOP B"
+msgstr "B STOPPEN"
+
+msgid "STOP PADS"
+msgstr "PADS STOPPEN"
+
+msgid "STUTTER"
+msgstr "STUTTER"
+
+msgid "SWITCHING…"
+msgstr "UMSCHALTEN…"
+
+msgid "SYNC"
+msgstr "SYNC"
+
+msgid "SYNC ON"
+msgstr "SYNC AKTIV"
+
+msgid "Sample preview browser"
+msgstr "Vorschau-Browser für Samples"
+
+msgid "Sample preview status"
+msgstr "Vorschau-Status für Samples"
+
+msgid "Sampler groove"
+msgstr "Sampler-Groove"
+
+msgid "Sampler master level"
+msgstr "Sampler-Masterpegel"
+
+msgid "Sampler pad tools"
+msgstr "Sampler-Pad-Tools"
+
+msgid "Sampler patterns"
+msgstr "Sampler-Muster"
+
+msgid "Sampler ready (session only)"
+msgstr "Sampler bereit (nur Session)"
+
+msgid "Sampler slot "
+msgstr "Sampler-Slot "
+
+msgid "Samples for slot "
+msgstr "Samples für Slot "
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Save AI provider"
+msgstr "KI-Anbieter speichern"
+
+msgid "Save and test AI provider"
+msgstr "KI-Anbieter speichern und testen"
+
+msgid "Save as"
+msgstr "Speichern unter"
+
+msgid "Save cover labels"
+msgstr "Cover-Labels speichern"
+
+msgid "Save crate name"
+msgstr "Crate-Name speichern"
+
+msgid "Save cue"
+msgstr "Cue speichern"
+
+msgid "Save edited cue position"
+msgstr "Bearbeitete Cue-Position speichern"
+
+msgid "Save gig rule"
+msgstr "Gig-Regel speichern"
+
+msgid "Save next startup audio device"
+msgstr "Nächstes Start-Audiogerät speichern"
+
+msgid "Save to catalog"
+msgstr "In Katalog speichern"
+
+msgid "Saved crash reports"
+msgstr "Gespeicherte Absturzberichte"
+
+msgid "Saved crash upload destination"
+msgstr "Gespeicherter Upload-Zielort für Abstürze"
+
+msgid "Saved cue"
+msgstr "Gespeicherte Cue"
+
+msgid "Saved cue on MC4000 pad 1 to 4"
+msgstr "Gespeicherte Cue auf MC4000-Pad 1 bis 4"
+
+msgid "Saved destination: "
+msgstr "Gespeicherter Zielort: "
+
+msgid "Saved gig rule"
+msgstr "Gespeicherte Gig-Regel"
+
+msgid "Scale"
+msgstr "Tonart"
+
+msgid "Scale mapping status"
+msgstr "Tonart-Zuordnungsstatus"
+
+msgid "Scene filename"
+msgstr "Szenen-Dateiname"
+
+msgid "Schlüssel dieses Anbieters entfernen"
+msgstr "Schlüssel dieses Anbieters entfernen"
+
+msgid "Scroll track columns left"
+msgstr "Track-Spalten nach links scrollen"
+
+msgid "Scroll track columns right"
+msgstr "Track-Spalten nach rechts scrollen"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search library"
+msgstr "Bibliothek durchsuchen"
+
+msgid "Search saved words or phrases"
+msgstr "Gespeicherte Wörter oder Phrasen suchen"
+
+msgid "Second"
+msgstr "Sekunde"
+
+msgid "Seed"
+msgstr "Seed"
+
+msgid "Select a HID collection and load its documented mapping"
+msgstr "Wählen Sie eine HID-Sammlung und laden Sie deren dokumentierte Zuordnung"
+
+msgid "Select a separate headphone output"
+msgstr "Separaten Kopfhörerausgang auswählen"
+
+msgid "Select a track"
+msgstr "Titel auswählen"
+
+msgid "Select a track in the library"
+msgstr "Titel in der Bibliothek auswählen"
+
+msgid "Select an isolated vocal or bass file in the main library."
+msgstr "Wähle eine isolierte Vocal- oder Bass-Datei in der Hauptbibliothek aus."
+
+msgid "Select sample "
+msgstr "Sample auswählen "
+
+msgid "Selected for import"
+msgstr "Zum Import ausgewählt"
+
+msgid "Separate headphone output required"
+msgstr "Separater Kopfhörerausgang erforderlich"
+
+msgid "Serato 2nd edition A"
+msgstr "Serato 2. Ausgabe A"
+
+msgid "Serato 2nd edition B"
+msgstr "Serato 2. Ausgabe B"
+
+msgid "Serato CD"
+msgstr "Serato CD"
+
+msgid "Session library"
+msgstr "Sitzungsbibliothek"
+
+msgid "Session only"
+msgstr "Nur Sitzung"
+
+msgid "Set"
+msgstr "Set"
+
+msgid "Set marks"
+msgstr "Set-Markierungen setzen"
+
+msgid "Set name"
+msgstr "Set-Name"
+
+msgid "Set name in catalog"
+msgstr "Set-Name im Katalog"
+
+msgid "Set new cues on nearest selected manual grid step"
+msgstr "Neue Cues auf dem nächsten ausgewählten manuellen Rasterschritt setzen"
+
+msgid "Set planen…"
+msgstr "Set planen…"
+
+msgid "Set planning"
+msgstr "Set-Planung"
+
+msgid "Set planning status"
+msgstr "Status der Set-Planung"
+
+msgid "Set point"
+msgstr "Set-Punkt"
+
+msgid "Set tempo"
+msgstr "Tempo einstellen"
+
+msgid "Set timeline"
+msgstr "Timeline setzen"
+
+msgid "Set window"
+msgstr "Set-Fenster"
+
+msgid "Set-Timeline öffnen…"
+msgstr "Set-Timeline öffnen…"
+
+msgid "Setlist status"
+msgstr "Setlist-Status"
+
+msgid "Setliste zusammenstellen…"
+msgstr "Setliste zusammenstellen…"
+
+msgid "Settings column "
+msgstr "Einstellungsspalte "
+
+msgid "Settings follow audio profile status. MC4000 Monitor Level / Pan control these sliders."
+msgstr "Einstellungen folgen dem Audio-Profil-Status. MC4000 Monitor Level / Pan steuern diese Schieberegler."
+
+msgid "Settings show key and energy on covers"
+msgstr "Schlüssel und Energie auf Covers anzeigen"
+
+msgid "Settings: "
+msgstr "Einstellungen: "
+
+msgid "Setup"
+msgstr "Einrichtung"
+
+msgid "Shared duration (s)"
+msgstr "Gemeinsame Dauer (s)"
+
+msgid "Shared library save status"
+msgstr "Status des gemeinsamen Bibliotheksspeichers"
+
+msgid "Shared waveform area"
+msgstr "Gemeinsamer Wellenformbereich"
+
+msgid "Show column "
+msgstr "Spalte anzeigen "
+
+msgid "Show delay effects"
+msgstr "Verzögerungseffekte anzeigen"
+
+msgid "Show headphone monitor"
+msgstr "Kopfhörer-Monitor anzeigen"
+
+msgid "Show key and energy on covers"
+msgstr "Schlüssel und Energie auf Covers anzeigen"
+
+msgid "Show mixer EQ"
+msgstr "Mixer-EQ anzeigen"
+
+msgid "Show sampler"
+msgstr "Sampler anzeigen"
+
+msgid "Show track library"
+msgstr "Titelbibliothek anzeigen"
+
+msgid "Signal loss or manual transport changes require ARM again. Phono/record/offset changes apply on the next ARM."
+msgstr "Signalverlust oder manuelle Transportänderungen erfordern erneut ARM. Phono-/Record-/Offset-Änderungen werden beim nächsten ARM übernommen."
+
+msgid "Signature"
+msgstr "Signatur"
+
+msgid "Similar"
+msgstr "Ähnlich"
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "Skip incoming file"
+msgstr "Eingehende Datei überspringen"
+
+msgid "Skip next"
+msgstr "Nächsten überspringen"
+
+msgid "Slot 1"
+msgstr "Slot 1"
+
+msgid "Slot 2"
+msgstr "Slot 2"
+
+msgid "Slot 3"
+msgstr "Slot 3"
+
+msgid "Slower"
+msgstr "Langsamer"
+
+msgid "Slower tempo interpretation"
+msgstr "Langsamere Tempo-Interpretation"
+
+msgid "Smart Crate erstellen…"
+msgstr "Smart Crate erstellen…"
+
+msgid "Smart crate "
+msgstr "Smart Crate "
+
+msgid "Smart crate query"
+msgstr "Smart-Crate-Abfrage"
+
+msgid "Snap cues"
+msgstr "Cues einrasten"
+
+msgid "Sort library by "
+msgstr "Bibliothek sortieren nach "
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "Source (s)"
+msgstr "Quelle (s)"
+
+msgid "Source BPM"
+msgstr "Quellen-BPM"
+
+msgid "Source chord or Unknown"
+msgstr "Quellen-Akkord oder Unbekannt"
+
+msgid "Source file"
+msgstr "Quelldatei"
+
+msgid "Source monitor"
+msgstr "Quellen-Monitor"
+
+msgid "Source position in seconds"
+msgstr "Quellenposition in Sekunden"
+
+msgid "Source recording path"
+msgstr "Quellen-Aufnahmepfad"
+
+msgid "Source scale"
+msgstr "Quellen-Skala"
+
+msgid "Source start (s)"
+msgstr "Quellenstart (s)"
+
+msgid "Source start seconds"
+msgstr "Quellenstart Sekunden"
+
+msgid "Source tempo"
+msgstr "Quelltempo"
+
+msgid "Source tonic"
+msgstr "Quellen-Tonika"
+
+msgid "Speichern"
+msgstr "Speichern"
+
+msgid "Speichern und testen"
+msgstr "Speichern und testen"
+
+msgid "Split headphone cue"
+msgstr "Kopfhörer-Cue aufteilen"
+
+msgid "Sprache"
+msgstr "Sprache"
+
+msgid "Sprache konnte nicht gespeichert werden."
+msgstr "Sprache konnte nicht gespeichert werden."
+
+msgid "Start (s)"
+msgstr "Start (s)"
+
+msgid "Start A"
+msgstr "Start A"
+
+msgid "Start run"
+msgstr "Start abspielen"
+
+msgid "Start tick"
+msgstr "Start-Takt"
+
+msgid "Stereo mix output pair on the current audio device"
+msgstr "Stereo-Mix-Ausgabepaar des aktuellen Audiogeräts"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Stop / cancel"
+msgstr "Stopp / Abbrechen"
+
+msgid "Stop DVS deck A"
+msgstr "DVS-Deck A stoppen"
+
+msgid "Stop DVS deck B"
+msgstr "DVS-Deck B stoppen"
+
+msgid "Stop HID controller"
+msgstr "HID-Controller stoppen"
+
+msgid "Stop PFL"
+msgstr "PFL stoppen"
+
+msgid "Stop all sampler slots"
+msgstr "Alle Sampler-Slots stoppen"
+
+msgid "Stop and unload this deck; keep the track in the library"
+msgstr "Dieses Deck stoppen und entladen; Titel in der Bibliothek behalten"
+
+msgid "Stop bridge audition"
+msgstr "Bridge-Probelauf stoppen"
+
+msgid "Stop chord pair audition"
+msgstr "Akkordpaar-Probelauf stoppen"
+
+msgid "Stop clipping audition"
+msgstr "Stoppen von Audition-Clipping"
+
+msgid "Stop cue audition"
+msgstr "Stoppen von Cue-Audition"
+
+msgid "Stop pattern"
+msgstr "Muster stoppen"
+
+msgid "Stop preview"
+msgstr "Vorschau stoppen"
+
+msgid "Stop reference piano"
+msgstr "Referenzklavier stoppen"
+
+msgid "Streaming"
+msgstr "Streaming"
+
+msgid "Strg+"
+msgstr "Strg+"
+
+msgid "Suggest a similar track"
+msgstr "Ähnlichen Titel vorschlagen"
+
+msgid "Suggest next track and transition"
+msgstr "Nächsten Titel und Übergang vorschlagen"
+
+msgid "Suggested: "
+msgstr "Vorgeschlagen: "
+
+msgid "Suspected clipping"
+msgstr "Verdächtiges Clipping"
+
+msgid "Suspected clipping passages"
+msgstr "Verdächtige Clipping-Passagen"
+
+msgid "Switch Prepare waveform layers"
+msgstr "Waveform-Ebenen für Vorbereitung umschalten"
+
+msgid "Switch USB DVS setup page"
+msgstr "USB-DVS-Einrichtungsseite umschalten"
+
+msgid "Switch USB HID setup page"
+msgstr "USB-HID-Einrichtungsseite umschalten"
+
+msgid "System default"
+msgstr "Systemstandard"
+
+msgid "TAP"
+msgstr "TAKT"
+
+msgid "TEMPO"
+msgstr "TEMPO"
+
+msgid "TRIM "
+msgstr "TRIM "
+
+msgid "Tag, analysis and catalog values"
+msgstr "Tags, Analyse- und Katalogwerte"
+
+msgid "Tap BPM"
+msgstr "Taktart tippen"
+
+msgid "Target"
+msgstr "Ziel"
+
+msgid "Target (s from start)"
+msgstr "Ziel (s ab Start)"
+
+msgid "Target crate"
+msgstr "Ziel-Crate"
+
+msgid "Target scale"
+msgstr "Zieltonart"
+
+msgid "Target tonic"
+msgstr "Zieltonika"
+
+msgid "Tastenkürzel"
+msgstr "Tastenkürzel"
+
+msgid "Tastenkürzel anzeigen"
+msgstr "Tastenkürzel anzeigen"
+
+msgid "Tempo A ×"
+msgstr "Tempo A ×"
+
+msgid "Tempo comparison beat marks"
+msgstr "Tempo-Vergleichsschlagmarken"
+
+msgid "Tempo comparison status"
+msgstr "Tempo-Vergleichsstatus"
+
+msgid "Tempo ×"
+msgstr "Tempo ×"
+
+msgid "Test AI connection"
+msgstr "KI-Verbindung testen"
+
+msgid "This crate's memberships are removed. Direct subcrates move up one level; tracks stay in the library."
+msgstr "Die Mitgliedschaften dieser Crate werden entfernt. Direkte Unterkisten rücken eine Ebene auf; Titel verbleiben in der Bibliothek."
+
+msgid "Time "
+msgstr "Zeit "
+
+msgid "Time signature denominator"
+msgstr "Nenner der Taktart"
+
+msgid "Time signature numerator"
+msgstr "Zähler der Taktart"
+
+msgid "Timeline"
+msgstr "Zeitleiste"
+
+msgid "Timeline status"
+msgstr "Zeitleistenstatus"
+
+msgid "Titel und Interpret für diese Funktion an "
+msgstr "Titel und Interpret für diese Funktion an "
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "To Prep"
+msgstr "Zum Vorbereiten"
+
+msgid "Toggle tempo grid lock"
+msgstr "Tempo-Gitter-Sperre umschalten"
+
+msgid "Tokenlimit"
+msgstr "Token-Limit"
+
+msgid "Tonal pads"
+msgstr "Tonale Pads"
+
+msgid "Tools"
+msgstr "Werkzeuge"
+
+msgid "Track"
+msgstr "Titel"
+
+msgid "Track "
+msgstr "Track "
+
+msgid "Track column preferences"
+msgstr "Track-Spaltenoptionen"
+
+msgid "Track library area"
+msgstr "Track-Bibliotheksbereich"
+
+msgid "Training"
+msgstr "Training"
+
+msgid "Training mode active"
+msgstr "Trainingsmodus aktiv"
+
+msgid "Transcribe selected track"
+msgstr "Ausgewählten Track transkribieren"
+
+msgid "Transition"
+msgstr "Übergang"
+
+msgid "Transition end seconds"
+msgstr "Übergangsende Sekunden"
+
+msgid "Transition start seconds"
+msgstr "Übergangsstart Sekunden"
+
+msgid "Transport page (32px)"
+msgstr "Transport-Seite (32px)"
+
+msgid "Transposition variants"
+msgstr "Transpositionsvarianten"
+
+msgid "Trigger sampler pad "
+msgstr "Trigger-Sampler-Pad "
+
+msgid "Tuning"
+msgstr "Stimmung"
+
+msgid "UNSUPPORTED"
+msgstr "NICHT UNTERSTÜTZT"
+
+msgid "USB DEVICE FINDER"
+msgstr "USB-GERÄTEFINDER"
+
+msgid "USB LIST"
+msgstr "USB-LISTE"
+
+msgid "USB device details"
+msgstr "USB-Gerätedetails"
+
+msgid "USB device finder panel"
+msgstr "USB-Gerätefinder-Panel"
+
+msgid "USB device selection"
+msgstr "USB-Geräteauswahl"
+
+msgid "USE ~"
+msgstr "USE ~"
+
+msgid "Umschalt+"
+msgstr "Umschalt+"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "Unlock grid"
+msgstr "Raster entsperren"
+
+msgid "Up"
+msgstr "Hoch"
+
+msgid "Update"
+msgstr "Aktualisieren"
+
+msgid "Update clip"
+msgstr "Clip aktualisieren"
+
+msgid "Use MIDI pitch"
+msgstr "MIDI-Pitch verwenden"
+
+msgid "Use a matching documented profile. System keyboards/mice are blocked. After enabling, reconnect or loss, buttons await an observed release before a new press."
+msgstr "Verwenden Sie ein passendes dokumentiertes Profil. Systemtastaturen/Mäuse sind blockiert. Nach dem Aktivieren warten die Buttons auf eine beobachtete Loslassung vor einem neuen Druck."
+
+msgid "Use as A"
+msgstr "Als A verwenden"
+
+msgid "Use as B"
+msgstr "Als B verwenden"
+
+msgid "Use bass"
+msgstr "Bass verwenden"
+
+msgid "Use chords"
+msgstr "Akkorde verwenden"
+
+msgid "Use cue "
+msgstr "Cue verwenden "
+
+msgid "Use deck A key"
+msgstr "Schlüssel von Deck A verwenden"
+
+msgid "Use deck B key"
+msgstr "Schlüssel von Deck B verwenden"
+
+msgid "Use selected as "
+msgstr "Ausgewähltes als  verwenden "
+
+msgid "Use selected library track as anchor"
+msgstr "Ausgewählten Bibliothek-Track als Anker verwenden"
+
+msgid "Use selected library track as destination"
+msgstr "Ausgewählten Bibliothek-Track als Ziel verwenden"
+
+msgid "Use selected track"
+msgstr "Ausgewählten Track verwenden"
+
+msgid "Use selected track as A"
+msgstr "Ausgewählten Track als A verwenden"
+
+msgid "Use selected track as B"
+msgstr "Ausgewählten Track als B verwenden"
+
+msgid "Use suggested cue "
+msgstr "Vorgeschlagenen Cue verwenden "
+
+msgid "Using ChatGPT plan"
+msgstr "ChatGPT-Plan verwenden"
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "Variant search seed"
+msgstr "Variantensuch-Saatgut"
+
+msgid "Velocity"
+msgstr "Geschwindigkeit"
+
+msgid "Verbindung testen"
+msgstr "Verbindung testen"
+
+msgid "Verstanden"
+msgstr "Verstanden"
+
+msgid "Virtuelle Decks"
+msgstr "Virtuelle Decks"
+
+msgid "Vocal audition needs a separate headphone output."
+msgstr "Die Vocal-Audition benötigt einen separaten Kopfhörerausgang."
+
+msgid "Vorhören benötigt eine aktive Audioausgabe."
+msgstr "Vorhören benötigt eine aktive Audioausgabe."
+
+msgid "Vorlage"
+msgstr "Vorlage"
+
+msgid "Web address"
+msgstr "Web-Adresse"
+
+msgid "Web back"
+msgstr "Web zurück"
+
+msgid "Web forward"
+msgstr "Web vorwärts"
+
+msgid "Web navigation status"
+msgstr "Web-Navigationsstatus"
+
+msgid "Webbrowser öffnen"
+msgstr "Webbrowser öffnen"
+
+msgid "Wide"
+msgstr "Wide"
+
+msgid "Window (s)"
+msgstr "Fenster (s)"
+
+msgid "Word or phrase"
+msgstr "Wort oder Phrase"
+
+msgid "Word or phrase at this position"
+msgstr "Wort oder Phrase an dieser Position"
+
+msgid "Wordplay"
+msgstr "Wordplay"
+
+msgid "Wordplay marks"
+msgstr "Wordplay-Markierungen"
+
+msgid "Working..."
+msgstr "Arbeitet…"
+
+msgid "Wähle einen Titel in der Library, um die Funktion auszuführen."
+msgstr "Wählen Sie einen Titel in der Bibliothek, um die Funktion auszuführen."
+
+msgid "Zuordnen"
+msgstr "Zuordnen"
+
+msgid "Zuordnung lösen"
+msgstr "Zuordnung lösen"
+
+msgid "Zur Vorbereitungsliste hinzufügen"
+msgstr "Zur Vorbereitungsliste hinzufügen"
+
+msgid "Zurück zu den Decks"
+msgstr "Zurück zu den Decks"
+
+msgid "app-language-code"
+msgstr "de"
+
+msgid "e.g. 8A"
+msgstr "z. B. 8A"
+
+msgid "hot cue hold, SHIFT delete"
+msgstr "Hot Cue halten, SHIFT löschen"
+
+msgid "iTunes / Music XML library"
+msgstr "iTunes-/Music-XML-Bibliothek"
+
+msgid "iTunes XML path"
+msgstr "iTunes-XML-Pfad"
+
+msgid "iTunes cached source"
+msgstr "iTunes-Zwischenspeicherquelle"
+
+msgid "iTunes import status"
+msgstr "iTunes-Importstatus"
+
+msgid "iTunes media folder override"
+msgstr "iTunes-Medienordner-Überschreibung"
+
+msgid "iTunes source metadata"
+msgstr "iTunes-Quellenmetadaten"
+
+msgid "iTunes source playlist"
+msgstr "iTunes-Quellenplaylist"
+
+msgid "iTunes-Mediathek öffnen…"
+msgstr "iTunes-Mediathek öffnen…"
+
+msgid "iTunes…"
+msgstr "iTunes…"
+
+msgid "none"
+msgstr "keine"
+
+msgid "of "
+msgstr "von "
+
+msgid "paused"
+msgstr "pausiert"
+
+msgid "playing"
+msgstr "wiedergibt"
+
+msgid "sampler play, SHIFT stop"
+msgstr "Sampler abspielen, SHIFT stoppen"
+
+msgid "unbekannt"
+msgstr "unbekannt"
+
+msgid "x2"
+msgstr "x2"
+
+msgid "xwax — GPLv3 LICENSE / SOURCE / NO WARRANTY"
+msgstr "xwax — GPLv3-LIZENZ / QUELLE / KEINE GEWÄHRLEISTUNG"
+
+msgid "± (s)"
+msgstr "± (s)"
+
+msgid "×2"
+msgstr "×2"
+
+msgid "Über DrDJ Pro"
+msgstr "Über DrDJ Pro"
+
+msgid "−1 frame"
+msgstr "−1 Frame"
+
+msgid "−10ms"
+msgstr "−10 ms"
+
+msgid "−¼ beat"
+msgstr "−¼ Takt"
+
+msgid "Incoming file"
+msgstr "Eingehende Datei"
+
+msgid "Select a track in the library."
+msgstr "Wähle einen Track in der Bibliothek."
+
+msgid "Operating system"
+msgstr "Betriebssystem"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Review the saved destination and choose SEND TEXT to authorize this report again."
+msgstr "Prüfe das gespeicherte Ziel und wähle TEXT SENDEN, um diesen Bericht erneut freizugeben."
+
+msgid "Set at current position"
+msgstr "An der aktuellen Position setzen"
+
+msgid "Untitled arrangement"
+msgstr "Unbenanntes Arrangement"
+
+msgid " · SOURCE MISSING"
+msgstr " · QUELLE FEHLT"
+
+msgid " · source "
+msgstr " · Quelle "
+
+msgid " · note "
+msgstr " · Note "
+
+msgid " · tick "
+msgstr " · Tick "
+
+msgid " (base "
+msgstr " (Basis "
+
+msgid " ticks · velocity "
+msgstr " Ticks · Anschlagstärke "
+
+msgid " · uncertain"
+msgstr " · unsicher"
+
+msgid " · approved"
+msgstr " · bestätigt"
+
+msgid " · draft"
+msgstr " · Entwurf"

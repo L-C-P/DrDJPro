@@ -220,8 +220,7 @@ fn main() -> Result<(), slint::PlatformError> {
         .backend_name("winit".into())
         .select()?;
     let ui = AppWindow::new()?;
-    #[cfg(not(target_os = "windows"))]
-    handbook::wire(&ui);
+    language::wire(&ui);
     ui.set_app_version(env!("CARGO_PKG_VERSION").into());
     let weak = ui.as_weak();
     ui.on_quit_requested(move || {
@@ -270,7 +269,10 @@ fn main() -> Result<(), slint::PlatformError> {
     let controller = if let Some(engine) = &audio_engine {
         let picker: controller::TrackPicker = std::sync::Arc::new(|| {
             rfd::FileDialog::new()
-                .add_filter("Audio files", audio_formats::EXTENSIONS)
+                .add_filter(
+                    crate::message_text::native("Audio files"),
+                    audio_formats::EXTENSIONS,
+                )
                 .pick_file()
         });
         ui.set_status("Select a track for either deck".into());
@@ -280,7 +282,10 @@ fn main() -> Result<(), slint::PlatformError> {
             picker,
             std::sync::Arc::new(|| {
                 rfd::FileDialog::new()
-                    .add_filter("Audio files", audio_formats::EXTENSIONS)
+                    .add_filter(
+                        crate::message_text::native("Audio files"),
+                        audio_formats::EXTENSIONS,
+                    )
                     .pick_files()
             }),
         );

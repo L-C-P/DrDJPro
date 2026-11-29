@@ -144,6 +144,7 @@ struct Session {
     events: Receiver<Event>,
     closed: Rc<Cell<bool>>,
     help: bool,
+    language: crate::language::Language,
     loading: Option<Instant>,
     size: (u32, u32, u32),
 }
@@ -154,7 +155,16 @@ impl Session {
             Action::Navigate | Action::Home => {
                 let target = if matches!(action, Action::Home) {
                     if self.help {
-                        web_policy::HELP_URL.into()
+                        match self.language {
+                            crate::language::Language::German => web_policy::HELP_URL,
+                            crate::language::Language::Spanish => {
+                                "http://drdjhelp.localhost/handbook-es.html"
+                            }
+                            crate::language::Language::English => {
+                                "http://drdjhelp.localhost/handbook-en.html"
+                            }
+                        }
+                        .into()
                     } else {
                         web_policy::HOME_URL.into()
                     }
@@ -182,6 +192,11 @@ impl Session {
         }
     }
     fn poll(&mut self) {
+        let language = crate::language::current();
+        if self.help && language != self.language {
+            self.language = language;
+            self.act(Action::Home);
+        }
         let Some(backend) = &self.backend else { return };
         for _ in 0..32 {
             let Ok(event) = self.events.try_recv() else {
@@ -291,6 +306,7 @@ fn wire_with(
         }
         let result = (|| -> Result<Session, String> {
             let view = WebBrowserWindow::new().map_err(|e| e.to_string())?;
+            crate::message_text::wire(&view);
             view.set_help_mode(help);
             let (tx, events) = mpsc::sync_channel(32);
             let closed = Rc::new(Cell::new(false));
@@ -332,6 +348,7 @@ fn wire_with(
                 events,
                 closed,
                 help,
+                language: crate::language::current(),
                 loading: None,
                 size: (0, 0, 0),
             })

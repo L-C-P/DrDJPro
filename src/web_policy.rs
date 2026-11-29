@@ -48,7 +48,17 @@ pub fn resource(value: &str) -> (&'static str, &'static [u8], u16) {
     match url.path() {
         "/" | "/index.html" | "/controls.html" => (
             "text/html; charset=utf-8",
-            include_bytes!(concat!(env!("OUT_DIR"), "/handbook.html")),
+            include_bytes!(concat!(env!("OUT_DIR"), "/handbook-de.html")),
+            200,
+        ),
+        "/handbook-en.html" => (
+            "text/html; charset=utf-8",
+            include_bytes!(concat!(env!("OUT_DIR"), "/handbook-en.html")),
+            200,
+        ),
+        "/handbook-es.html" => (
+            "text/html; charset=utf-8",
+            include_bytes!(concat!(env!("OUT_DIR"), "/handbook-es.html")),
             200,
         ),
         "/style.css" => (
@@ -146,6 +156,32 @@ mod tests {
                 html.contains(&format!("id=\"{fragment}\"")),
                 "missing target for {fragment}"
             );
+        }
+    }
+    #[test]
+    fn every_language_serves_the_complete_handbook_offline() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("res/help");
+        let chapters = |folder: &std::path::Path| -> std::collections::BTreeSet<String> {
+            std::fs::read_dir(folder.join("chapters"))
+                .unwrap()
+                .map(|entry| entry.unwrap().path())
+                .filter(|path| path.extension().is_some_and(|ext| ext == "md"))
+                .map(|path| path.file_stem().unwrap().to_str().unwrap().to_owned())
+                .collect()
+        };
+        let original = chapters(&root);
+        for language in ["en", "es"] {
+            assert_eq!(chapters(&root.join(language)), original);
+            let (mime, bytes, status) = resource(&format!(
+                "http://drdjhelp.localhost/handbook-{language}.html"
+            ));
+            assert_eq!((status, mime), (200, "text/html; charset=utf-8"));
+            let html = std::str::from_utf8(bytes).unwrap();
+            assert!(html.contains(&format!("lang=\"{language}\"")));
+            for stem in &original {
+                assert!(html.contains(&format!("href=\"#{stem}\"")));
+                assert!(html.contains(&format!("id=\"{stem}\"")));
+            }
         }
     }
     #[test]

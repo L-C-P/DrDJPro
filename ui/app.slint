@@ -1,3 +1,5 @@
+export { MessageText, LocalizedDetail } from "message-text.slint";
+import { MessageText, LocalizedDetail } from "message-text.slint";
 import { SectionJumpView } from "section-jump.slint";
 // DRDJPRO CONNECTED LAYOUT — generated from local source
 import "layout-fonts/LiberationSans-Regular.ttf";
@@ -17,7 +19,7 @@ export { PackageWindow } from "portable-set.slint";
 export { HookWindow } from "hook-marks.slint";
 export { HookPracticeWindow } from "hook-practice.slint";
 export { PassageWindow } from "passage-analysis.slint";
-export { SceneWindow } from "midi-scene.slint";
+export { SceneWindow, SceneEventRow } from "midi-scene.slint";
 export { CrateOrderWindow, OrderAnchorRow } from "crate-order.slint";
 export { CrashReportsWindow,CrashReportRow } from "crash-reports.slint";
 import { SettingsFrame, SettingsTab, QuantizeGridRow } from "settings.slint";
@@ -79,19 +81,22 @@ import { Button, Slider, SpinBox, LineEdit, ListView, ComboBox, CheckBox, Palett
 
 
 export component DvsLicenseWindow inherits Window {
-    title:"DVS decoder license and source";
+    title:@tr("DVS decoder license and source");
     width:680px; height:520px;
     in property <string> license-text;
     callback dismiss();
     VerticalLayout {
         padding:12px; spacing:8px;
-        TextEdit {accessible-label:"DVS decoder license and source text";read-only:true;text:root.license-text;}
-        Button {text:"CLOSE";accessible-label:"Close DVS license";clicked=>{root.dismiss();}}
+        TextEdit {accessible-label:@tr("DVS decoder license and source text");read-only:true;text:root.license-text;}
+        Button {text:@tr("CLOSE");accessible-label:@tr("Close DVS license");clicked=>{root.dismiss();}}
     }
 }
 export component AppWindow inherits Window {
     private property <bool> settings-open;
     in property <string> app-version;
+    in property <int> language-index;
+    callback choose-language(int);
+    public pure function language-save-error() -> string { return @tr("Sprache konnte nicht gespeichert werden."); }
     in property <[string]> handbook-titles;
     pure callback handbook-text(int) -> string;
     callback quit-requested();
@@ -164,6 +169,7 @@ export component AppWindow inherits Window {
         }
         else if action == MenuAction.remote { root.show-remote-display(); }
         else if action == MenuAction.web { root.show-browser(false); }
+        else if action == MenuAction.language { root.open-settings(SettingsTab.decks); settings-frame.focus-language(); }
         else if action == MenuAction.settings { root.open-settings(root.settings-tab); }
         else if action == MenuAction.audio { root.open-settings(SettingsTab.audio); }
         else if action == MenuAction.headphones { root.open-settings(SettingsTab.mixer); }
@@ -503,8 +509,8 @@ export component AppWindow inherits Window {
     in property <[BeatLine]> right-beats;
     in property <bool> left-grid-active;
     in property <bool> right-grid-active;
-    in property <string> left-grid-caption: "GRID OFF";
-    in property <string> right-grid-caption: "GRID OFF";
+    in property <string> left-grid-caption: @tr("GRID OFF");
+    in property <string> right-grid-caption: @tr("GRID OFF");
     in-out property <int> left-grid-bpm: 120;
     in-out property <int> right-grid-bpm: 120;
     in property <int> left-suggested-bpm: 0;
@@ -518,8 +524,8 @@ export component AppWindow inherits Window {
     in-out property <int> left-detail-window: 8;
     in-out property <int> right-detail-window: 8;
     in property <bool> audio-enabled: false;
-    in property <[string]> output-pair-options: ["OUT 1/2"];
-    in property <string> output-profile-status: "Session only";
+    in property <[string]> output-pair-options: [@tr("OUT 1/2")];
+    in property <string> output-profile-status: @tr("Session only");
     in-out property <int> output-pair-index: 0;
     callback output-pair-changed();
     changed output-pair-index => { root.output-pair-changed(); }
@@ -542,8 +548,10 @@ export component AppWindow inherits Window {
     in property <bool> right-busy: false;
     in property <bool> left-loaded: false;
     in property <bool> right-loaded: false;
-    in property <string> left-title: "DEMO TRACK";
-    in property <string> right-title: "DEMO TRACK";
+    private property <string> left-display-title: root.audio-enabled && !root.left-loaded ? @tr("No track loaded") : root.left-title;
+    in property <string> left-title: @tr("DEMO TRACK");
+    private property <string> right-display-title: root.audio-enabled && !root.right-loaded ? @tr("No track loaded") : root.right-title;
+    in property <string> right-title: @tr("DEMO TRACK");
     in property <string> left-artist;
     in property <string> right-artist;
     in property <string> left-musical-key;
@@ -552,15 +560,16 @@ export component AppWindow inherits Window {
     in property <color> left-cover: #00000000;
     in property <image> right-cover-image;
     in property <color> right-cover: #00000000;
-    in property <string> left-time: "SIMULATION";
-    in property <string> right-time: "SIMULATION";
+    in property <string> left-time: @tr("SIMULATION");
+    in property <string> right-time: @tr("SIMULATION");
     in property <string> status;
     in property <string> controller-status;
     in-out property <bool> usb-finder-open: false;
     in property <[string]> usb-device-names;
     in-out property <int> usb-device-choice: -1;
-    in property <string> usb-finder-status: "Open the finder to scan USB devices";
-    in property <string> usb-device-details;
+    in property <string> usb-finder-status: @tr("Open the finder to scan USB devices");
+    in property <LocalizedDetail> usb-device-description;
+    out property <string> usb-device-details: MessageText.detail(root.usb-device-description);
     in property <bool> usb-inspecting: false;
     callback usb-refresh();
     callback usb-inspect();
@@ -568,9 +577,10 @@ export component AppWindow inherits Window {
     in-out property <bool> hid-page: false;
     in property <[string]> hid-device-names;
     in-out property <int> hid-device-choice: -1;
-    in property <string> hid-status: "Select a HID collection and load its documented mapping";
+    in property <string> hid-status: @tr("Select a HID collection and load its documented mapping");
     in property <string> hid-profile-name;
-    in property <string> hid-device-details;
+    in property <LocalizedDetail> hid-device-description;
+    out property <string> hid-device-details: MessageText.detail(root.hid-device-description);
     in property <bool> hid-active: false;
     in property <bool> hid-profile-loading: false;
     callback hid-refresh();
@@ -586,9 +596,9 @@ export component AppWindow inherits Window {
     in-out property <int> dvs-record-choice: 0;
     in-out property <bool> dvs-phono: false;
     in-out property <int> dvs-offset-ms: 0;
-    in property <string> dvs-status: "Choose an input, then explicitly arm a deck";
-    in property <string> dvs-a-status: "A: stopped";
-    in property <string> dvs-b-status: "B: stopped";
+    in property <string> dvs-status: @tr("Choose an input, then explicitly arm a deck");
+    in property <string> dvs-a-status: @tr("A: stopped");
+    in property <string> dvs-b-status: @tr("B: stopped");
     callback dvs-refresh();
     callback dvs-arm(int);
     callback dvs-stop(int);
@@ -603,7 +613,7 @@ export component AppWindow inherits Window {
     in-out property <string> left-platter-time: "—";
     in-out property <string> right-platter-time: "—";
     in-out property <bool> controller-reconnect-requested: false;
-    in property<string> output-peak-caption:"BUS PEAK —";
+    in property<string> output-peak-caption:@tr("BUS PEAK —");
     in property<float> output-peak-level:0;
     in property<bool> output-peak-warning:false;
     in-out property <float> channel-a: 1;
@@ -634,7 +644,7 @@ export component AppWindow inherits Window {
     in-out property <float> fx-wet-b:25;
     in-out property <int> fx-slot-a:1;
     in-out property <int> fx-slot-b:1;
-    in property <string> fx-status:"FX session only";
+    in property <string> fx-status:@tr("FX session only");
     callback fx-changed(int);
     callback fx-preset(int,int,bool);
     in-out property <int> fx-base-a;
@@ -665,7 +675,7 @@ export component AppWindow inherits Window {
     in property <bool> sampler-loading;
     in property <[SamplerRow]> sampler-slots;
     in-out property <float> sampler-gain:50;
-    in property <string> sampler-status:"Sampler ready (session only)";
+    in property <string> sampler-status:@tr("Sampler ready (session only)");
     callback sampler-action(int,int,bool);
     callback sampler-level();
     callback open-pad-patterns();
@@ -695,7 +705,7 @@ export component AppWindow inherits Window {
     in-out property <bool> monitor-cue-a: false;
     in-out property <bool> monitor-cue-b: false;
     in property <bool> monitor-available: false;
-    in property <string> monitor-status: "Independent cue unavailable";
+    in property <string> monitor-status: @tr("Independent cue unavailable");
     callback monitor-cue-changed(int);
     in-out property <float> monitor-gain: 100;
     in-out property <float> monitor-mix: 0;
@@ -705,21 +715,21 @@ export component AppWindow inherits Window {
     in property <bool> controller-master-peak-warning;
     callback monitor-changed();
     in-out property <bool> audio-device-open:false;
-    in property <[string]> audio-device-names:["System default"];
+    in property <[string]> audio-device-names:[@tr("System default")];
     in-out property <int> audio-device-choice:0;
     in property <bool> audio-device-scanning:false;
     in property <bool> audio-device-saving:false;
     in property <bool> audio-device-ready:false;
     in property <string> audio-device-current:"";
-    in property <string> audio-device-status:"Choose an output for the next program start";
+    in property <string> audio-device-status:@tr("Choose an output for the next program start");
     in property <string> audio-startup-warning:"";
     callback audio-device-scan();
     callback audio-device-save();
     callback audio-device-apply();
     callback audio-device-reopen();
     in property <bool> audio-device-switching:false;
-    in property <string> channel-a-peak-caption: "A PRE —";
-    in property <string> channel-b-peak-caption: "B PRE —";
+    in property <string> channel-a-peak-caption: @tr("A PRE —");
+    in property <string> channel-b-peak-caption: @tr("B PRE —");
     in property <float> channel-a-peak-level;
     in property <float> channel-b-peak-level;
     in property <bool> channel-a-clipped;
@@ -1029,7 +1039,7 @@ export component AppWindow inherits Window {
     callback library-tab-selected(int);
     callback prep-action(int);
     in property <int> prep-queue-count;
-    in property <string> library-count: "0 tracks";
+    in property <string> library-count: @tr("0 tracks");
     in property <string> library-page-text: "0 / 0";
     in property <bool> library-can-previous-page;
     in property <bool> library-can-next-page;
@@ -1037,10 +1047,10 @@ export component AppWindow inherits Window {
     callback library-scroll-page(bool);
     library-scroll-page(end) => { track-library.scroll-page(end); }
     callback library-change-page(int);
-    in property <string> library-storage: "Session library";
+    in property <string> library-storage: @tr("Session library");
     in property <bool> library-save-failed;
     callback retry-library-save();
-    in property <string> library-empty: "Add audio files to your library";
+    in property <string> library-empty: @tr("Add audio files to your library");
     in property <bool> library-busy: false;
     in property <int> selected-track: -1;
     in property <bool> library-can-relocate-selected: false;
@@ -1147,12 +1157,12 @@ export component AppWindow inherits Window {
                 activate(action) => { root.menu-dispatch(action); }
             }
             Rectangle { horizontal-stretch: 1; }
-            CheckBox { text: "QUANTIZE"; accessible-label: "Global Quantize"; accessible-description: "Enable selected cue and auto-loop quantization on both decks; disabling cancels queued cue triggers and retains deck preferences"; checked <=> root.quantize-enabled; enabled: root.quantize-preferences-ready; toggled => { root.quantize-mode-changed(); } }
+            CheckBox { text: @tr("QUANTIZE"); accessible-label: @tr("Global Quantize"); accessible-description: @tr("Enable selected cue and auto-loop quantization on both decks; disabling cancels queued cue triggers and retains deck preferences"); checked <=> root.quantize-enabled; enabled: root.quantize-preferences-ready; toggled => { root.quantize-mode-changed(); } }
         }
         if root.audio-startup-warning != "" : Rectangle {
             height:28px;background:#6a2e20;
-            Text {text:"AUDIO OUTPUT NOTICE — check AUDIO settings before playback";color:#fff1de;vertical-alignment:center;
-                accessible-label:"Audio startup fallback warning";accessible-description:root.audio-startup-warning;}
+            Text {text:@tr("AUDIO OUTPUT NOTICE — check AUDIO settings before playback");color:#fff1de;vertical-alignment:center;
+                accessible-label:@tr("Audio startup fallback warning");accessible-description:MessageText.display(root.audio-startup-warning);}
         }
         GridLayout {
             visible: root.view-mode == LayoutMode.Classic;
@@ -1168,7 +1178,7 @@ export component AppWindow inherits Window {
                 pad-sampler: root.left-pad-sampler; pad-mode => { root.pad-mode(0,true,false); }
                 platter-mouse-owned: root.left-platter-mouse-owned;
                 scratch-pointer(action, x, y) => { root.virtual-platter-pointer(0, action, x, y); }
-                deck-label: "DECK A"; controller-mode: root.virtual-decks-visible; accent: DjTheme.deck-a; track-title: root.left-title; time-text: root.left-time;
+                deck-label: @tr("DECK A"); controller-mode: root.virtual-decks-visible; accent: DjTheme.deck-a; track-title: root.left-display-title; time-text: root.left-time;
                 platter-bpm: root.left-platter-bpm; platter-time: root.left-platter-time;
                 platter-angle: root.left-platter-angle; platter-touched: root.left-platter-touched;
                 censor: root.left-censor;
@@ -1223,7 +1233,7 @@ export component AppWindow inherits Window {
                 pad-sampler: root.right-pad-sampler; pad-mode => { root.pad-mode(1,true,false); }
                 platter-mouse-owned: root.right-platter-mouse-owned;
                 scratch-pointer(action, x, y) => { root.virtual-platter-pointer(1, action, x, y); }
-                deck-label: "DECK B"; controller-mode: root.virtual-decks-visible; accent: DjTheme.deck-b; track-title: root.right-title; time-text: root.right-time;
+                deck-label: @tr("DECK B"); controller-mode: root.virtual-decks-visible; accent: DjTheme.deck-b; track-title: root.right-display-title; time-text: root.right-time;
                 platter-bpm: root.right-platter-bpm; platter-time: root.right-platter-time;
                 platter-angle: root.right-platter-angle; platter-touched: root.right-platter-touched;
                 censor: root.right-censor;
@@ -1270,12 +1280,12 @@ export component AppWindow inherits Window {
             }
 
         DeckPlaceholder {
-            row: 1; col: 0; deck-label: "DECK C"; accent: DjTheme.deck-c;
+            row: 1; col: 0; deck-label: @tr("DECK C"); accent: DjTheme.deck-c;
             collapsed: !root.four-decks; track-data: root.deck-c-data;
             waveform: root.deck-c-waveform; colors: root.deck-c-colors;
         }
         DeckPlaceholder {
-            row: 1; col: 1; deck-label: "DECK D"; accent: DjTheme.deck-d;
+            row: 1; col: 1; deck-label: @tr("DECK D"); accent: DjTheme.deck-d;
             collapsed: !root.four-decks; track-data: root.deck-d-data;
             waveform: root.deck-d-waveform; colors: root.deck-d-colors;
         }
@@ -1294,7 +1304,7 @@ export component AppWindow inherits Window {
             active-view: !root.settings-open;
             crossfader: root.crossfader;
             external-drop-deck: modern-drop.has-drag ? root.modern-hover-deck : root.external-drop-deck;
-            deck-a-title: root.left-title;
+            deck-a-title: root.left-display-title;
             deck-a-artist: root.left-artist;
             deck-a-musical-key: root.left-musical-key;
             deck-a-time-text: root.left-time;
@@ -1341,7 +1351,7 @@ export component AppWindow inherits Window {
             deck-a-platter-pitch-percent: root.left-pitch-percent;
             deck-a-cover-image: root.left-cover-image;
             deck-a-cover: root.left-cover;
-            deck-b-title: root.right-title;
+            deck-b-title: root.right-display-title;
             deck-b-artist: root.right-artist;
             deck-b-musical-key: root.right-musical-key;
             deck-b-time-text: root.right-time;
@@ -1412,7 +1422,7 @@ export component AppWindow inherits Window {
             toggle-library() => { root.library-toggle(); }
         }
         if root.view-mode == LayoutMode.Classic || root.left-grid-editing || root.right-grid-editing : Rectangle {
-            accessible-role: groupbox; accessible-label: "Shared waveform area";
+            accessible-role: groupbox; accessible-label: @tr("Shared waveform area");
             min-height: (root.four-decks ? 208px : 148px) + (root.left-grid-editing ? 110px : 0px) + (root.right-grid-editing ? 110px : 0px);
             preferred-height: (root.four-decks ? 244px : 184px) + (root.left-grid-editing ? 110px : 0px) + (root.right-grid-editing ? 110px : 0px);
             max-height: (root.four-decks ? 244px : 184px) + (root.left-grid-editing ? 110px : 0px) + (root.right-grid-editing ? 110px : 0px);
@@ -1420,7 +1430,7 @@ export component AppWindow inherits Window {
             VerticalLayout { spacing: 2px;
                 DetailWaveform {
                     section-mark: root.section-mark-left;
-                    deck-label: "DECK A"; accent: DjTheme.deck-a; detail: root.left-detail; colors: root.left-detail-colors;
+                    deck-label: @tr("DECK A"); accent: DjTheme.deck-a; detail: root.left-detail; colors: root.left-detail-colors;
                     loop-range: root.left-detail-loop-range;
                     hot-cues: root.left-hot-cues; beats: root.left-beats; position: root.left-position; marker: root.left-detail-marker;
                     detail-start: root.left-detail-start; detail-end: root.left-detail-end;
@@ -1443,7 +1453,7 @@ export component AppWindow inherits Window {
                 }
                 DetailWaveform {
                     section-mark: root.section-mark-right;
-                    deck-label: "DECK B"; accent: DjTheme.deck-b; detail: root.right-detail; colors: root.right-detail-colors;
+                    deck-label: @tr("DECK B"); accent: DjTheme.deck-b; detail: root.right-detail; colors: root.right-detail-colors;
                     loop-range: root.right-detail-loop-range;
                     hot-cues: root.right-hot-cues; beats: root.right-beats; position: root.right-position; marker: root.right-detail-marker;
                     detail-start: root.right-detail-start; detail-end: root.right-detail-end;
@@ -1465,9 +1475,9 @@ export component AppWindow inherits Window {
                     set-grid => { root.grid-right(); } clear-grid => { root.clear-grid-right(); }
                 }
 
- if root.four-decks : WaveformStrip { height: 28px; deck-label: "DECK C"; accent: DjTheme.deck-c; values: root.deck-c-waveform; colors: root.deck-c-colors; enabled: false; overview: true; }
+ if root.four-decks : WaveformStrip { height: 28px; deck-label: @tr("DECK C"); accent: DjTheme.deck-c; values: root.deck-c-waveform; colors: root.deck-c-colors; enabled: false; overview: true; }
 
- if root.four-decks : WaveformStrip { height: 28px; deck-label: "DECK D"; accent: DjTheme.deck-d; values: root.deck-d-waveform; colors: root.deck-d-colors; enabled: false; overview: true; }
+ if root.four-decks : WaveformStrip { height: 28px; deck-label: @tr("DECK D"); accent: DjTheme.deck-d; values: root.deck-d-waveform; colors: root.deck-d-colors; enabled: false; overview: true; }
 }
         }
 Rectangle {
@@ -1475,23 +1485,23 @@ Rectangle {
             HorizontalLayout {
                 padding: 4px; spacing: 8px;
                 Text { text: "A"; color: DjTheme.deck-a; vertical-alignment: center; }
-                Button { text: "EQ"; accessible-label: "Show mixer EQ"; enabled: root.audio-enabled; clicked => { root.usb-finder-open=false;root.sampler-open=false;root.eq-open = !root.eq-open; } }
-                Button {text:"SAMPLER";accessible-label:"Show sampler";enabled:root.audio-enabled;clicked=>{root.usb-finder-open=false;root.sampler-open=!root.sampler-open;root.fx-open=false;root.monitor-open=false;root.audio-device-open=false;}}
-                Button {text:"FX";accessible-label:"Show delay effects";enabled:root.audio-enabled;clicked=>{root.usb-finder-open=false;if root.fx-open {root.fx-tap-cancel(0);root.fx-tap-cancel(1);}root.fx-open=!root.fx-open;root.audio-device-open=false;root.sampler-open=false;}}
-                Button {text:"MON";accessible-label:"Show headphone monitor";enabled:root.audio-enabled;clicked=>{root.usb-finder-open=false;root.monitor-open=!root.monitor-open;root.audio-device-open=false;root.sampler-open=false;}}
-                Slider { accessible-label: "Channel A fader"; minimum: 0; maximum: 1; value <=> root.channel-a; changed => { root.mixer-changed(); } }
-                Text { text: "CROSSFADER"; color: #a6b4c8; font-size: 11px; vertical-alignment: center; }
-                Slider { accessible-label: "Crossfader"; minimum: 0; maximum: 1; value <=> root.crossfader; changed => { root.mixer-changed(); } }
+                Button { text: @tr("EQ"); accessible-label: @tr("Show mixer EQ"); enabled: root.audio-enabled; clicked => { root.usb-finder-open=false;root.sampler-open=false;root.eq-open = !root.eq-open; } }
+                Button {text:@tr("SAMPLER");accessible-label:@tr("Show sampler");enabled:root.audio-enabled;clicked=>{root.usb-finder-open=false;root.sampler-open=!root.sampler-open;root.fx-open=false;root.monitor-open=false;root.audio-device-open=false;}}
+                Button {text:@tr("FX");accessible-label:@tr("Show delay effects");enabled:root.audio-enabled;clicked=>{root.usb-finder-open=false;if root.fx-open {root.fx-tap-cancel(0);root.fx-tap-cancel(1);}root.fx-open=!root.fx-open;root.audio-device-open=false;root.sampler-open=false;}}
+                Button {text:@tr("MON");accessible-label:@tr("Show headphone monitor");enabled:root.audio-enabled;clicked=>{root.usb-finder-open=false;root.monitor-open=!root.monitor-open;root.audio-device-open=false;root.sampler-open=false;}}
+                Slider { accessible-label: @tr("Channel A fader"); minimum: 0; maximum: 1; value <=> root.channel-a; changed => { root.mixer-changed(); } }
+                Text { text: @tr("CROSSFADER"); color: #a6b4c8; font-size: 11px; vertical-alignment: center; }
+                Slider { accessible-label: @tr("Crossfader"); minimum: 0; maximum: 1; value <=> root.crossfader; changed => { root.mixer-changed(); } }
                 Text { text: "B"; color: DjTheme.deck-b; vertical-alignment: center; }
-                Slider { accessible-label: "Channel B fader"; minimum: 0; maximum: 1; value <=> root.channel-b; changed => { root.mixer-changed(); } }
+                Slider { accessible-label: @tr("Channel B fader"); minimum: 0; maximum: 1; value <=> root.channel-b; changed => { root.mixer-changed(); } }
                 Rectangle {
                     width: 170px;
                     height: 22px;
                     vertical-stretch: 0;
                     background: DjTheme.panel-dark;
                     accessible-role: image;
-                    accessible-label: "Post-fader bus sample peak";
-                    accessible-description: root.output-peak-caption + ". Latest completed 50 ms producer window across all channels; retained when rendering stops. Not hardware timing or true peak.";
+                    accessible-label: @tr("Post-fader bus sample peak");
+                    accessible-description: MessageText.display(root.output-peak-caption) + @tr(". Latest completed 50 ms producer window across all channels; retained when rendering stops. Not hardware timing or true peak.");
 
                     Rectangle {
                         width: parent.width * clamp(root.output-peak-level, 0, 1);
@@ -1500,7 +1510,7 @@ Rectangle {
                     }
 
                     Text {
-                        text: root.output-peak-caption;
+                        text: MessageText.display(root.output-peak-caption);
                         color: DjTheme.text-primary;
                         font-size: 10px;
                         horizontal-alignment: center;
@@ -1528,12 +1538,12 @@ Rectangle {
 
         Rectangle {
             visible: root.view-mode == LayoutMode.Classic || root.modern-library-open;
-            accessible-role: groupbox; accessible-label: "Track library area"; vertical-stretch: 1;
+            accessible-role: groupbox; accessible-label: @tr("Track library area"); vertical-stretch: 1;
             min-height: root.prepare-visible ? 220px : (root.virtual-decks-visible ? 100px : 160px);
             HorizontalLayout { spacing: 6px;
                 CratePanel {
                     managing: root.library-tab == 2;
-                    accessible-role: groupbox; accessible-label: "Crate navigation"; width: 190px;
+                    accessible-role: groupbox; accessible-label: @tr("Crate navigation"); width: 190px;
                     rows: root.crate-rows; names: root.crate-names; selection: root.selected-crate;
                     history-selected: root.selected-crate == -1;
                     busy: root.loading || root.library-busy || !root.audio-enabled;
@@ -1681,9 +1691,9 @@ Rectangle {
             }
         }
         HorizontalLayout { height: 24px; spacing: 6px;
-            if root.crash-notice!="":Text {text:root.crash-notice;color:#ffcc88;max-width:240px;overflow:elide;accessible-label:"Crash reporting notice";}
-            if root.controller-seen && !root.mc4000-connected : Button { text: "RECONNECT MIDI"; accessible-label: "Reconnect disconnected controller"; enabled: root.audio-enabled; clicked => { root.controller-reconnect-requested = true; } }
-            Text { accessible-role: text; accessible-label: "Application status"; accessible-description: (root.library-performance == "" ? "" : root.library-performance + " | ") + root.controller-status + " | " + root.status; text: (root.library-performance == "" ? "" : root.library-performance + " | ") + (root.controller-status == "" ? root.status : root.controller-status + " | " + root.status); color: #a5b5ca; font-size: 12px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
+            if root.crash-notice!="":Text {text:MessageText.display(root.crash-notice);color:#ffcc88;max-width:240px;overflow:elide;accessible-label:@tr("Crash reporting notice");}
+            if root.controller-seen && !root.mc4000-connected : Button { text: @tr("RECONNECT MIDI"); accessible-label: @tr("Reconnect disconnected controller"); enabled: root.audio-enabled; clicked => { root.controller-reconnect-requested = true; } }
+            Text { accessible-role: text; accessible-label: @tr("Application status"); accessible-description: (MessageText.display(root.library-performance) == "" ? "" : MessageText.display(root.library-performance) + " | ") + MessageText.display(root.controller-status) + " | " + MessageText.display(root.status); text: (MessageText.display(root.library-performance) == "" ? "" : MessageText.display(root.library-performance) + " | ") + (MessageText.display(root.controller-status) == "" ? MessageText.display(root.status) : MessageText.display(root.controller-status) + " | " + MessageText.display(root.status)); color: #a5b5ca; font-size: 12px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
         }
     }
     // Library drags and native file drops share the same window-coordinate hit test.
@@ -1710,19 +1720,21 @@ Rectangle {
     settings-frame := SettingsFrame {
         width: parent.width; height: parent.height; visible: root.settings-open;
         tab: root.settings-tab;
+        language-index: root.language-index;
+        choose-language(index) => { root.choose-language(index); }
         select(tab) => { if tab != root.settings-tab { root.select-settings(tab); } }
         close => { root.close-settings(); }
         if root.settings-open && root.settings-tab == SettingsTab.decks : VerticalLayout {
             spacing: 8px;
             HorizontalLayout { height: 32px; spacing: 10px;
-                Text { text: "Ansicht"; color: #d3dce8; font-size: 11px; vertical-alignment: center; }
+                Text { text: @tr("Ansicht"); color: #d3dce8; font-size: 11px; vertical-alignment: center; }
                 ComboBox {
                     width: 150px;
-                    model: ["Training", "Virtuelle Decks"];
+                    model: [@tr("Training"), @tr("Virtuelle Decks")];
                     current-index <=> root.deck-view-index;
                     enabled: root.mc4000-connected;
-                    accessible-label: "Deck view";
-                    accessible-description: "Choose training or round virtual decks";
+                    accessible-label: @tr("Deck view");
+                    accessible-description: @tr("Choose training or round virtual decks");
                 }
                 Rectangle { horizontal-stretch: 1; }
             }
@@ -1743,22 +1755,22 @@ Rectangle {
         }
         if root.settings-open && root.settings-tab == SettingsTab.audio : HorizontalLayout {
             height: 32px; spacing: 8px;
-            Text { text: "Master-Ausgang"; color: DjTheme.text-primary; vertical-alignment: center; }
-            ComboBox { width:110px; model:root.output-pair-options; current-index <=> root.output-pair-index; accessible-label:"Audio output pair"; accessible-description:"Stereo mix output pair on the current audio device"; enabled:root.quantize-preferences-ready && root.audio-enabled && root.output-pair-options.length>1; selected => { root.output-pair-changed(); } }
-            Text { width:100px; text:root.output-profile-status; accessible-label:"Audio output profile"; color:#9cacc1; font-size:10px; vertical-alignment:center; overflow:elide; }
+            Text { text: @tr("Master-Ausgang"); color: DjTheme.text-primary; vertical-alignment: center; }
+            ComboBox { width:110px; model:root.output-pair-options; current-index <=> root.output-pair-index; accessible-label:@tr("Audio output pair"); accessible-description:@tr("Stereo mix output pair on the current audio device"); enabled:root.quantize-preferences-ready && root.audio-enabled && root.output-pair-options.length>1; selected => { root.output-pair-changed(); } }
+            Text { width:100px; text:MessageText.display(root.output-profile-status); accessible-label:@tr("Audio output profile"); color:#9cacc1; font-size:10px; vertical-alignment:center; overflow:elide; }
             Rectangle { horizontal-stretch: 1; }
         }
         if root.settings-open && root.settings-tab == SettingsTab.mixer && !root.audio-enabled : Text {
-            text: "Vorhören benötigt eine aktive Audioausgabe."; color: DjTheme.text-primary;
+            text: @tr("Vorhören benötigt eine aktive Audioausgabe."); color: DjTheme.text-primary;
         }
         if root.settings-open && root.settings-tab == SettingsTab.library : VerticalLayout {
             spacing: 10px;
             HorizontalLayout { height: 32px; spacing: 8px;
-                Text { text: "Layout"; color: DjTheme.text-primary; vertical-alignment: center; }
+                Text { text: @tr("Layout"); color: DjTheme.text-primary; vertical-alignment: center; }
                 ComboBox {
-                    width: 130px; model: ["Classic", "Modern"];
+                    width: 130px; model: [@tr("Classic"), @tr("Modern")];
                     current-index: root.layout-index;
-                    accessible-label: "Performance layout";
+                    accessible-label: @tr("Performance layout");
                     selected => {
                         let selected-mode = self.current-index == 1 ? LayoutMode.Modern : LayoutMode.Classic;
                         if root.view-mode != selected-mode {
@@ -1767,16 +1779,16 @@ Rectangle {
                         }
                     }
                 }
-                Button {text:"REMOTE";accessible-label:"Open generic remote display";clicked=>{root.show-remote-display();}}
+                Button {text:@tr("REMOTE");accessible-label:@tr("Open generic remote display");clicked=>{root.show-remote-display();}}
                 Rectangle { horizontal-stretch: 1; }
             }
             CheckBox {
-                text: "Show key and energy on covers"; accessible-label: "Settings show key and energy on covers";
+                text: @tr("Show key and energy on covers"); accessible-label: @tr("Settings show key and energy on covers");
                 checked: root.cover-overlay-enabled; enabled: root.table-columns-enabled;
                 toggled => { root.toggle-cover-overlay(); }
             }
             for column in root.all-table-columns : CheckBox {
-                text: column.title; accessible-label: "Settings column " + column.sort-label;
+                text: MessageText.display(column.title); accessible-label: @tr("Settings column ") + column.sort-label;
                 checked: column.visible; enabled: root.table-columns-enabled;
                 toggled => { root.change-table-column(column.id, 0); }
             }
@@ -1784,89 +1796,89 @@ Rectangle {
         if root.settings-open && root.settings-tab == SettingsTab.ai : AiSettings { track-selected: root.selected-track >= 0; }
         if root.settings-open && root.settings-tab == SettingsTab.controller : HorizontalLayout {
             height: 32px; spacing: 8px;
-            Button { text: "RECONNECT MIDI"; accessible-label: "Reconnect MC4000 controller"; enabled: root.audio-enabled; clicked => { root.controller-reconnect-requested = true; } }
-            Text { text: root.controller-status; color: DjTheme.text-primary; horizontal-stretch: 1; vertical-alignment: center; }
+            Button { text: @tr("RECONNECT MIDI"); accessible-label: @tr("Reconnect MC4000 controller"); enabled: root.audio-enabled; clicked => { root.controller-reconnect-requested = true; } }
+            Text { text: MessageText.display(root.controller-status); color: DjTheme.text-primary; horizontal-stretch: 1; vertical-alignment: center; }
         }
     }
     if root.audio-device-open && !root.usb-finder-open : Rectangle {
         x:16px;y:root.settings-open ? 160px : 60px;width:parent.width - 32px;height:250px;background:DjTheme.panel-dark;border-width:1px;border-color:#53657d;
-        accessible-role:groupbox;accessible-label:"Audio device settings panel";
+        accessible-role:groupbox;accessible-label:@tr("Audio device settings panel");
         VerticalLayout {
             padding:10px;spacing:8px;
-            HorizontalLayout {Text {text:"CURRENT: " + root.audio-device-current;color:DjTheme.text-primary;} Button {text:"CLOSE AUDIO";accessible-label:"Close audio device settings";clicked=>{if root.settings-open { root.close-settings(); } else { root.audio-device-open=false; }}}}
-            Text {text:root.audio-startup-warning;color:#ffb86c;wrap:word-wrap;}
-            Text {text:"OUTPUT DEVICE — apply now with paused decks, or save for next start";color:DjTheme.text-primary;}
-            ComboBox {accessible-label:"Audio output device selection";model:root.audio-device-names;current-index <=> root.audio-device-choice;enabled:root.audio-device-ready && !root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;}
+            HorizontalLayout {Text {text:@tr("CURRENT: ") + root.audio-device-current;color:DjTheme.text-primary;} Button {text:@tr("CLOSE AUDIO");accessible-label:@tr("Close audio device settings");clicked=>{if root.settings-open { root.close-settings(); } else { root.audio-device-open=false; }}}}
+            Text {text:MessageText.display(root.audio-startup-warning);color:#ffb86c;wrap:word-wrap;}
+            Text {text:@tr("OUTPUT DEVICE — apply now with paused decks, or save for next start");color:DjTheme.text-primary;}
+            ComboBox {accessible-label:@tr("Audio output device selection");model:root.audio-device-names;current-index <=> root.audio-device-choice;enabled:root.audio-device-ready && !root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;}
             HorizontalLayout {
-                Button {text:root.audio-device-scanning ? "SCANNING…":"REFRESH";accessible-label:"Refresh audio devices";enabled:!root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;clicked=>{root.audio-device-scan();}}
-                Button {text:root.audio-device-saving ? "SAVING…":"SAVE FOR NEXT START";accessible-label:"Save next startup audio device";enabled:root.audio-device-ready && !root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;clicked=>{root.audio-device-save();}}
-                Button {text:root.audio-device-switching ? "SWITCHING…":"APPLY NOW";accessible-label:"Apply audio device now";enabled:root.audio-device-ready && !root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;clicked=>{root.audio-device-apply();}}
-                Button {text:"REOPEN CURRENT";accessible-label:"Reopen current audio output";enabled:root.audio-device-ready && !root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;clicked=>{root.audio-device-reopen();}}
+                Button {text:root.audio-device-scanning ? @tr("SCANNING…"):@tr("REFRESH");accessible-label:@tr("Refresh audio devices");enabled:!root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;clicked=>{root.audio-device-scan();}}
+                Button {text:root.audio-device-saving ? @tr("SAVING…"):@tr("SAVE FOR NEXT START");accessible-label:@tr("Save next startup audio device");enabled:root.audio-device-ready && !root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;clicked=>{root.audio-device-save();}}
+                Button {text:root.audio-device-switching ? @tr("SWITCHING…"):@tr("APPLY NOW");accessible-label:@tr("Apply audio device now");enabled:root.audio-device-ready && !root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;clicked=>{root.audio-device-apply();}}
+                Button {text:@tr("REOPEN CURRENT");accessible-label:@tr("Reopen current audio output");enabled:root.audio-device-ready && !root.audio-device-scanning && !root.audio-device-saving && !root.audio-device-switching;clicked=>{root.audio-device-reopen();}}
             }
-            Text {text:root.audio-device-status;color:DjTheme.text-primary;wrap:word-wrap;}
+            Text {text:MessageText.display(root.audio-device-status);color:DjTheme.text-primary;wrap:word-wrap;}
         }
     }
     if root.usb-finder-open : Rectangle {
         x:16px; y:root.settings-open ? 160px : 60px; width:parent.width - 32px; height:min(360px, parent.height - 90px);
         background:DjTheme.panel-dark; border-width:1px; border-color:#53657d;
-        accessible-role:groupbox; accessible-label:"USB device finder panel";
+        accessible-role:groupbox; accessible-label:@tr("USB device finder panel");
         TouchArea { }
         VerticalLayout {
             padding:10px; spacing:8px;
             HorizontalLayout {
-                Text { text:"USB DEVICE FINDER"; color:DjTheme.text-primary; }
-                Button { text:"REFRESH"; accessible-label:"Refresh USB devices"; clicked=>{if root.hid-page {root.hid-refresh();} else if root.dvs-page {root.dvs-refresh();} else {root.usb-refresh();}} }
-                Button {text:root.hid-page ? "USB LIST" : "HID";accessible-label:"Switch USB HID setup page";clicked=>{root.hid-page=!root.hid-page;root.dvs-page=false;if root.hid-page {root.hid-refresh();} else {root.usb-refresh();}}}
-                if root.dvs-available : Button { text:root.dvs-page ? "USB LIST" : "DVS AUDIO";
-                    accessible-label:"Switch USB DVS setup page"; clicked=>{root.dvs-page=!root.dvs-page;root.hid-page=false;if root.dvs-page {root.dvs-refresh();} else {root.usb-refresh();}} }
-                Button { text:"CLOSE"; accessible-label:"Close USB device finder"; clicked=>{if root.settings-open { root.close-settings(); } else { root.usb-finder-open=false; }} }
+                Text { text:@tr("USB DEVICE FINDER"); color:DjTheme.text-primary; }
+                Button { text:@tr("REFRESH"); accessible-label:@tr("Refresh USB devices"); clicked=>{if root.hid-page {root.hid-refresh();} else if root.dvs-page {root.dvs-refresh();} else {root.usb-refresh();}} }
+                Button {text:root.hid-page ? @tr("USB LIST") : @tr("HID");accessible-label:@tr("Switch USB HID setup page");clicked=>{root.hid-page=!root.hid-page;root.dvs-page=false;if root.hid-page {root.hid-refresh();} else {root.usb-refresh();}}}
+                if root.dvs-available : Button { text:root.dvs-page ? @tr("USB LIST") : @tr("DVS AUDIO");
+                    accessible-label:@tr("Switch USB DVS setup page"); clicked=>{root.dvs-page=!root.dvs-page;root.hid-page=false;if root.dvs-page {root.dvs-refresh();} else {root.usb-refresh();}} }
+                Button { text:@tr("CLOSE"); accessible-label:@tr("Close USB device finder"); clicked=>{if root.settings-open { root.close-settings(); } else { root.usb-finder-open=false; }} }
             }
-            Text { text:root.hid-page ? root.hid-status : root.dvs-page ? root.dvs-status : root.usb-finder-status; color:DjTheme.text-primary; wrap:word-wrap; }
+            Text { text:root.hid-page ? MessageText.display(root.hid-status) : root.dvs-page ? MessageText.display(root.dvs-status) : MessageText.display(root.usb-finder-status); color:DjTheme.text-primary; wrap:word-wrap; }
             if !root.dvs-page && !root.hid-page : ComboBox {
-                accessible-label:"USB device selection"; model:root.usb-device-names;
+                accessible-label:@tr("USB device selection"); model:root.usb-device-names;
                 current-index <=> root.usb-device-choice;
                 selected(_)=>{root.usb-selection-changed();}
             }
-            if !root.dvs-page && !root.hid-page : Button { text:root.usb-inspecting ? "READING…" : "READ DEVICE STRINGS";
-                accessible-label:"Read selected USB device strings";
+            if !root.dvs-page && !root.hid-page : Button { text:root.usb-inspecting ? @tr("READING…") : @tr("READ DEVICE STRINGS");
+                accessible-label:@tr("Read selected USB device strings");
                 enabled:root.usb-device-choice >= 0 && !root.usb-inspecting;
                 clicked=>{root.usb-inspect();}
             }
-            if !root.dvs-page && !root.hid-page : Text { accessible-role:text; accessible-label:"USB device details";
+            if !root.dvs-page && !root.hid-page : Text { accessible-role:text; accessible-label:@tr("USB device details");
                 text:root.usb-device-details; color:DjTheme.text-primary; wrap:word-wrap; vertical-stretch:1; }
             if root.dvs-page : Rectangle {
                 VerticalLayout { spacing:6px;
-                    Text {text:"AUDIO INPUT — stereo channels 1/2";color:DjTheme.text-primary;}
-                    ComboBox {accessible-label:"DVS audio input";model:root.dvs-input-names;current-index <=> root.dvs-input-choice;}
-                    ComboBox {accessible-label:"DVS record edition";model:["Serato 2nd edition A", "Serato 2nd edition B", "Serato CD"];current-index <=> root.dvs-record-choice;}
+                    Text {text:@tr("AUDIO INPUT — stereo channels 1/2");color:DjTheme.text-primary;}
+                    ComboBox {accessible-label:@tr("DVS audio input");model:root.dvs-input-names;current-index <=> root.dvs-input-choice;}
+                    ComboBox {accessible-label:@tr("DVS record edition");model:[@tr("Serato 2nd edition A"), @tr("Serato 2nd edition B"), @tr("Serato CD")];current-index <=> root.dvs-record-choice;}
                     HorizontalLayout {
-                        CheckBox {text:"Low-level phono signal";checked <=> root.dvs-phono;}
-                        Text {text:"OFFSET ms";color:DjTheme.text-primary;vertical-alignment:center;}
-                        SpinBox {accessible-label:"DVS calibration offset milliseconds";minimum:-600000;maximum:600000;value <=> root.dvs-offset-ms;}
+                        CheckBox {text:@tr("Low-level phono signal");checked <=> root.dvs-phono;}
+                        Text {text:@tr("OFFSET ms");color:DjTheme.text-primary;vertical-alignment:center;}
+                        SpinBox {accessible-label:@tr("DVS calibration offset milliseconds");minimum:-600000;maximum:600000;value <=> root.dvs-offset-ms;}
                     }
                     HorizontalLayout {
-                        Button {text:"ARM A";accessible-label:"Arm DVS deck A";enabled:root.audio-enabled && root.dvs-input-choice >= 0;clicked=>{root.dvs-arm(0);}}
-                        Button {text:"STOP A";accessible-label:"Stop DVS deck A";clicked=>{root.dvs-stop(0);}}
-                        Button {text:"ARM B";accessible-label:"Arm DVS deck B";enabled:root.audio-enabled && root.dvs-input-choice >= 0;clicked=>{root.dvs-arm(1);}}
-                        Button {text:"STOP B";accessible-label:"Stop DVS deck B";clicked=>{root.dvs-stop(1);}}
+                        Button {text:@tr("ARM A");accessible-label:@tr("Arm DVS deck A");enabled:root.audio-enabled && root.dvs-input-choice >= 0;clicked=>{root.dvs-arm(0);}}
+                        Button {text:@tr("STOP A");accessible-label:@tr("Stop DVS deck A");clicked=>{root.dvs-stop(0);}}
+                        Button {text:@tr("ARM B");accessible-label:@tr("Arm DVS deck B");enabled:root.audio-enabled && root.dvs-input-choice >= 0;clicked=>{root.dvs-arm(1);}}
+                        Button {text:@tr("STOP B");accessible-label:@tr("Stop DVS deck B");clicked=>{root.dvs-stop(1);}}
                     }
-                    Text {text:root.dvs-a-status;color:DjTheme.text-primary;wrap:word-wrap;}
-                    Text {text:root.dvs-b-status;color:DjTheme.text-primary;wrap:word-wrap;}
-                    Text {text:"Signal loss or manual transport changes require ARM again. Phono/record/offset changes apply on the next ARM.";color:#a6b4c8;wrap:word-wrap;}
-                    Button {text:"xwax — GPLv3 LICENSE / SOURCE / NO WARRANTY";accessible-label:"DVS license and source";clicked=>{root.dvs-license();}}
+                    Text {text:MessageText.display(root.dvs-a-status);color:DjTheme.text-primary;wrap:word-wrap;}
+                    Text {text:MessageText.display(root.dvs-b-status);color:DjTheme.text-primary;wrap:word-wrap;}
+                    Text {text:@tr("Signal loss or manual transport changes require ARM again. Phono/record/offset changes apply on the next ARM.");color:#a6b4c8;wrap:word-wrap;}
+                    Button {text:@tr("xwax — GPLv3 LICENSE / SOURCE / NO WARRANTY");accessible-label:@tr("DVS license and source");clicked=>{root.dvs-license();}}
                 }
             }
             if root.hid-page : Rectangle {
                 VerticalLayout {spacing:6px;
-                    ComboBox {accessible-label:"HID collection selection";model:root.hid-device-names;current-index <=> root.hid-device-choice;selected(_)=>{root.hid-selected();}}
-                    Text {text:"PROFILE: " + (root.hid-profile-name == "" ? "none" : root.hid-profile-name);color:DjTheme.text-primary;wrap:word-wrap;}
+                    ComboBox {accessible-label:@tr("HID collection selection");model:root.hid-device-names;current-index <=> root.hid-device-choice;selected(_)=>{root.hid-selected();}}
+                    Text {text:@tr("PROFILE: ") + (root.hid-profile-name == "" ? @tr("none") : root.hid-profile-name);color:DjTheme.text-primary;wrap:word-wrap;}
                     HorizontalLayout {
-                        Button {text:"LOAD MAPPING";accessible-label:"Load HID mapping profile";enabled:!root.hid-profile-loading;clicked=>{root.hid-load-profile();}}
-                        Button {text:"ENABLE";accessible-label:"Enable selected HID controller";enabled:root.audio-enabled && root.hid-device-choice >= 0 && root.hid-profile-name != "" && !root.hid-active && !root.hid-profile-loading;clicked=>{root.hid-start();}}
-                        Button {text:"STOP";accessible-label:"Stop HID controller";enabled:root.hid-active;clicked=>{root.hid-stop();}}
+                        Button {text:@tr("LOAD MAPPING");accessible-label:@tr("Load HID mapping profile");enabled:!root.hid-profile-loading;clicked=>{root.hid-load-profile();}}
+                        Button {text:@tr("ENABLE");accessible-label:@tr("Enable selected HID controller");enabled:root.audio-enabled && root.hid-device-choice >= 0 && root.hid-profile-name != "" && !root.hid-active && !root.hid-profile-loading;clicked=>{root.hid-start();}}
+                        Button {text:@tr("STOP");accessible-label:@tr("Stop HID controller");enabled:root.hid-active;clicked=>{root.hid-stop();}}
                     }
-                    Text {accessible-role:text;accessible-label:"HID collection details";text:root.hid-device-details;color:DjTheme.text-primary;wrap:word-wrap;}
-                    Text {text:"Use a matching documented profile. System keyboards/mice are blocked. After enabling, reconnect or loss, buttons await an observed release before a new press.";color:#a6b4c8;wrap:word-wrap;}
+                    Text {accessible-role:text;accessible-label:@tr("HID collection details");text:root.hid-device-details;color:DjTheme.text-primary;wrap:word-wrap;}
+                    Text {text:@tr("Use a matching documented profile. System keyboards/mice are blocked. After enabling, reconnect or loss, buttons await an observed release before a new press.");color:#a6b4c8;wrap:word-wrap;}
                 }
             }
         }
@@ -1874,31 +1886,31 @@ Rectangle {
     if root.monitor-open : Rectangle {
         x:16px;y:root.settings-open ? 160px : 60px;width:parent.width - 32px;height:270px;
         background:DjTheme.panel-dark;border-width:1px;border-color:#53657d;
-        accessible-role:groupbox;accessible-label:"Headphone monitor panel";
+        accessible-role:groupbox;accessible-label:@tr("Headphone monitor panel");
         VerticalLayout {
             padding:10px;spacing:8px;
             HorizontalLayout {
-                Text {text:"HEADPHONE CUE — OUT 3/4";color:DjTheme.text-primary;}
-                Button {text:"Source monitor";accessible-label:"Analyze deck or master audio";clicked=>{root.open-source-monitor();}}
-                Button {text:"CLOSE MON";accessible-label:"Close headphone monitor";clicked=>{if root.settings-open { root.close-settings(); } else { root.monitor-open=false; }}}
+                Text {text:@tr("HEADPHONE CUE — OUT 3/4");color:DjTheme.text-primary;}
+                Button {text:@tr("Source monitor");accessible-label:@tr("Analyze deck or master audio");clicked=>{root.open-source-monitor();}}
+                Button {text:@tr("CLOSE MON");accessible-label:@tr("Close headphone monitor");clicked=>{if root.settings-open { root.close-settings(); } else { root.monitor-open=false; }}}
             }
-            Text {text:root.monitor-status;color:DjTheme.text-primary;}
+            Text {text:MessageText.display(root.monitor-status);color:DjTheme.text-primary;}
             HorizontalLayout {
-                CheckBox {text:"CUE A (pre-fader)";accessible-label:"Deck A headphone cue";enabled:root.monitor-available;checked <=> root.monitor-cue-a;toggled=>{root.monitor-cue-changed(0);}}
-                CheckBox {text:"CUE B (pre-fader)";accessible-label:"Deck B headphone cue";enabled:root.monitor-available;checked <=> root.monitor-cue-b;toggled=>{root.monitor-cue-changed(1);}}
-                CheckBox {text:"SPLIT CUE";accessible-label:"Split headphone cue";accessible-description:"Cue mono left, master mono right; mix and level remain active";enabled:root.monitor-available;checked <=> root.monitor-split; toggled=>{root.monitor-changed();}}
+                CheckBox {text:@tr("CUE A (pre-fader)");accessible-label:@tr("Deck A headphone cue");enabled:root.monitor-available;checked <=> root.monitor-cue-a;toggled=>{root.monitor-cue-changed(0);}}
+                CheckBox {text:@tr("CUE B (pre-fader)");accessible-label:@tr("Deck B headphone cue");enabled:root.monitor-available;checked <=> root.monitor-cue-b;toggled=>{root.monitor-cue-changed(1);}}
+                CheckBox {text:@tr("SPLIT CUE");accessible-label:@tr("Split headphone cue");accessible-description:@tr("Cue mono left, master mono right; mix and level remain active");enabled:root.monitor-available;checked <=> root.monitor-split; toggled=>{root.monitor-changed();}}
             }
-            Text {text:"HEADPHONE LEVEL " + round(root.monitor-gain) + "%";color:DjTheme.text-primary;}
-            Slider {accessible-label:"Headphone monitor gain";enabled:root.monitor-available;minimum:0;maximum:100;value <=> root.monitor-gain; changed => { root.monitor-changed(); }}
-            Text {text:root.monitor-split ? "CUE mono L ← BALANCE " + round(root.monitor-mix) + "% → MASTER mono R" : "CUE ← MIX " + round(root.monitor-mix) + "% → MASTER";color:DjTheme.text-primary;}
-            Slider {accessible-label:"Headphone cue master mix";enabled:root.monitor-available;minimum:0;maximum:100;value <=> root.monitor-mix; changed => { root.monitor-changed(); }}
-            Text {text:"Settings follow audio profile status. MC4000 Monitor Level / Pan control these sliders.";color:#a6b4c8;}
+            Text {text:@tr("HEADPHONE LEVEL ") + round(root.monitor-gain) + "%";color:DjTheme.text-primary;}
+            Slider {accessible-label:@tr("Headphone monitor gain");enabled:root.monitor-available;minimum:0;maximum:100;value <=> root.monitor-gain; changed => { root.monitor-changed(); }}
+            Text {text:root.monitor-split ? @tr("CUE mono L ← BALANCE ") + round(root.monitor-mix) + @tr("% → MASTER mono R") : @tr("CUE ← MIX ") + round(root.monitor-mix) + @tr("% → MASTER");color:DjTheme.text-primary;}
+            Slider {accessible-label:@tr("Headphone cue master mix");enabled:root.monitor-available;minimum:0;maximum:100;value <=> root.monitor-mix; changed => { root.monitor-changed(); }}
+            Text {text:@tr("Settings follow audio profile status. MC4000 Monitor Level / Pan control these sliders.");color:#a6b4c8;}
         }
     }
     if root.sampler-open : Rectangle {
         x:16px;y:60px;width:parent.width - 32px;height:340px;
         background:DjTheme.panel-dark;border-width:1px;border-color:#53657d;
-        accessible-role:groupbox;accessible-label:"Four-slot sampler";
+        accessible-role:groupbox;accessible-label:@tr("Four-slot sampler");
         if root.samp-preview-open : SampleBrowserPanel {
             slot: root.samp-preview-slot; files: root.samp-preview-files; selected-index: root.samp-preview-index;
             status: root.samp-preview-status; headphones: root.samp-preview-route; choosing-folder: root.samp-preview-busy;
@@ -1910,30 +1922,30 @@ Rectangle {
         }
         if !root.samp-preview-open : VerticalLayout {
             padding:10px;spacing:8px;
-            HorizontalLayout {Text {text:root.sampler-status;color:DjTheme.text-primary;overflow:elide;}Button {text:"Pad tools";clicked=>{root.open-sampler-tools();}}Button {text:"STOP ALL";accessible-label:"Stop all sampler slots";clicked=>{root.sampler-action(0,4,false);}}Button {text:"CLOSE";accessible-label:"Close sampler";clicked=>{root.sampler-open=false;}}}
+            HorizontalLayout {Text {text:MessageText.display(root.sampler-status);color:DjTheme.text-primary;overflow:elide;}Button {text:@tr("Pad tools");clicked=>{root.open-sampler-tools();}}Button {text:@tr("STOP ALL");accessible-label:@tr("Stop all sampler slots");clicked=>{root.sampler-action(0,4,false);}}Button {text:@tr("CLOSE");accessible-label:@tr("Close sampler");clicked=>{root.sampler-open=false;}}}
             for slot[index] in root.sampler-slots : HorizontalLayout {
-                Text {text:(index+1)+" · "+slot.name+(slot.playing ? " · PLAYING" : slot.busy ? " · PREPARING" : "");color:slot.playing ? #ffc15e : DjTheme.text-primary;overflow:elide;horizontal-stretch:1;}
-                Button {text:"LOAD";accessible-label:"Sampler slot "+(index+1)+" load";enabled:root.sampler-ready && !root.sampler-loading;clicked=>{root.sampler-action(index,2,false);}}
-                Button {text:"BROWSE";accessible-label:"Browse samples for slot "+(index+1);enabled:root.sampler-ready && !root.sampler-loading;clicked=>{root.open-sample-browser(index);}}
-                Button {text:"PLAY";accessible-label:"Sampler slot "+(index+1)+" play";enabled:root.sampler-ready && slot.loaded && !slot.busy;clicked=>{root.sampler-action(index,0,false);}}
-                Button {text:"STOP";accessible-label:"Sampler slot "+(index+1)+" stop";clicked=>{root.sampler-action(index,1,false);}}
-                Button {text:"CLEAR";accessible-label:"Sampler slot "+(index+1)+" clear";enabled:slot.occupied || slot.busy;clicked=>{root.sampler-action(index,3,false);}}
+                Text {text:(index+1)+" · "+slot.name+(slot.playing ? @tr(" · PLAYING") : slot.busy ? @tr(" · PREPARING") : "");color:slot.playing ? #ffc15e : DjTheme.text-primary;overflow:elide;horizontal-stretch:1;}
+                Button {text:@tr("LOAD");accessible-label:@tr("Sampler slot ")+(index+1)+@tr(" load");enabled:root.sampler-ready && !root.sampler-loading;clicked=>{root.sampler-action(index,2,false);}}
+                Button {text:@tr("BROWSE");accessible-label:@tr("Browse samples for slot ")+(index+1);enabled:root.sampler-ready && !root.sampler-loading;clicked=>{root.open-sample-browser(index);}}
+                Button {text:@tr("PLAY");accessible-label:@tr("Sampler slot ")+(index+1)+@tr(" play");enabled:root.sampler-ready && slot.loaded && !slot.busy;clicked=>{root.sampler-action(index,0,false);}}
+                Button {text:@tr("STOP");accessible-label:@tr("Sampler slot ")+(index+1)+@tr(" stop");clicked=>{root.sampler-action(index,1,false);}}
+                Button {text:@tr("CLEAR");accessible-label:@tr("Sampler slot ")+(index+1)+@tr(" clear");enabled:slot.occupied || slot.busy;clicked=>{root.sampler-action(index,3,false);}}
             }
             HorizontalLayout {
-                Text {text:"SAMPLER LEVEL "+round(root.sampler-gain)+"% · One-shot / retrigger · 4 voices";color:DjTheme.text-secondary;horizontal-stretch:1;}
-                Button { text:"Patterns / Fill"; accessible-label:"Record pad phrases and play drum fills"; clicked=>{root.open-pad-patterns();} }
+                Text {text:@tr("SAMPLER LEVEL ")+round(root.sampler-gain)+@tr("% · One-shot / retrigger · 4 voices");color:DjTheme.text-secondary;horizontal-stretch:1;}
+                Button { text:@tr("Patterns / Fill"); accessible-label:@tr("Record pad phrases and play drum fills"); clicked=>{root.open-pad-patterns();} }
             }
-            Slider {minimum:0;maximum:100;value <=> root.sampler-gain;enabled:root.sampler-ready;accessible-label:"Sampler master level"; changed => { root.sampler-level(); }}
-            Text {text:"Mono/stereo, up to10s /480000 source frames. Restored samples stay stopped.";color:#a6b4c8;}
+            Slider {minimum:0;maximum:100;value <=> root.sampler-gain;enabled:root.sampler-ready;accessible-label:@tr("Sampler master level"); changed => { root.sampler-level(); }}
+            Text {text:@tr("Mono/stereo, up to10s /480000 source frames. Restored samples stay stopped.");color:#a6b4c8;}
         }
     }
     if root.fx-open : Rectangle {
         x:16px;y:60px;width:parent.width - 32px;height:480px;
         background:DjTheme.panel-dark;border-width:1px;border-color:#53657d;
-        accessible-role:groupbox;accessible-label:"Delay effects panel";
+        accessible-role:groupbox;accessible-label:@tr("Delay effects panel");
         VerticalLayout {
             padding:8px;spacing:6px;
-            HorizontalLayout {Text {text:root.fx-status;color:DjTheme.text-primary;} Button {text:"CLOSE FX";accessible-label:"Close delay effects";clicked=>{root.fx-tap-cancel(0);root.fx-tap-cancel(1);root.fx-open=false;}}}
+            HorizontalLayout {Text {text:MessageText.display(root.fx-status);color:DjTheme.text-primary;} Button {text:@tr("CLOSE FX");accessible-label:@tr("Close delay effects");clicked=>{root.fx-tap-cancel(0);root.fx-tap-cancel(1);root.fx-open=false;}}}
             HorizontalLayout {
                 spacing:8px;
                 FxStrip {deck:"A";summary:root.fx-summary-a;selected-slot <=> root.fx-selected-a;effect-kind <=> root.fx-kind-a;legacy <=> root.fx-legacy-a;slot-action(slot,action,value)=>{root.fx-slot-action(0,slot,action,value);}legacy-changed(value)=>{root.fx-legacy-changed(0,value);}time-base <=> root.fx-base-a;division <=> root.fx-division-a;timing:root.fx-timing-a;timing-changed(base,division)=>{root.fx-timing-changed(0,base,division);}tap(held)=>{root.fx-tap(0,held);}tap-cancel=>{root.fx-tap-cancel(0);}ready:root.quantize-preferences-ready;active <=> root.fx-active-a;time <=> root.fx-time-a;feedback <=> root.fx-feedback-a;wet <=> root.fx-wet-a;slot <=> root.fx-slot-a;changed => {root.fx-changed(0);}preset(slot,save)=>{root.fx-preset(0,slot,save);}}
@@ -1945,14 +1957,14 @@ Rectangle {
         visible: root.menu-info-open;
         background: DjTheme.panel-dark;
         accessible-role: groupbox;
-        accessible-label: root.menu-info == MenuAction.about ? "Über DrDJ Pro" :
-            root.menu-info == MenuAction.shortcuts ? "Tastenkürzel" : "Handbuch";
+        accessible-label: root.menu-info == MenuAction.about ? @tr("Über DrDJ Pro") :
+            root.menu-info == MenuAction.shortcuts ? @tr("Tastenkürzel") : @tr("Handbuch");
         VerticalLayout {
             padding: 16px; spacing: 12px;
             HorizontalLayout {
                 height: 36px; spacing: 12px;
                 Text { text: info-view.accessible-label; color: DjTheme.text-primary; font-size: 21px; horizontal-stretch: 1; }
-                info-close := Button { text: "Zurück zu den Decks"; accessible-label: "Information schließen"; clicked => { root.close-menu-info(); } }
+                info-close := Button { text: @tr("Zurück zu den Decks"); accessible-label: @tr("Information schließen"); clicked => { root.close-menu-info(); } }
             }
             if root.menu-info == MenuAction.shortcuts : ListView {
                 for entry[index] in menu-bar.entries : VerticalLayout {
@@ -1969,18 +1981,18 @@ Rectangle {
                 }
             }
             if root.menu-info == MenuAction.about : Text {
-                text: "DrDJ Pro · Version " + root.app-version; color: DjTheme.text-primary;
+                text: @tr("DrDJ Pro · Version ") + root.app-version; color: DjTheme.text-primary;
             }
             if root.menu-info == MenuAction.handbook : VerticalLayout {
                 spacing: 8px;
                 chapters := ComboBox {
                     model: root.handbook-titles;
-                    accessible-label: "Kapitel auswählen";
+                    accessible-label: @tr("Kapitel auswählen");
                     selected => { chapter-text.content-y = 0px; }
                 }
                 chapter-text := TextEdit {
                     read-only: true; wrap: word-wrap; vertical-stretch: 1;
-                    font-size: 16px; accessible-label: "Kapiteltext";
+                    font-size: 16px; accessible-label: @tr("Kapiteltext");
                     text: root.handbook-text(chapters.current-index);
                 }
             }

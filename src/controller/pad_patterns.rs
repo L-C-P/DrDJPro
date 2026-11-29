@@ -110,6 +110,7 @@ impl AudioController {
             return v.show().map_err(|e| e.to_string());
         }
         let v = PadPatternWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&v);
         macro_rules! action{
             ($callback:ident, $method:ident $(,$a:ident)*)=>{{
                 let weak=Rc::downgrade(self);

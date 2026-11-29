@@ -1,3 +1,4 @@
+import { MessageText } from "message-text.slint";
 // Generated with the full local GUI input; input handlers are retained.
 import { Button, Slider, SpinBox, LineEdit, ListView, ComboBox, CheckBox } from "std-widgets.slint";
 import { DjTheme, DeckSlotData, LoopRange, SavedLoopRow, HotCueRow, CrateRow, BeatLine, LibraryRow, TableColumn, DeckView, SamplerRow } from "theme.slint";
@@ -29,8 +30,8 @@ export component VirtualPlatter inherits Rectangle {
     border-color: root.accent;
     accessible-role: image;
     in property <bool> virtual-mode: true;
-    accessible-label: root.deck-label + (root.virtual-mode ? " round virtual platter" : " training platter");
-    accessible-description: !root.metadata-known ? "No track data. Transport and scratch unavailable." : root.bpm + " BPM, pitch " + round(root.pitch * 100) / 100 + "%, " + root.time + ", " + round(root.position) + "%, " + (root.touched ? "Jog touched" : root.playing ? "Playing" : "Paused") + ", rotation " + round(root.angle) + " degrees." + (root.scratch-enabled ? " Hold left mouse button and drag around the platter to scratch." : " Scratch unavailable.");
+    accessible-label: root.deck-label + (root.virtual-mode ? @tr(" round virtual platter") : @tr(" training platter"));
+    accessible-description: !root.metadata-known ? @tr("No track data. Transport and scratch unavailable.") : root.bpm + @tr(" BPM, pitch ") + round(root.pitch * 100) / 100 + "%, " + root.time + ", " + round(root.position) + "%, " + (root.touched ? @tr("Jog touched") : root.playing ? @tr("Playing") : @tr("Paused")) + @tr(", rotation ") + round(root.angle) + @tr(" degrees.") + (root.scratch-enabled ? @tr(" Hold left mouse button and drag around the platter to scratch.") : @tr(" Scratch unavailable."));
     Rectangle {
         x: (root.width / 2 - 2px) + (root.width / 2 - 6px) * sin(root.angle * 1deg); y: (root.height / 2 - 2px) - (root.height / 2 - 6px) * cos(root.angle * 1deg);
         width: 4px; height: 4px; border-radius: 2px; background: root.touched ? #ffffff : #ffce77;
@@ -41,7 +42,7 @@ export component VirtualPlatter inherits Rectangle {
         VerticalLayout {
             padding-left: 9px; padding-right: 9px; padding-top: 3px; padding-bottom: 3px; spacing: 0px;
             Text { text: root.bpm; font-size: root.diameter < 100px ? 14px : 20px; font-weight: 800; color: #141414; horizontal-alignment: center; }
-            Text { text: "BPM"; font-size: 9px; color: #343434; horizontal-alignment: center; }
+            Text { text: @tr("BPM"); font-size: 9px; color: #343434; horizontal-alignment: center; }
             Text { text: root.metadata-known ? (root.pitch > 0 ? "+" : "") + round(root.pitch * 100) / 100 + "%" : "—"; font-size: 11px; color: #141414; horizontal-alignment: center; }
             Text { text: root.time; font-size: root.diameter < 100px ? 9px : 12px; font-weight: 700; color: #141414; horizontal-alignment: center; }
             Text { text: root.metadata-known ? round(root.position) + "%" : "—"; font-size: 9px; color: #343434; horizontal-alignment: center; }
@@ -77,7 +78,7 @@ export component VirtualPlatter inherits Rectangle {
         width: 28px; height: 28px;
         border-radius: 14px; background: #f4f4f2;
         accessible-role: image;
-        accessible-label: root.deck-label + " scratch drag hand";
+        accessible-label: root.deck-label + @tr(" scratch drag hand");
         Image {
             x: 2px; y: 2px; width: 24px; height: 24px;
             source: @image-url("../assets/drag-hand-gesture.svg");
@@ -99,12 +100,12 @@ export component ChannelMeter inherits Rectangle {
         Rectangle {
             background: DjTheme.panel-dark;
             accessible-role: image;
-            accessible-label: "Deck " + root.deck + " pre-fader sample peak";
-            accessible-description: root.caption + ". Latest complete 50 ms window after EQ/filter/trim and before faders; LAST marks inactive transport and shows the latest produced window. Not true peak or hardware timing.";
+            accessible-label: @tr("Deck ") + root.deck + @tr(" pre-fader sample peak");
+            accessible-description: MessageText.display(root.caption) + @tr(". Latest complete 50 ms window after EQ/filter/trim and before faders; LAST marks inactive transport and shows the latest produced window. Not true peak or hardware timing.");
             Rectangle { width: parent.width * clamp(root.level,0,1); background: root.warning ? #b03535 : #216546; }
-            Text { text: root.caption; color: DjTheme.text-primary; font-size: 10px; vertical-alignment: center; horizontal-alignment: center; }
+            Text { text: MessageText.display(root.caption); color: DjTheme.text-primary; font-size: 10px; vertical-alignment: center; horizontal-alignment: center; }
         }
-        Button { width: 72px; text: root.clipped ? "CLIP" : "CLEAR"; enabled: root.clipped; accessible-label: "Deck " + root.deck + " clear clip hold"; clicked => { root.clear(); } }
+        Button { width: 72px; text: root.clipped ? @tr("CLIP") : @tr("CLEAR"); enabled: root.clipped; accessible-label: @tr("Deck ") + root.deck + @tr(" clear clip hold"); clicked => { root.clear(); } }
     }
 }
 
@@ -144,7 +145,7 @@ export component HotCuePad inherits Rectangle {
     forward-focus: keys;
     accessible-role: button;
     accessible-label: root.label;
-    accessible-description: root.description + ". Hold to preview from a paused deck.";
+    accessible-description: (root.occupied ? root.description : @tr("Set at current position")) + @tr(". Hold to preview from a paused deck.");
     accessible-enabled: root.cue-enabled;
     accessible-action-default => {
         if root.cue-enabled && root.active-input == 0 {
@@ -220,7 +221,7 @@ component NudgeHold inherits Rectangle {
     opacity: enabled ? 1 : 0.4;
     forward-focus: keys;
     accessible-role: button; accessible-label: label;
-    accessible-description: "Hold pointer, Space or Return; first input owns the gesture until release";
+    accessible-description: @tr("Hold pointer, Space or Return; first input owns the gesture until release");
     accessible-enabled: enabled;
     // An accessibility click is instantaneous, so it cannot latch a rate.
     accessible-action-default => { if root.enabled && root.active-input == 0 { root.begin-input(4); root.end-input(4); } }
@@ -309,7 +310,7 @@ export component DjAction inherits Rectangle {
     accessible-role: button;
     accessible-label: root.text;
     accessible-enabled: root.enabled;
-    accessible-description: "Application action; result is published by the existing controller.";
+    accessible-description: @tr("Application action; result is published by the existing controller.");
     accessible-action-default => { if root.enabled { root.clicked(); } }
     changed enabled => { if !root.enabled { root.keyboard-pressed = false; } }
 

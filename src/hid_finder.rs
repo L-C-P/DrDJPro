@@ -266,9 +266,9 @@ impl State {
         ui.set_hid_device_choice(index.map_or(-1, |index| index as i32));
         if index.is_none() {
             self.selected = None;
-            ui.set_hid_device_details(
-                "Select a collection. Enumeration never starts input capture.".into(),
-            );
+            ui.set_hid_device_description(crate::message_text::detail(|tr| {
+                tr("Select a collection. Enumeration never starts input capture.")
+            }));
         } else {
             self.details(ui);
         }
@@ -279,9 +279,29 @@ impl State {
             .iter()
             .find(|device| Some(&device.target) == self.selected.as_ref())
         {
-            ui.set_hid_device_details(format!("Manufacturer: {}\nProduct: {}\nSerial: {}\nBus {:?}, interface {}, usage {:04x}:{:04x}{}",
-                device.manufacturer.as_deref().unwrap_or("unavailable"),device.product.as_deref().unwrap_or("unavailable"),device.serial.as_deref().unwrap_or("unavailable"),device.bus,device.target.interface,device.target.usage_page,device.target.usage,
-                if device.string_warning {"\nSome native strings could not be decoded"}else{""}).into());
+            ui.set_hid_device_description(crate::message_text::detail(|tr| {
+                let unavailable = tr("unavailable");
+                let mut text = format!(
+                    "{}: {}\n{}: {}\n{}: {}\nBus {:?}, {} {}, {} {:04x}:{:04x}",
+                    tr("Manufacturer"),
+                    device.manufacturer.as_deref().unwrap_or(&unavailable),
+                    tr("Product"),
+                    device.product.as_deref().unwrap_or(&unavailable),
+                    tr("Serial"),
+                    device.serial.as_deref().unwrap_or(&unavailable),
+                    device.bus,
+                    tr("interface"),
+                    device.target.interface,
+                    tr("usage"),
+                    device.target.usage_page,
+                    device.target.usage
+                );
+                if device.string_warning {
+                    text.push('\n');
+                    text.push_str(&tr("Some native strings could not be decoded"));
+                }
+                text
+            }));
         }
     }
     fn stop(&mut self, ui: &AppWindow) {
@@ -458,7 +478,7 @@ pub fn wire(ui: &AppWindow) -> Timer {
             ui.set_hid_status("HID input paused while choosing a mapping".into());
         }
         if let Some(path) = rfd::FileDialog::new()
-            .add_filter("HID mapping", &["json"])
+            .add_filter(crate::message_text::native("HID mapping"), &["json"])
             .pick_file()
         {
             if let Some(ui) = weak.upgrade() {

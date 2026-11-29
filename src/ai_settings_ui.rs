@@ -361,14 +361,21 @@ impl View {
                     };
                     AiEntry {
                         form: form(p),
-                        details: format!("{kind} · {locality}{access}").into(),
+                        details: crate::message_text::detail(|tr| {
+                            format!("{} · {}{}", tr(kind), tr(locality), tr(access))
+                        }),
                         has_key: session.has_key,
                         plan_enabled: session.plan_enabled,
                         status: p.last_test.as_deref().unwrap_or("Ungetestet").into(),
-                        usage: format!(
-                            "Sitzung: {requests} Anfragen · {tokens}{limit} Tokens{warning}"
-                        )
-                        .into(),
+                        usage: crate::message_text::detail(|tr| {
+                            format!(
+                                "{}{}",
+                                tr(&format!(
+                                    "Sitzung: {requests} Anfragen · {tokens}{limit} Tokens"
+                                )),
+                                tr(warning)
+                            )
+                        }),
                     }
                 })
                 .collect(),

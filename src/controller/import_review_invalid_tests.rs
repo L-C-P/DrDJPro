@@ -19,7 +19,7 @@ fn open_exact_copy_review(ui: &AppWindow, directory: &Path) -> (Rc<AudioControll
     let rows = ui.get_import_review_rows();
     assert_eq!(rows.row_count(), 1);
     let row = rows.row_data(0).unwrap();
-    assert!(row.eligible && !row.selected && row.matches.starts_with("Exact copy:"));
+    assert!(row.eligible && !row.selected && row.matches == "Exact copy");
     (c, copy)
 }
 
@@ -139,7 +139,7 @@ fn import_review_byte_identical_unreadable_audio_never_becomes_selectable() {
                 assert!(!row.selected && !row.eligible);
                 assert!(
                     row.matches.contains("Not checked")
-                        && row.matches.contains("No readable audio track"),
+                        && row.evidence.contains("No readable audio track"),
                     "{}",
                     row.matches
                 );

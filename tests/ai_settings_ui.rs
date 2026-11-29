@@ -181,8 +181,8 @@ fn real_settings_adds_and_tests_api_provider_in_six_actions_and_clears_credentia
     assert_eq!(entry.status, status);
     assert!(entry.has_key);
     assert_eq!(entry.form.model, "test-model");
-    assert!(entry.usage.contains("9"));
-    assert!(entry.details.contains("lokal"));
+    assert!(entry.usage.de.contains("9"));
+    assert!(entry.details.de.contains("lokal"));
     assert_eq!(page.get_selection(), 0);
     assert!(control(&ui, "New AI credential")
         .accessible_value()

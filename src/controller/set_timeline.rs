@@ -197,10 +197,14 @@ impl State {
         let Some(v) = &self.view else {
             return;
         };
-        v.set_project_name(self.path.as_ref().and_then(|p| p.file_name()).map_or_else(
-            || "Untitled arrangement".into(),
-            |p| p.to_string_lossy().into_owned().into(),
-        ));
+        v.set_project_name(
+            self.path
+                .as_ref()
+                .and_then(|p| p.file_name())
+                .map_or_else(Default::default, |p| {
+                    p.to_string_lossy().into_owned().into()
+                }),
+        );
         v.set_dirty(self.dirty);
         v.set_project_end(self.project.end_ms() as i32);
         v.set_tempo(self.project.bpm.to_string().into());
@@ -213,15 +217,10 @@ impl State {
                 .map(|(i, c)| {
                     let missing = self.missing.get(i) == Some(&true);
                     TimelineRow {
-                        label: format!(
-                            "{}–{} s · {}{} · source {} s",
-                            seconds(c.start_ms),
-                            seconds(c.start_ms + c.length_ms),
-                            c.title,
-                            if missing { " · SOURCE MISSING" } else { "" },
-                            seconds(c.source_ms)
-                        )
-                        .into(),
+                        title: c.title.as_str().into(),
+                        start: seconds(c.start_ms).into(),
+                        end: seconds(c.start_ms + c.length_ms).into(),
+                        source: seconds(c.source_ms).into(),
                         position: (c.start_ms as f64 / end) as f32,
                         fraction: (c.length_ms as f64 / end) as f32,
                         missing,
@@ -274,6 +273,7 @@ impl AudioController {
             return v.show().map_err(|e| e.to_string());
         }
         let v = TimelineWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&v);
         v.on_describe_range(
             |a, b, duration| match interval(&a, &b, duration.max(0) as u64) {
                 Ok((start, end)) => TimelineRange {
@@ -378,8 +378,8 @@ impl AudioController {
             }
             1 => st.start("Opening project…", move |c| {
                 let path = rfd::FileDialog::new()
-                    .set_title("Open arrangement")
-                    .add_filter("Set arrangement", &["drdjset"])
+                    .set_title(crate::message_text::native("Open arrangement"))
+                    .add_filter(crate::message_text::native("Set arrangement"), &["drdjset"])
                     .pick_file()
                     .ok_or("Open cancelled.")?;
                 c.check()?;
@@ -395,8 +395,11 @@ impl AudioController {
                         Some(p) => p,
                         None => destination(
                             rfd::FileDialog::new()
-                                .set_title("Save arrangement")
-                                .add_filter("Set arrangement", &["drdjset"])
+                                .set_title(crate::message_text::native("Save arrangement"))
+                                .add_filter(
+                                    crate::message_text::native("Set arrangement"),
+                                    &["drdjset"],
+                                )
                                 .set_file_name("set.drdjset")
                                 .save_file()
                                 .ok_or("Save cancelled.")?,
@@ -548,7 +551,10 @@ impl AudioController {
         let idx = st.index()?;
         st.start("Choose the matching source recording…", move |c| {
             let path = rfd::FileDialog::new()
-                .add_filter("Audio", crate::audio_formats::EXTENSIONS)
+                .add_filter(
+                    crate::message_text::native("Audio"),
+                    crate::audio_formats::EXTENSIONS,
+                )
                 .pick_file()
                 .ok_or("Relink cancelled.")?;
             c.check()?;
@@ -673,8 +679,8 @@ impl AudioController {
         st.start("Rendering the marked interval…", move |c| {
             let path = destination(
                 rfd::FileDialog::new()
-                    .add_filter(name, &[ext])
-                    .set_title(name)
+                    .add_filter(crate::message_text::native(name), &[ext])
+                    .set_title(crate::message_text::native(name))
                     .set_file_name(format!("set.{ext}"))
                     .save_file()
                     .ok_or("Export cancelled.")?,

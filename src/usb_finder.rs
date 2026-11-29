@@ -39,23 +39,35 @@ impl Finder {
             };
             ui.set_usb_inspecting(false);
             if self.selected.as_ref() == Some(&device) {
-                let text = match result {
-                    Ok(IoReply::Strings(strings)) => format!(
-                        "{}\nManufacturer: {}\nProduct: {}\nSerial: {}{}",
-                        details(&device),
-                        strings.manufacturer.as_deref().unwrap_or("not available"),
-                        strings.product.as_deref().unwrap_or("not available"),
-                        strings.serial.as_deref().unwrap_or("not available"),
-                        if strings.errors.is_empty() {
-                            String::new()
-                        } else {
-                            format!("\nString read errors: {:?}", strings.errors)
-                        },
+                ui.set_usb_device_description(crate::message_text::detail(|tr| match &result {
+                    Ok(IoReply::Strings(strings)) => {
+                        let unavailable = tr("not available");
+                        let mut text = format!(
+                            "{}\n{}: {}\n{}: {}\n{}: {}",
+                            details(&device, tr),
+                            tr("Manufacturer"),
+                            strings.manufacturer.as_deref().unwrap_or(&unavailable),
+                            tr("Product"),
+                            strings.product.as_deref().unwrap_or(&unavailable),
+                            tr("Serial"),
+                            strings.serial.as_deref().unwrap_or(&unavailable)
+                        );
+                        if !strings.errors.is_empty() {
+                            text.push_str(&format!(
+                                "\n{}: {:?}",
+                                tr("String read errors"),
+                                strings.errors
+                            ));
+                        }
+                        text
+                    }
+                    Ok(_) => tr("Unexpected device-string response"),
+                    Err(error) => format!(
+                        "{}\n{}: {error}",
+                        details(&device, tr),
+                        tr("String query failed")
                     ),
-                    Ok(_) => "Unexpected device-string response".into(),
-                    Err(error) => format!("{}\nString query failed: {error}", details(&device)),
-                };
-                ui.set_usb_device_details(text.into());
+                }));
             }
         }
     }
@@ -113,17 +125,18 @@ impl Finder {
             .cloned();
         self.pending = None; // late replies cannot label a new selection
         ui.set_usb_inspecting(false);
-        ui.set_usb_device_details(self.selected.as_ref().map(details).unwrap_or_else(||
-            "Select a device. String queries open a temporary handle without claiming an interface.".into()).into());
+        ui.set_usb_device_description(crate::message_text::detail(|tr| self.selected.as_ref().map_or_else(
+            || tr("Select a device. String queries open a temporary handle without claiming an interface."),
+            |device| details(device, tr))));
     }
     fn inspect(&mut self, ui: &AppWindow) {
         if self.pending.is_some() {
             return;
         }
         if self.snapshot.error.is_some() {
-            ui.set_usb_device_details(
-                "Refresh successfully before querying a stale device list".into(),
-            );
+            ui.set_usb_device_description(crate::message_text::detail(|tr| {
+                tr("Refresh successfully before querying a stale device list")
+            }));
             return;
         }
         let Some(device) = self.selected.clone() else {
@@ -137,30 +150,31 @@ impl Finder {
                 self.pending = Some((device, ticket));
                 ui.set_usb_inspecting(true);
             }
-            Err(error) => {
-                ui.set_usb_device_details(format!("String query not accepted: {error}").into())
-            }
+            Err(error) => ui.set_usb_device_description(crate::message_text::detail(|tr| {
+                format!("{}: {error}", tr("String query not accepted"))
+            })),
         }
     }
 }
-fn details(device: &DeviceInfo) -> String {
-    format!(
-        "VID {:04x} / PID {:04x} — bus {} address {}\n{} interfaces/alternates; profile: {}{}",
+fn details(device: &DeviceInfo, tr: &dyn Fn(&str) -> String) -> String {
+    let unmapped = tr("unmapped — no automatic initialization");
+    let mut text = format!(
+        "VID {:04x} / PID {:04x} — {} {} {} {}\n{} {}; {}: {}",
         device.vendor_id,
         device.product_id,
+        tr("bus"),
         device.id.bus,
+        tr("address"),
         device.id.address,
         device.interfaces.len(),
-        device
-            .profile
-            .as_deref()
-            .unwrap_or("unmapped — no automatic initialization"),
-        device
-            .descriptor_error
-            .as_ref()
-            .map(|error| format!("\nDescriptor error: {error}"))
-            .unwrap_or_default()
-    )
+        tr("interfaces/alternates"),
+        tr("profile"),
+        device.profile.as_deref().unwrap_or(&unmapped)
+    );
+    if let Some(error) = &device.descriptor_error {
+        text.push_str(&format!("\n{}: {error}", tr("Descriptor error")));
+    }
+    text
 }
 
 /// Wire lazy discovery and explicit string reads. Keep the returned timer alive.

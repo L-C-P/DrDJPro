@@ -280,27 +280,15 @@ impl State {
             .ok()
             .and_then(|i| self.data.as_ref()?.reports.get(i));
         view.set_selected_submitted(report.is_some_and(|r| r.status == ReportStatus::Submitted));
-        view.set_details(
-            report
-                .map_or_else(
-                    || "No report selected".into(),
-                    |r| {
-                        let consent = if r.status == ReportStatus::NeedsConsent {
-                            "Review the saved destination and choose SEND TEXT to authorize this report again.\n\n"
-                        } else {
-                            ""
-                        };
-                        format!(
-                            "{consent}Version: {}\nOS: {} / {}\n\n{}",
-                            bounded(&r.version, 80),
-                            bounded(&r.os, 80),
-                            bounded(&r.arch, 80),
-                            bounded(&r.stack, 48_000)
-                        )
-                    },
-                )
-                .into(),
-        );
+        view.set_has_report(report.is_some());
+        view.set_renew_consent(report.is_some_and(|r| r.status == ReportStatus::NeedsConsent));
+        if let Some(r) = report {
+            view.set_report_version(bounded(&r.version, 80).into());
+            view.set_report_platform(
+                format!("{} / {}", bounded(&r.os, 80), bounded(&r.arch, 80)).into(),
+            );
+            view.set_report_stack(bounded(&r.stack, 48_000).into());
+        }
     }
 
     fn shutdown(&mut self) {
@@ -475,6 +463,7 @@ fn show(state: &Rc<RefCell<State>>, user: bool) {
                 return;
             }
         };
+        crate::message_text::wire(&view);
         for action in [
             SelectionAction::Send,
             SelectionAction::KeepLocal,

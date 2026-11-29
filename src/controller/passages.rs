@@ -139,6 +139,7 @@ impl AudioController {
             return v.show().map_err(|e| e.to_string());
         }
         let view = PassageWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&view);
         self.wire_vocals(&view);
         let weak = Rc::downgrade(self);
         view.on_pin(move |side| {

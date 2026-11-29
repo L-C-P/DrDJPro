@@ -18837,8 +18837,8 @@ mod tests {
         assert_eq!(rows.row_count(), 1);
         let copy = rows.row_data(0).unwrap();
         assert!(copy.eligible && !copy.selected);
-        assert!(copy.matches.starts_with("Exact copy:"), "{}", copy.matches);
-        assert!(copy.matches.contains("will-disappear.wav"));
+        assert!(copy.matches == "Exact copy", "{}", copy.matches);
+        assert!(copy.reference.contains("will-disappear.wav"));
         ui.invoke_toggle_import_review(copy.index);
         ui.invoke_apply_import_review();
         finish_import(&c);
@@ -19090,7 +19090,7 @@ mod tests {
         for row in review.iter() {
             assert!(row.eligible, "{}: {}", row.path, row.matches);
             if !row.path.ends_with("format-aiff.aiff") {
-                assert!(row.matches.starts_with("Possible edit:"), "{}", row.matches);
+                assert!(row.matches == "Possible edit", "{}", row.matches);
                 assert!(
                     !row.selected,
                     "A tagged variant requires an explicit choice"

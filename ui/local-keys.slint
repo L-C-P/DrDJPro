@@ -1,3 +1,4 @@
+import { MessageText } from "message-text.slint";
 import { ComboBox, LineEdit } from "std-widgets.slint";
 import { LibraryButton } from "controls.slint";
 import { DjTheme } from "theme.slint";
@@ -17,7 +18,7 @@ export component LocalKeysPanel inherits Rectangle {
     }
     callback select-times(string, string);
     callback close();
-    accessible-role: groupbox; accessible-label: "Local key timeline";
+    accessible-role: groupbox; accessible-label: @tr("Local key timeline");
     background: DjTheme.panel-dark;
     min-height: root.visible ? 106px : 0px;
     preferred-height: root.visible ? 110px : 0px;
@@ -26,18 +27,18 @@ export component LocalKeysPanel inherits Rectangle {
         padding: 4px; spacing: 2px;
         HorizontalLayout {
             spacing: 5px;
-            Text { text: "Local keys"; color: DjTheme.text-primary; vertical-alignment: center; }
-            timeline := ComboBox { model: root.sections; enabled: !root.busy && root.sections.length > 0; accessible-label: "Local key sections"; }
-            LibraryButton { text: "Close"; accessible-label: "Close local key timeline"; clicked => { root.close(); } }
+            Text { text: @tr("Local keys"); color: DjTheme.text-primary; vertical-alignment: center; }
+            timeline := ComboBox { model: root.sections; enabled: !root.busy && root.sections.length > 0; accessible-label: @tr("Local key sections"); }
+            LibraryButton { text: @tr("Close"); accessible-label: @tr("Close local key timeline"); clicked => { root.close(); } }
         }
         HorizontalLayout {
             spacing: 4px;
-            Text { text: "Entry (s)"; color: DjTheme.text-primary; vertical-alignment: center; }
-            entry-time := LineEdit { width: 62px; text: "0"; accessible-label: "Entry time in seconds"; }
-            Text { text: "Exit (s)"; color: DjTheme.text-primary; vertical-alignment: center; }
-            exit-time := LineEdit { width: 62px; placeholder-text: "End"; accessible-label: "Exit time in seconds"; }
+            Text { text: @tr("Entry (s)"); color: DjTheme.text-primary; vertical-alignment: center; }
+            entry-time := LineEdit { width: 62px; text: "0"; accessible-label: @tr("Entry time in seconds"); }
+            Text { text: @tr("Exit (s)"); color: DjTheme.text-primary; vertical-alignment: center; }
+            exit-time := LineEdit { width: 62px; placeholder-text: @tr("End"); accessible-label: @tr("Exit time in seconds"); }
             LibraryButton {
-                text: "Apply"; accessible-label: "Find keys at entry and exit";
+                text: @tr("Apply"); accessible-label: @tr("Find keys at entry and exit");
                 enabled: !root.busy && root.sections.length > 0;
                 clicked => { root.select-times(entry-time.text, exit-time.text); }
             }
@@ -45,9 +46,9 @@ export component LocalKeysPanel inherits Rectangle {
         }
         HorizontalLayout {
             spacing: 6px;
-            Text { text: root.entry == "" ? "" : "Entry · " + root.entry; color: DjTheme.text-primary; overflow: elide; accessible-role: text; accessible-label: "Key at entry"; accessible-description: root.entry; }
-            Text { text: root.exit-key == "" ? "" : "Exit · " + root.exit-key; color: DjTheme.text-primary; overflow: elide; accessible-role: text; accessible-label: "Key at exit"; accessible-description: root.exit-key; }
+            Text { text: root.entry == "" ? "" : @tr("Entry · ") + root.entry; color: DjTheme.text-primary; overflow: elide; accessible-role: text; accessible-label: @tr("Key at entry"); accessible-description: root.entry; }
+            Text { text: root.exit-key == "" ? "" : @tr("Exit · ") + root.exit-key; color: DjTheme.text-primary; overflow: elide; accessible-role: text; accessible-label: @tr("Key at exit"); accessible-description: root.exit-key; }
         }
-        Text { text: root.status; color: DjTheme.text-secondary; overflow: elide; accessible-role: text; accessible-label: "Local key status"; accessible-description: self.text; }
+        Text { text: MessageText.display(root.status); color: DjTheme.text-secondary; overflow: elide; accessible-role: text; accessible-label: @tr("Local key status"); accessible-description: self.text; }
     }
 }

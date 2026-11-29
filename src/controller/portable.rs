@@ -131,6 +131,7 @@ impl AudioController {
             return v.show().map_err(|e| e.to_string());
         }
         let v = PackageWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&v);
         let weak = Rc::downgrade(self);
         v.on_action(move |n| {
             if let Some(c) = weak.upgrade() {
@@ -347,7 +348,7 @@ impl AudioController {
                         )));
                     }
                     let target = rfd::FileDialog::new()
-                        .set_title("Name a new package folder")
+                        .set_title(crate::message_text::native("Name a new package folder"))
                         .set_file_name("DJ Set.drdjpackage")
                         .save_file()
                         .ok_or("Export cancelled.")?;
@@ -362,8 +363,8 @@ impl AudioController {
                 let store = self.package_store()?;
                 state.inspect_manifest(store, || {
                     rfd::FileDialog::new()
-                        .set_title("Open set manifest")
-                        .add_filter("Set manifest", &["json"])
+                        .set_title(crate::message_text::native("Open set manifest"))
+                        .add_filter(crate::message_text::native("Set manifest"), &["json"])
                         .pick_file()
                 });
             }
@@ -387,7 +388,9 @@ impl AudioController {
                         .ok_or("Choose an entry.")?;
                     if n == 9 {
                         let path = rfd::FileDialog::new()
-                            .set_title("Choose matching local recording")
+                            .set_title(crate::message_text::native(
+                                "Choose matching local recording",
+                            ))
                             .pick_file()
                             .ok_or("File choice cancelled.")?;
                         portable_set::resolve(&mut p.set, i, &path, c)?;

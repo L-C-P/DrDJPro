@@ -584,17 +584,19 @@ fn import_review_pages_large_batches_and_keeps_transport_available() {
                 return None;
             }
             self.reads.set(self.reads.get() + 1);
-            let finding = match index {
-                0 => "Exact copy: identical bytes",
-                1 => "Possible edit: title and artist agree",
-                _ => "Unchecked: file changed while reading",
+            let (finding, evidence) = match index {
+                0 => ("Exact copy", "identical bytes"),
+                1 => ("Possible edit", "title and artist agree"),
+                _ => ("Not checked", "file changed while reading"),
             };
             Some(ImportReviewRow {
                 index: index as i32,
                 selected: index < 99_999 && self.skipped.get() != Some(index),
                 eligible: index < 99_999,
                 path: format!("incoming/folder/track-{index}.mp3").into(),
-                matches: format!("{finding}\nexisting/collection/file-{index}.mp3").into(),
+                matches: finding.into(),
+                reference: format!("existing/collection/file-{index}.mp3").into(),
+                evidence: evidence.into(),
             })
         }
         fn model_tracker(&self) -> &dyn slint::ModelTracker {
@@ -634,7 +636,7 @@ fn import_review_pages_large_batches_and_keeps_transport_available() {
             changed.notify.row_changed(index);
         });
         assert!(text().contains("incoming/folder/track-0.mp3"));
-        assert!(text().contains("Exact copy: identical bytes\nexisting/collection/file-0.mp3"));
+        assert!(text().contains("Exact copy: existing/collection/file-0.mp3\nidentical bytes"));
         click(&ui, "Keep incoming file");
         assert_eq!(rows.skipped.get(), None);
         click(&ui, "Skip incoming file");
@@ -642,7 +644,7 @@ fn import_review_pages_large_batches_and_keeps_transport_available() {
         assert_eq!(rows.skipped.get(), Some(0));
         click(&ui, "Next import file");
         assert!(text()
-            .contains("Possible edit: title and artist agree\nexisting/collection/file-1.mp3"));
+            .contains("Possible edit: existing/collection/file-1.mp3\ntitle and artist agree"));
         click(&ui, "Previous import file");
         assert_eq!(
             control("Skip incoming file")
@@ -652,7 +654,9 @@ fn import_review_pages_large_batches_and_keeps_transport_available() {
         );
         control("Import file number").set_accessible_value("100000");
         assert!(text().contains("incoming/folder/track-99999.mp3"));
-        assert!(text().contains("Unchecked: file changed while reading"));
+        assert!(text().contains(
+            "Not checked: existing/collection/file-99999.mp3\nfile changed while reading"
+        ));
         assert_eq!(
             control("Keep incoming file").accessible_enabled(),
             Some(false)

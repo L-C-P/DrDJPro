@@ -5,7 +5,7 @@ export enum MenuAction {
     new-crate, smart-crate, analyze, relocate, load-a, load-b, prep,
     plan, arrange, timeline, package,
     classic, modern, two-decks, four-slots, remote, web,
-    settings, audio, headphones, controller, analysis-settings,
+    settings, audio, headphones, controller, analysis-settings, language,
     handbook, shortcuts, reports, about
 }
 
@@ -20,12 +20,12 @@ export global ShortcutLabels {
     // Format the platform's actual binding: Slint maps Control to Command on macOS.
     public pure function display(binding: keys) -> string {
         return binding.to-string()
-            .replace-all("⌃", "Strg+")
-            .replace-all("⌥", "Option+")
-            .replace-all("⇧", "Umschalt+")
-            .replace-all("⌘", "Befehl+")
-            .replace-all("Ctrl+", "Strg+")
-            .replace-all("Shift+", "Umschalt+")
+            .replace-all("⌃", @tr("Strg+"))
+            .replace-all("⌥", @tr("Option+"))
+            .replace-all("⇧", @tr("Umschalt+"))
+            .replace-all("⌘", @tr("Befehl+"))
+            .replace-all("Ctrl+", @tr("Strg+"))
+            .replace-all("Shift+", @tr("Umschalt+"))
             .replace-all("LeftArrow", "←")
             .replace-all("RightArrow", "→");
     }
@@ -77,36 +77,37 @@ export component AppMenuBar inherits HorizontalLayout {
     spacing: 2px;
     horizontal-stretch: 0;
     out property <[AppMenuEntry]> entries: [
-        { group: "Datei", title: "Musikdateien importieren…", binding: @keys(Control + O), action: MenuAction.import-files },
-        { group: "Datei", title: "Musikordner importieren…", binding: @keys(Control + Shift + O), action: MenuAction.import-folder },
-        { group: "Datei", title: "iTunes-Mediathek öffnen…", binding: @keys(Alt + Shift + I), action: MenuAction.itunes },
-        { group: "Datei", title: "Beenden", binding: @keys(Control + Q), action: MenuAction.quit },
-        { group: "Bibliothek", title: "Crate erstellen…", binding: @keys(Control + N), action: MenuAction.new-crate },
-        { group: "Bibliothek", title: "Smart Crate erstellen…", binding: @keys(Control + Shift + N), action: MenuAction.smart-crate },
-        { group: "Bibliothek", title: "Bibliothek analysieren", binding: @keys(Control + Shift + A), action: MenuAction.analyze },
-        { group: "Bibliothek", title: "Fehlende Datei suchen…", binding: @keys(Control + Shift + R), action: MenuAction.relocate },
-        { group: "Bibliothek", title: "Auf Deck A laden", binding: @keys(Shift + LeftArrow), action: MenuAction.load-a },
-        { group: "Bibliothek", title: "Auf Deck B laden", binding: @keys(Shift + RightArrow), action: MenuAction.load-b },
-        { group: "Bibliothek", title: "Zur Vorbereitungsliste hinzufügen", binding: @keys(Control + P), action: MenuAction.prep },
-        { group: "Set", title: "Set planen…", binding: @keys(Control + Shift + P), action: MenuAction.plan },
-        { group: "Set", title: "Setliste zusammenstellen…", binding: @keys(Alt + Shift + A), action: MenuAction.arrange },
-        { group: "Set", title: "Set-Timeline öffnen…", binding: @keys(Control + T), action: MenuAction.timeline },
-        { group: "Set", title: "Portables Set exportieren…", binding: @keys(Control + Shift + E), action: MenuAction.package },
-        { group: "Ansicht", title: "Classic", binding: @keys(Control + "1"), action: MenuAction.classic },
-        { group: "Ansicht", title: "Modern", binding: @keys(Control + "2"), action: MenuAction.modern },
-        { group: "Ansicht", title: "2 Decks", binding: @keys(Alt + "2"), action: MenuAction.two-decks },
-        { group: "Ansicht", title: "4 Slots", binding: @keys(Alt + "4"), action: MenuAction.four-slots },
-        { group: "Ansicht", title: "Externes Display öffnen", binding: @keys(Alt + Shift + D), action: MenuAction.remote },
-        { group: "Ansicht", title: "Webbrowser öffnen", binding: @keys(Alt + Shift + W), action: MenuAction.web },
-        { group: "Einstellungen", title: "Alle Einstellungen…", binding: @keys(Control + ","), action: MenuAction.settings },
-        { group: "Einstellungen", title: "Audioausgang…", binding: @keys(Alt + Shift + O), action: MenuAction.audio },
-        { group: "Einstellungen", title: "Kopfhörer und Vorhören…", binding: @keys(Alt + Shift + H), action: MenuAction.headphones },
-        { group: "Einstellungen", title: "MIDI-Controller…", binding: @keys(Alt + Shift + C), action: MenuAction.controller },
-        { group: "Einstellungen", title: "Analyse-Einstellungen…", binding: @keys(Alt + Shift + K), action: MenuAction.analysis-settings },
-        { group: "Hilfe", title: "Handbuch öffnen", binding: @keys(F1), action: MenuAction.handbook },
-        { group: "Hilfe", title: "Tastenkürzel anzeigen", binding: @keys(Control + F1), action: MenuAction.shortcuts },
-        { group: "Hilfe", title: "Fehlerberichte…", binding: @keys(Alt + Shift + R), action: MenuAction.reports },
-        { group: "Hilfe", title: "Über DrDJ Pro", binding: @keys(Shift + F1), action: MenuAction.about }
+        { group: @tr("Datei"), title: @tr("Musikdateien importieren…"), binding: @keys(Control + O), action: MenuAction.import-files },
+        { group: @tr("Datei"), title: @tr("Musikordner importieren…"), binding: @keys(Control + Shift + O), action: MenuAction.import-folder },
+        { group: @tr("Datei"), title: @tr("iTunes-Mediathek öffnen…"), binding: @keys(Alt + Shift + I), action: MenuAction.itunes },
+        { group: @tr("Datei"), title: @tr("Beenden"), binding: @keys(Control + Q), action: MenuAction.quit },
+        { group: @tr("Bibliothek"), title: @tr("Crate erstellen…"), binding: @keys(Control + N), action: MenuAction.new-crate },
+        { group: @tr("Bibliothek"), title: @tr("Smart Crate erstellen…"), binding: @keys(Control + Shift + N), action: MenuAction.smart-crate },
+        { group: @tr("Bibliothek"), title: @tr("Bibliothek analysieren"), binding: @keys(Control + Shift + A), action: MenuAction.analyze },
+        { group: @tr("Bibliothek"), title: @tr("Fehlende Datei suchen…"), binding: @keys(Control + Shift + R), action: MenuAction.relocate },
+        { group: @tr("Bibliothek"), title: @tr("Auf Deck A laden"), binding: @keys(Shift + LeftArrow), action: MenuAction.load-a },
+        { group: @tr("Bibliothek"), title: @tr("Auf Deck B laden"), binding: @keys(Shift + RightArrow), action: MenuAction.load-b },
+        { group: @tr("Bibliothek"), title: @tr("Zur Vorbereitungsliste hinzufügen"), binding: @keys(Control + P), action: MenuAction.prep },
+        { group: @tr("Set"), title: @tr("Set planen…"), binding: @keys(Control + Shift + P), action: MenuAction.plan },
+        { group: @tr("Set"), title: @tr("Setliste zusammenstellen…"), binding: @keys(Alt + Shift + A), action: MenuAction.arrange },
+        { group: @tr("Set"), title: @tr("Set-Timeline öffnen…"), binding: @keys(Control + T), action: MenuAction.timeline },
+        { group: @tr("Set"), title: @tr("Portables Set exportieren…"), binding: @keys(Control + Shift + E), action: MenuAction.package },
+        { group: @tr("Ansicht"), title: @tr("Classic"), binding: @keys(Control + "1"), action: MenuAction.classic },
+        { group: @tr("Ansicht"), title: @tr("Modern"), binding: @keys(Control + "2"), action: MenuAction.modern },
+        { group: @tr("Ansicht"), title: @tr("2 Decks"), binding: @keys(Alt + "2"), action: MenuAction.two-decks },
+        { group: @tr("Ansicht"), title: @tr("4 Slots"), binding: @keys(Alt + "4"), action: MenuAction.four-slots },
+        { group: @tr("Ansicht"), title: @tr("Externes Display öffnen"), binding: @keys(Alt + Shift + D), action: MenuAction.remote },
+        { group: @tr("Ansicht"), title: @tr("Webbrowser öffnen"), binding: @keys(Alt + Shift + W), action: MenuAction.web },
+        { group: @tr("Einstellungen"), title: @tr("Alle Einstellungen…"), binding: @keys(Control + ","), action: MenuAction.settings },
+        { group: @tr("Einstellungen"), title: @tr("Audioausgang…"), binding: @keys(Alt + Shift + O), action: MenuAction.audio },
+        { group: @tr("Einstellungen"), title: @tr("Kopfhörer und Vorhören…"), binding: @keys(Alt + Shift + H), action: MenuAction.headphones },
+        { group: @tr("Einstellungen"), title: @tr("MIDI-Controller…"), binding: @keys(Alt + Shift + C), action: MenuAction.controller },
+        { group: @tr("Einstellungen"), title: @tr("Analyse-Einstellungen…"), binding: @keys(Alt + Shift + K), action: MenuAction.analysis-settings },
+        { group: @tr("Einstellungen"), title: @tr("Sprache"), binding: @keys(Alt + Shift + L), action: MenuAction.language },
+        { group: @tr("Hilfe"), title: @tr("Handbuch öffnen"), binding: @keys(F1), action: MenuAction.handbook },
+        { group: @tr("Hilfe"), title: @tr("Tastenkürzel anzeigen"), binding: @keys(Control + F1), action: MenuAction.shortcuts },
+        { group: @tr("Hilfe"), title: @tr("Fehlerberichte…"), binding: @keys(Alt + Shift + R), action: MenuAction.reports },
+        { group: @tr("Hilfe"), title: @tr("Über DrDJ Pro"), binding: @keys(Shift + F1), action: MenuAction.about }
     ];
     pure callback available(action: MenuAction) -> bool;
     pure callback marked(action: MenuAction) -> bool;
@@ -114,7 +115,7 @@ export component AppMenuBar inherits HorizontalLayout {
     callback opening();
 
     MenuHeading {
-        title: "Datei";
+        title: @tr("Datei");
         start: 0;
         count: 4;
         commands: root.entries;
@@ -125,7 +126,7 @@ export component AppMenuBar inherits HorizontalLayout {
         width: 56px;
     }
     MenuHeading {
-        title: "Bibliothek";
+        title: @tr("Bibliothek");
         start: 4;
         count: 7;
         commands: root.entries;
@@ -136,7 +137,7 @@ export component AppMenuBar inherits HorizontalLayout {
         width: 80px;
     }
     MenuHeading {
-        title: "Set";
+        title: @tr("Set");
         start: 11;
         count: 4;
         commands: root.entries;
@@ -147,7 +148,7 @@ export component AppMenuBar inherits HorizontalLayout {
         width: 47px;
     }
     MenuHeading {
-        title: "Ansicht";
+        title: @tr("Ansicht");
         start: 15;
         count: 6;
         commands: root.entries;
@@ -158,9 +159,9 @@ export component AppMenuBar inherits HorizontalLayout {
         width: 72px;
     }
     settings-heading := MenuHeading {
-        title: "Einstellungen";
+        title: @tr("Einstellungen");
         start: 21;
-        count: 5;
+        count: 6;
         commands: root.entries;
         available(action) => { return root.available(action); }
         marked(action) => { return root.marked(action); }
@@ -169,8 +170,8 @@ export component AppMenuBar inherits HorizontalLayout {
         width: 109px;
     }
     MenuHeading {
-        title: "Hilfe";
-        start: 26;
+        title: @tr("Hilfe");
+        start: 27;
         count: 4;
         commands: root.entries;
         available(action) => { return root.available(action); }

@@ -1,7 +1,8 @@
+import { MessageText } from "message-text.slint";
 import { DjTheme } from "theme.slint";
 import { LibraryButton } from "controls.slint";
 export component SourceMonitorWindow inherits Window {
-    title: "Source monitor"; preferred-width: 490px; preferred-height: 175px;
+    title: @tr("Source monitor"); preferred-width: 490px; preferred-height: 175px;
     min-width: 340px; min-height: 145px; background: DjTheme.app-bg;
     in property <int> selected;
     in property <string> reading;
@@ -11,13 +12,13 @@ export component SourceMonitorWindow inherits Window {
         padding: 14px; spacing: 8px;
         HorizontalLayout {
             spacing: 6px;
-            for name[i] in ["Deck A", "Deck B", "Master"]: LibraryButton {
+            for name[i] in [@tr("Deck A"), @tr("Deck B"), @tr("Master")]: LibraryButton {
                 text: name; active: root.selected == i; clicked => { root.select-source(i); }
             }
             Rectangle { horizontal-stretch: 1; }
-            LibraryButton { text: "Close"; clicked => { root.dismiss(); } }
+            LibraryButton { text: @tr("Close"); clicked => { root.dismiss(); } }
         }
-        Text { text: (root.selected == 2 ? "Master mix" : root.selected == 1 ? "Deck B · pre-fader" : "Deck A · pre-fader") + " · 8.25 s analysis window"; color: DjTheme.text-secondary; wrap: word-wrap; }
-        Text { text: root.reading; color: DjTheme.text-primary; wrap: word-wrap; accessible-role: text; }
+        Text { text: (root.selected == 2 ? @tr("Master mix") : root.selected == 1 ? @tr("Deck B · pre-fader") : @tr("Deck A · pre-fader")) + @tr(" · 8.25 s analysis window"); color: DjTheme.text-secondary; wrap: word-wrap; }
+        Text { text: MessageText.display(root.reading); color: DjTheme.text-primary; wrap: word-wrap; accessible-role: text; }
     }
 }

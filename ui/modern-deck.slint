@@ -1,3 +1,4 @@
+import { MessageText } from "message-text.slint";
 import { SectionJumpControl, SectionJumpView } from "section-jump.slint";
 import { ModernTheme } from "modern-theme.slint";
 import { DeckAction, HoldAction, ControlKind, JogPhase } from "modern-state.slint";
@@ -35,25 +36,25 @@ export component ModernTrackHeader inherits Rectangle {
             Rectangle {
                 background: root.cover; border-radius: 4px; opacity: 0.7;
             }
-            Image { x:1px; y:1px; width:parent.width - 2px; height:parent.height - 2px; source:root.cover-image; image-fit:contain; accessible-label:"Deck " + root.label + " cover art"; }
+            Image { x:1px; y:1px; width:parent.width - 2px; height:parent.height - 2px; source:root.cover-image; image-fit:contain; accessible-label:@tr("Deck ") + root.label + @tr(" cover art"); }
             if !root.loaded : Text { text: root.label; color: root.accent; font-size: 22px; horizontal-alignment: center; vertical-alignment: center; }
         }
         VerticalLayout {
             spacing: 3px;
             HorizontalLayout {
                 Text { text: root.label; color: root.accent; width: 22px; font-size: 12px; font-weight: 700; }
-                Text { text: root.title == "" ? "No track loaded" : root.title; color: ModernTheme.text; font-size: 15px; font-weight: 700; overflow: elide; }
-                Text { width: 180px; text: root.time-text == "" ? "—" : root.time-text; color: ModernTheme.muted; font-size: 10px; horizontal-alignment: right; overflow: elide; }
+                Text { text: root.title == "" ? @tr("No track loaded") : root.title; color: ModernTheme.text; font-size: 15px; font-weight: 700; overflow: elide; }
+                Text { width: 180px; text: MessageText.display(root.time-text) == "" ? "—" : MessageText.display(root.time-text); color: ModernTheme.muted; font-size: 10px; horizontal-alignment: right; overflow: elide; }
             }
             HorizontalLayout {
                 Text { text: root.artist == "" ? "—" : root.artist; color: ModernTheme.muted; font-size: 11px; overflow: elide; }
                 if root.section-jump.supported : SectionJumpControl {
-                    jump: root.section-jump; deck-label: "Deck " + root.label;
+                    jump: root.section-jump; deck-label: @tr("Deck ") + root.label;
                     select-target(i) => { root.select-section(i); }
                     arm => { root.arm-section(); }
                     cancel-jump => { root.cancel-section(); }
                 }
-                Text { width: 60px; text: root.musical-key == "" ? "KEY —" : "KEY " + root.musical-key; color: root.accent; font-size: 10px; horizontal-alignment: right; }
+                Text { width: 60px; text: root.musical-key == "" ? @tr("KEY —") : @tr("KEY ") + root.musical-key; color: root.accent; font-size: 10px; horizontal-alignment: right; }
             }
             ModernOverviewStrip {
                 section-mark: root.section-jump.supported ? root.section-jump.mark : -1;
@@ -88,8 +89,8 @@ export component ModernPlatter inherits Rectangle {
     in property <string> deck-label: "";
     in property <bool> playing: false;
     accessible-role: image;
-    accessible-label: "Deck " + root.deck-label + " modern platter";
-    accessible-description: !root.loaded ? "No track data. Transport and scratch unavailable." : root.bpm + " BPM, pitch " + (root.pitch-percent > 0 ? "+" : "") + round(root.pitch-percent * 100) / 100 + "%, " + root.time + ", " + round(root.position * 100) + "%, " + (root.touched ? "Jog touched" : (root.playing ? "Playing" : "Paused")) + ", rotation " + round(root.angle) + " degrees.";
+    accessible-label: @tr("Deck ") + root.deck-label + @tr(" modern platter");
+    accessible-description: !root.loaded ? @tr("No track data. Transport and scratch unavailable.") : root.bpm + @tr(" BPM, pitch ") + (root.pitch-percent > 0 ? "+" : "") + round(root.pitch-percent * 100) / 100 + "%, " + root.time + ", " + round(root.position * 100) + "%, " + (root.touched ? @tr("Jog touched") : (root.playing ? @tr("Playing") : @tr("Paused"))) + @tr(", rotation ") + round(root.angle) + @tr(" degrees.");
     callback jog(JogPhase, float, float);
     background: #06080b; border-width: 2px; border-color: #45505d;
     border-radius: self.width / 2; clip: true;
@@ -105,7 +106,7 @@ export component ModernPlatter inherits Rectangle {
         visible: root.cover != #000000;
         background: root.cover; opacity: 0.7;
     }
-    Image { x:12px; y:12px; width:parent.width - 24px; height:parent.height - 24px; source:root.cover-image; image-fit:contain; opacity:0.65; accessible-label:"Deck " + root.deck-label + " platter cover art"; }
+    Image { x:12px; y:12px; width:parent.width - 24px; height:parent.height - 24px; source:root.cover-image; image-fit:contain; opacity:0.65; accessible-label:@tr("Deck ") + root.deck-label + @tr(" platter cover art"); }
     // Center label area with track info
     Rectangle {
         x: parent.width * 0.23; y: parent.height * 0.23;
@@ -114,7 +115,7 @@ export component ModernPlatter inherits Rectangle {
         VerticalLayout {
             padding-left: 6px; padding-right: 6px; padding-top: 4px; padding-bottom: 4px; spacing: 0px;
             Text { text: root.bpm; font-size: parent.height > 80px ? 16px : 12px; font-weight: 800; color: ModernTheme.text; horizontal-alignment: center; }
-            Text { text: "BPM"; font-size: 8px; color: ModernTheme.muted; horizontal-alignment: center; }
+            Text { text: @tr("BPM"); font-size: 8px; color: ModernTheme.muted; horizontal-alignment: center; }
             Text { text: root.loaded ? (root.pitch-percent > 0 ? "+" : "") + round(root.pitch-percent * 100) / 100 + "%" : "—"; font-size: 10px; color: ModernTheme.text; horizontal-alignment: center; }
             Text { text: root.time; font-size: parent.height > 80px ? 10px : 8px; font-weight: 700; color: ModernTheme.text; horizontal-alignment: center; }
             Text { text: root.loaded ? round(root.position * 100) + "%" : "—"; font-size: 8px; color: ModernTheme.muted; horizontal-alignment: center; }
@@ -127,7 +128,7 @@ export component ModernPlatter inherits Rectangle {
         width: 4px; height: 4px; border-radius: 2px;
         background: root.touched ? #ffffff : #ffce77;
         accessible-role: image;
-        accessible-label: root.deck-label + " position marker at " + round(root.angle) + " degrees";
+        accessible-label: root.deck-label + @tr(" position marker at ") + round(root.angle) + @tr(" degrees");
     }
     property <bool> engaged: false;
     touch := TouchArea {
@@ -195,8 +196,8 @@ export component PerformanceDeck inherits Rectangle {
     VerticalLayout {
         padding: 10px; spacing: 8px;
         HorizontalLayout {
-            Text { text: "DECK " + root.label; color: root.accent; font-size: 11px; font-weight: 700; }
-            Text { text: !root.supported ? "UNSUPPORTED" : (root.can-control ? "" : "READ ONLY"); color: ModernTheme.muted; font-size: 9px; horizontal-alignment: right; }
+            Text { text: @tr("DECK ") + root.label; color: root.accent; font-size: 11px; font-weight: 700; }
+            Text { text: !root.supported ? @tr("UNSUPPORTED") : (root.can-control ? "" : @tr("READ ONLY")); color: ModernTheme.muted; font-size: 9px; horizontal-alignment: right; }
         }
         HorizontalLayout {
             spacing: 8px;
@@ -222,12 +223,12 @@ export component PerformanceDeck inherits Rectangle {
             }
             VerticalLayout {
                 spacing: 4px; width: 44px;
-                Text { text: "TEMPO"; color: ModernTheme.muted; font-size: 9px; horizontal-alignment: center; }
+                Text { text: @tr("TEMPO"); color: ModernTheme.muted; font-size: 9px; horizontal-alignment: center; }
                 Text { text: root.bpm == "" ? "—" : root.bpm; color: root.accent; font-size: 12px; font-weight: 700; horizontal-alignment: center; }
                 ValueRail {
                     width: 22px; horizontal-stretch: 0;
                     value: clamp((root.pitch-percent - root.pitch-min) / max(0.000001, root.pitch-max - root.pitch-min), 0, 1);
-                    enabled: root.controllable && root.loaded; label: "Pitch";
+                    enabled: root.controllable && root.loaded; label: @tr("Pitch");
                     requested(value) => { root.control-requested(root.deck-index, ControlKind.pitch, value); }
                     gesture-ended => { root.gesture-ended(root.deck-index); }
                 }
@@ -237,22 +238,22 @@ export component PerformanceDeck inherits Rectangle {
         HorizontalLayout {
             spacing: 5px;
             HoldButton {
-                text: "CUE"; horizontal-stretch: 1; accent: root.accent;
+                text: @tr("CUE"); horizontal-stretch: 1; accent: root.accent;
                 enabled: root.controllable && root.loaded;
                 started => { root.hold-started(root.deck-index, HoldAction.cue, -1); }
                 ended => { root.hold-ended(root.deck-index, HoldAction.cue, -1); }
                 canceled => { root.hold-canceled(root.deck-index, HoldAction.cue, -1); }
             }
             HoldButton {
-                text: root.playing ? "PAUSE" : "PLAY"; horizontal-stretch: 1;
+                text: root.playing ? @tr("PAUSE") : @tr("PLAY"); horizontal-stretch: 1;
                 active: root.playing; accent: root.accent;
                 enabled: root.controllable && root.loaded;
                 started => { root.action(root.deck-index, DeckAction.play-pause); }
                 canceled => { }
             }
             HoldButton {
-                text: "LOAD"; accent: root.accent;
-                accessibility-label: "DECK " + root.label + " load track";
+                text: @tr("LOAD"); accent: root.accent;
+                accessibility-label: @tr("DECK ") + root.label + @tr(" load track");
                 enabled: root.controllable;
                 started => { root.action(root.deck-index, DeckAction.load); }
                 canceled => { }
@@ -290,7 +291,7 @@ export component PerformanceDeck inherits Rectangle {
         HorizontalLayout {
             spacing: 4px;
             HoldButton {
-                text: "LOOP"; active: root.loop-active; accent: root.accent;
+                text: @tr("LOOP"); active: root.loop-active; accent: root.accent;
                 enabled: root.controllable && root.loaded;
                 started => { root.action(root.deck-index, DeckAction.loop-toggle); }
                 canceled => { }
@@ -302,19 +303,19 @@ export component PerformanceDeck inherits Rectangle {
                 canceled => { }
             }
             HoldButton {
-                text: "x2"; accent: root.accent;
+                text: @tr("x2"); accent: root.accent;
                 enabled: root.controllable && root.loaded;
                 started => { root.action(root.deck-index, DeckAction.loop-double); }
                 canceled => { }
             }
             HoldButton {
-                text: "FX"; accent: root.accent;
+                text: @tr("FX"); accent: root.accent;
                 enabled: root.controllable && root.loaded;
                 started => { root.action(root.deck-index, DeckAction.fx); }
                 canceled => { }
             }
             HoldButton {
-                text: "EDIT"; accent: root.accent;
+                text: @tr("EDIT"); accent: root.accent;
                 enabled: root.controllable && root.loaded;
                 started => { root.action(root.deck-index, DeckAction.edit); }
                 canceled => { }

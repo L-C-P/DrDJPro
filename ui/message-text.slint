@@ -1,0 +1,13 @@
+export struct LocalizedDetail { de: string, es: string, en: string }
+
+export global MessageText {
+    // The language marker makes Rust-supplied captions reactive in every window.
+    pure callback lookup(string, string) -> string;
+    lookup(source, language) => { return source; }
+    public pure function detail(value: LocalizedDetail) -> string {
+        return @tr("app-language-code") == "de" ? value.de : @tr("app-language-code") == "es" ? value.es : value.en;
+    }
+    public pure function display(source: string) -> string {
+        return self.lookup(source, @tr("app-language-code"));
+    }
+}

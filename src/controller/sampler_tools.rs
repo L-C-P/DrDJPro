@@ -29,6 +29,7 @@ impl AudioController {
             return view.show().map_err(|e| e.to_string());
         }
         let view = SamplerToolsWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&view);
         self.wire_tonal_pads(&view);
         let weak = Rc::downgrade(self);
         view.on_select_pad(move |i| {

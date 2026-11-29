@@ -1,26 +1,27 @@
+import { MessageText } from "message-text.slint";
 import {Button,LineEdit} from "std-widgets.slint";
 export component WebBrowserWindow inherits Window {
     in property<bool> help-mode;
     in property<bool> startup-failed;
-    title:help-mode ? "Dr. DJ Pro – Hilfe" : "DrDJ Web";preferred-width:960px;preferred-height:680px;
+    title:help-mode ? @tr("Dr. DJ Pro – Hilfe") : @tr("DrDJ Web");preferred-width:960px;preferred-height:680px;
     min-width:700px;min-height:400px;background:#161616;
     in-out property<string> address;
-    in property<string> status:help-mode ? "Hilfe wird geöffnet …" : "Loading browser";
+    in property<string> status:help-mode ? @tr("Hilfe wird geöffnet …") : @tr("Loading browser");
     callback navigate();callback back();callback forward();callback reload();callback home();callback dismiss();
     VerticalLayout {
         spacing:0px;padding:0px;
         HorizontalLayout {height:42px;padding:4px;spacing:4px;
-            Button {text:"BACK";accessible-label:"Web back";clicked=>{root.back();}}
-            Button {text:"NEXT";accessible-label:"Web forward";clicked=>{root.forward();}}
-            Button {text:"RELOAD";clicked=>{root.reload();}}
-            Button {text:"HOME";clicked=>{root.home();}}
-            LineEdit {text <=> root.address;accessible-label:"Web address";accepted=>{root.navigate();}}
-            Button {text:"GO";clicked=>{root.navigate();}}
-            Button {text:"CLOSE";clicked=>{root.dismiss();}}
+            Button {text:@tr("BACK");accessible-label:@tr("Web back");clicked=>{root.back();}}
+            Button {text:@tr("NEXT");accessible-label:@tr("Web forward");clicked=>{root.forward();}}
+            Button {text:@tr("RELOAD");clicked=>{root.reload();}}
+            Button {text:@tr("HOME");clicked=>{root.home();}}
+            LineEdit {text <=> root.address;accessible-label:@tr("Web address");accepted=>{root.navigate();}}
+            Button {text:@tr("GO");clicked=>{root.navigate();}}
+            Button {text:@tr("CLOSE");clicked=>{root.dismiss();}}
         }
-        Rectangle {background:#202020;vertical-stretch:1;accessible-role:groupbox;accessible-label:"Native web content";
-            if root.startup-failed: Text { text:root.status; color:#ffffff; wrap:word-wrap; horizontal-alignment:center; vertical-alignment:center; }
+        Rectangle {background:#202020;vertical-stretch:1;accessible-role:groupbox;accessible-label:@tr("Native web content");
+            if root.startup-failed: Text { text:MessageText.display(root.status); color:#ffffff; wrap:word-wrap; horizontal-alignment:center; vertical-alignment:center; }
         }
-        Text {height:32px;text:root.status;color:#dddddd;font-size:12px;overflow:elide;accessible-label:"Web navigation status";}
+        Text {height:32px;text:MessageText.display(root.status);color:#dddddd;font-size:12px;overflow:elide;accessible-label:@tr("Web navigation status");}
     }
 }

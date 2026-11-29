@@ -123,6 +123,7 @@ impl AudioController {
             return v.show().map_err(|e| e.to_string());
         }
         let v = HookPracticeWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&v);
         let w = Rc::downgrade(self);
         v.on_use_track(move || {
             if let Some(c) = w.upgrade() {

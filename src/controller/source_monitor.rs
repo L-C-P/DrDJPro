@@ -26,6 +26,7 @@ impl AudioController {
             return view.show().map_err(|e| e.to_string());
         }
         let view = crate::SourceMonitorWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&view);
         let weak = Rc::downgrade(self);
         view.on_select_source(move |index| {
             if let Some(c) = weak.upgrade() {

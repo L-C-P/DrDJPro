@@ -1,3 +1,4 @@
+import { MessageText } from "message-text.slint";
 import { SectionJumpMarker } from "section-jump.slint";
 // Generated with the full local GUI input; input handlers are retained.
 import { Button, Slider, SpinBox, LineEdit, ListView, ComboBox, CheckBox } from "std-widgets.slint";
@@ -34,7 +35,7 @@ export component WaveformStrip inherits Rectangle {
     background: DjTheme.panel-dark; clip: true;
     Rectangle {
         visible: root.loop-range.visible;
-        accessible-role: image; accessible-label: root.deck-label + (root.overview ? " overview loop range" : " detail loop range");
+        accessible-role: image; accessible-label: root.deck-label + (root.overview ? @tr(" overview loop range") : @tr(" detail loop range"));
         accessible-description: root.loop-range.description;
         x: min(clamp(root.loop-range.start / 100, 0, 1) * parent.width, max(0px,parent.width - 1px));
         width: min(max(1px, max(0, root.loop-range.end - root.loop-range.start) / 100 * parent.width), max(0px,parent.width - self.x));
@@ -48,7 +49,7 @@ export component WaveformStrip inherits Rectangle {
         background: i < colors.length ? colors[i] : accent;
     }
     for line in beats : Rectangle {
-        accessible-role: image; accessible-label: deck-label + (line.warp-marker ? " warp marker" : " beat line"); accessible-value: line.position;
+        accessible-role: image; accessible-label: deck-label + (line.warp-marker ? @tr(" warp marker") : @tr(" beat line")); accessible-value: line.position;
         x: clamp(line.position, 0, 100) / 100 * max(0px, parent.width - self.width);
         width: line.warp-marker || line.downbeat ? 2px : 1px; height: parent.height;
         background: line.first ? #ff4444 : (line.warp-marker ? #ffae58 : (line.downbeat ? #ffffff99 : #ffffff40));
@@ -56,25 +57,25 @@ export component WaveformStrip inherits Rectangle {
     for line in beats : Text {
         visible: line.downbeat; x: clamp(line.position,0,100)/100*max(0px,parent.width - 14px); y: 1px;
         text: "" + line.bar; color: line.first ? #ff5555 : DjTheme.text-primary; font-size: 10px;
-        accessible-role: text; accessible-label: deck-label + " bar label"; accessible-description: "Bar " + line.bar;
+        accessible-role: text; accessible-label: deck-label + @tr(" bar label"); accessible-description: @tr("Bar ") + line.bar;
     }
     Rectangle {
         visible: root.loop-range.in-visible;
-        accessible-role: image; accessible-label: root.deck-label + (root.overview ? " overview loop in" : " detail loop in"); accessible-value: root.loop-range.start;
+        accessible-role: image; accessible-label: root.deck-label + (root.overview ? @tr(" overview loop in") : @tr(" detail loop in")); accessible-value: root.loop-range.start;
         x: clamp(root.loop-range.start / 100,0,1)*max(0px,parent.width - self.width);
         width: 2px; height: parent.height; background: root.loop-range.active ? #36dfa3 : DjTheme.text-secondary;
-        Text { x: 3px; y: 14px; text: "IN"; color: parent.background; font-size: 9px; }
+        Text { x: 3px; y: 14px; text: @tr("IN"); color: parent.background; font-size: 9px; }
     }
     Rectangle {
         visible: root.loop-range.out-visible;
-        accessible-role: image; accessible-label: root.deck-label + (root.overview ? " overview loop out" : " detail loop out"); accessible-value: root.loop-range.end;
+        accessible-role: image; accessible-label: root.deck-label + (root.overview ? @tr(" overview loop out") : @tr(" detail loop out")); accessible-value: root.loop-range.end;
         x: clamp(root.loop-range.end / 100,0,1)*max(0px,parent.width - self.width);
         width: 2px; height: parent.height; background: root.loop-range.active ? #36dfa3 : DjTheme.text-secondary;
-        Text { x: -22px; y: 14px; text: "OUT"; color: parent.background; font-size: 9px; }
+        Text { x: -22px; y: 14px; text: @tr("OUT"); color: parent.background; font-size: 9px; }
     }
     for cue[i] in hot-cues : Rectangle {
         visible: cue.valid && range-end > range-start && cue.position >= range-start && cue.position <= range-end;
-        accessible-role: image; accessible-label: deck-label + (overview ? " overview cue marker " : " detail cue marker ") + (i + 1);
+        accessible-role: image; accessible-label: deck-label + (overview ? @tr(" overview cue marker ") : @tr(" detail cue marker ")) + (i + 1);
         accessible-description: cue.description; accessible-value: cue.position;
         x: clamp((cue.position - range-start) / max(0.000001, range-end - range-start), 0, 1) * max(0px, parent.width - self.width);
         width: 2px; height: parent.height; background: cue.tint;
@@ -85,12 +86,12 @@ export component WaveformStrip inherits Rectangle {
         width: 54px; height: 10px; text: "" + (i + 1) + " " + cue.name;
         color: cue.tint; font-size: 10px; overflow: elide;
         accessible-role: text;
-        accessible-label: deck-label + (overview ? " overview cue label " : " detail cue label ") + (i + 1);
+        accessible-label: deck-label + (overview ? @tr(" overview cue label ") : @tr(" detail cue label ")) + (i + 1);
         accessible-description: cue.description;
     }
     Rectangle {
         accessible-role: image;
-        accessible-label: deck-label + (overview ? " waveform playhead" : " detail playhead");
+        accessible-label: deck-label + (overview ? @tr(" waveform playhead") : @tr(" detail playhead"));
         accessible-value: marker;
         x: clamp(marker, 0, 100) / 100 * max(0px, parent.width - self.width);
         width: 2px; height: parent.height; background: #ffffff;
@@ -121,8 +122,8 @@ export component WaveformStrip inherits Rectangle {
             }
         }
         enabled: root.enabled; accessible-role: slider;
-        accessible-label: deck-label + (overview ? " waveform overview" : " detailed waveform");
-        accessible-description: root.keyboard-zoom ? "Click to seek and focus; use + or - while focused to zoom this deck from 2 to 32 source seconds." : "Click to seek within the track.";
+        accessible-label: deck-label + (overview ? @tr(" waveform overview") : @tr(" detailed waveform"));
+        accessible-description: root.keyboard-zoom ? @tr("Click to seek and focus; use + or - while focused to zoom this deck from 2 to 32 source seconds.") : @tr("Click to seek within the track.");
         accessible-enabled: self.enabled; accessible-value: position;
         accessible-value-minimum: range-start; accessible-value-maximum: range-end;
         accessible-action-set-value(v) => { if self.enabled && v.is-float() { root.seek(clamp(v.to-float(), range-start, range-end)); } }
@@ -174,62 +175,62 @@ export component DetailWaveform inherits Rectangle {
         if !root.grid-editing : HorizontalLayout {
             spacing: 4px;
             Text { text: deck-label; color: accent; width: 62px; font-size: 12px; vertical-alignment: center; }
-            Text { text: "≤ " + detail-window + " s"; color: #abb6c6; width: 44px; font-size: 11px; vertical-alignment: center; }
-            Button { text: "+"; width: 32px; accessible-label: deck-label + " zoom in"; enabled: root.enabled && detail-window > 2; clicked => { detail-window = max(2, detail-window / 2); root.zoom(); } }
-            Button { text: "−"; width: 32px; accessible-label: deck-label + " zoom out"; enabled: root.enabled && detail-window < 32; clicked => { detail-window = min(32, detail-window * 2); root.zoom(); } }
-            Button { text: suggested-bpm > 0 ? "USE ~" + suggested-bpm : "NO EST."; width: 80px; accessible-label: deck-label + " use BPM suggestion"; enabled: root.grid-controls-enabled && !root.grid-active && suggested-bpm > 0; clicked => { grid-bpm = suggested-bpm; } }
-            SpinBox { minimum: 40; maximum: 240; width: 70px; value <=> grid-bpm; enabled: root.grid-controls-enabled && !root.grid-active; accessible-label: deck-label + " manual BPM"; accessible-description: "Initial BPM for a new grid. Use Edit Grid for an existing grid."; }
-            Button { text: "EDIT GRID"; width: 88px; accessible-label: deck-label + " edit beatgrid"; enabled: root.grid-controls-enabled; clicked => { root.set-grid(); } }
-            Button { text: "GRID OFF"; width: 80px; accessible-label: deck-label + " clear beatgrid"; enabled: root.grid-controls-enabled && grid-active; clicked => { root.clear-grid(); } }
-            Text { text: grid-caption; color: #a0adbe; font-size: 11px; overflow: elide; vertical-alignment: center; }
+            Text { text: "≤ " + detail-window + @tr(" s"); color: #abb6c6; width: 44px; font-size: 11px; vertical-alignment: center; }
+            Button { text: "+"; width: 32px; accessible-label: deck-label + @tr(" zoom in"); enabled: root.enabled && detail-window > 2; clicked => { detail-window = max(2, detail-window / 2); root.zoom(); } }
+            Button { text: "−"; width: 32px; accessible-label: deck-label + @tr(" zoom out"); enabled: root.enabled && detail-window < 32; clicked => { detail-window = min(32, detail-window * 2); root.zoom(); } }
+            Button { text: suggested-bpm > 0 ? @tr("USE ~") + suggested-bpm : @tr("NO EST."); width: 80px; accessible-label: deck-label + @tr(" use BPM suggestion"); enabled: root.grid-controls-enabled && !root.grid-active && suggested-bpm > 0; clicked => { grid-bpm = suggested-bpm; } }
+            SpinBox { minimum: 40; maximum: 240; width: 70px; value <=> grid-bpm; enabled: root.grid-controls-enabled && !root.grid-active; accessible-label: deck-label + @tr(" manual BPM"); accessible-description: @tr("Initial BPM for a new grid. Use Edit Grid for an existing grid."); }
+            Button { text: @tr("EDIT GRID"); width: 88px; accessible-label: deck-label + @tr(" edit beatgrid"); enabled: root.grid-controls-enabled; clicked => { root.set-grid(); } }
+            Button { text: @tr("GRID OFF"); width: 80px; accessible-label: deck-label + @tr(" clear beatgrid"); enabled: root.grid-controls-enabled && grid-active; clicked => { root.clear-grid(); } }
+            Text { text: MessageText.display(grid-caption); color: #a0adbe; font-size: 11px; overflow: elide; vertical-alignment: center; }
         }
         if root.grid-editing : HorizontalLayout {
             spacing: 3px;
-            Text { text: root.deck-label + " GRID"; color: root.accent; width: 78px; font-size: 11px; vertical-alignment: center; }
-            Button { text: "+"; width: 28px; accessible-label: root.deck-label + " zoom in"; enabled: root.enabled && root.detail-window > 2; clicked => { root.detail-window = max(2,root.detail-window/2); root.zoom(); } }
-            Button { text: "−"; width: 28px; accessible-label: root.deck-label + " zoom out"; enabled: root.enabled && root.detail-window < 32; clicked => { root.detail-window = min(32,root.detail-window*2); root.zoom(); } }
-            SpinBox { width: 45px; minimum: 1; maximum: 16; value <=> root.grid-draft-beats; accessible-label: root.deck-label + " meter numerator"; enabled: root.grid-controls-enabled; }
+            Text { text: root.deck-label + @tr(" GRID"); color: root.accent; width: 78px; font-size: 11px; vertical-alignment: center; }
+            Button { text: "+"; width: 28px; accessible-label: root.deck-label + @tr(" zoom in"); enabled: root.enabled && root.detail-window > 2; clicked => { root.detail-window = max(2,root.detail-window/2); root.zoom(); } }
+            Button { text: "−"; width: 28px; accessible-label: root.deck-label + @tr(" zoom out"); enabled: root.enabled && root.detail-window < 32; clicked => { root.detail-window = min(32,root.detail-window*2); root.zoom(); } }
+            SpinBox { width: 45px; minimum: 1; maximum: 16; value <=> root.grid-draft-beats; accessible-label: root.deck-label + @tr(" meter numerator"); enabled: root.grid-controls-enabled; }
             Text { text: "/"; color: #abb6c6; width: 8px; vertical-alignment: center; }
-            ComboBox { width: 54px; model: ["2", "4", "8", "16"]; current-index <=> root.grid-draft-denominator-index; accessible-label: root.deck-label + " base meter denominator"; enabled: root.grid-controls-enabled; }
-            LineEdit { width: 76px; text <=> root.grid-draft-bpm; accessible-label: root.deck-label + " draft BPM"; enabled: root.grid-controls-enabled; edited => { root.edit-bpm(); } accepted => { root.save-grid(); } }
-            Button { text: "USE ~"; width: 58px; accessible-label: root.deck-label + " use draft BPM suggestion"; enabled: root.grid-controls-enabled && root.suggested-bpm > 0; clicked => { root.grid-draft-bpm = "" + root.suggested-bpm; root.edit-bpm(); } }
-            Button { text: "SET 1"; width: 56px; accessible-label: root.deck-label + " anchor draft at playhead"; enabled: root.grid-controls-enabled; clicked => { root.anchor-grid(); } }
-            Button { text: "−10ms"; width: 60px; accessible-label: root.deck-label + " shift grid earlier"; enabled: root.grid-controls-enabled; clicked => { root.earlier-grid(); } }
-            Button { text: "+10ms"; width: 60px; accessible-label: root.deck-label + " shift grid later"; enabled: root.grid-controls-enabled; clicked => { root.later-grid(); } }
-            Button { text: "CLEAR"; width: 60px; accessible-label: root.deck-label + " clear draft grid"; enabled: root.grid-controls-enabled; clicked => { root.clear-grid(); } }
-            Button { text: "SAVE"; width: 55px; accessible-label: root.deck-label + " save beatgrid"; enabled: root.grid-controls-enabled; clicked => { root.save-grid(); } }
-            Button { text: "CANCEL"; width: 66px; accessible-label: root.deck-label + " cancel beatgrid"; clicked => { root.cancel-grid(); } }
-            Text { text: root.grid-caption; color: #ffce77; font-size: 11px; overflow: elide; vertical-alignment: center; }
+            ComboBox { width: 54px; model: ["2", "4", "8", "16"]; current-index <=> root.grid-draft-denominator-index; accessible-label: root.deck-label + @tr(" base meter denominator"); enabled: root.grid-controls-enabled; }
+            LineEdit { width: 76px; text <=> root.grid-draft-bpm; accessible-label: root.deck-label + @tr(" draft BPM"); enabled: root.grid-controls-enabled; edited => { root.edit-bpm(); } accepted => { root.save-grid(); } }
+            Button { text: @tr("USE ~"); width: 58px; accessible-label: root.deck-label + @tr(" use draft BPM suggestion"); enabled: root.grid-controls-enabled && root.suggested-bpm > 0; clicked => { root.grid-draft-bpm = "" + root.suggested-bpm; root.edit-bpm(); } }
+            Button { text: @tr("SET 1"); width: 56px; accessible-label: root.deck-label + @tr(" anchor draft at playhead"); enabled: root.grid-controls-enabled; clicked => { root.anchor-grid(); } }
+            Button { text: @tr("−10ms"); width: 60px; accessible-label: root.deck-label + @tr(" shift grid earlier"); enabled: root.grid-controls-enabled; clicked => { root.earlier-grid(); } }
+            Button { text: @tr("+10ms"); width: 60px; accessible-label: root.deck-label + @tr(" shift grid later"); enabled: root.grid-controls-enabled; clicked => { root.later-grid(); } }
+            Button { text: @tr("CLEAR"); width: 60px; accessible-label: root.deck-label + @tr(" clear draft grid"); enabled: root.grid-controls-enabled; clicked => { root.clear-grid(); } }
+            Button { text: @tr("SAVE"); width: 55px; accessible-label: root.deck-label + @tr(" save beatgrid"); enabled: root.grid-controls-enabled; clicked => { root.save-grid(); } }
+            Button { text: @tr("CANCEL"); width: 66px; accessible-label: root.deck-label + @tr(" cancel beatgrid"); clicked => { root.cancel-grid(); } }
+            Text { text: MessageText.display(root.grid-caption); color: #ffce77; font-size: 11px; overflow: elide; vertical-alignment: center; }
         }
         if root.grid-editing : HorizontalLayout {
             height: 28px; spacing: 4px;
-            Text { text: "At bar"; color: #abb6c6; width: 42px; vertical-alignment: center; }
-            SpinBox { width: 100px; minimum: 2; maximum: 1000000; value <=> root.grid-meter-bar; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " meter change bar"; }
-            Text { text: "Signature"; color: #abb6c6; width: 58px; vertical-alignment: center; }
-            SpinBox { width: 45px; minimum: 1; maximum: 16; value <=> root.grid-meter-beats; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " meter change numerator"; }
+            Text { text: @tr("At bar"); color: #abb6c6; width: 42px; vertical-alignment: center; }
+            SpinBox { width: 100px; minimum: 2; maximum: 1000000; value <=> root.grid-meter-bar; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" meter change bar"); }
+            Text { text: @tr("Signature"); color: #abb6c6; width: 58px; vertical-alignment: center; }
+            SpinBox { width: 45px; minimum: 1; maximum: 16; value <=> root.grid-meter-beats; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" meter change numerator"); }
             Text { text: "/"; color: #abb6c6; width: 8px; vertical-alignment: center; }
-            ComboBox { width: 54px; model: ["2", "4", "8", "16"]; current-index <=> root.grid-meter-denominator-index; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " meter change denominator"; }
-            Button { text: "SET METER"; width: 88px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " set meter change"; clicked => { root.meter-set(); } }
-            Button { text: "REMOVE"; width: 76px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " remove meter change"; clicked => { root.meter-remove(); } }
-            Text { text: root.grid-meter-summary; color: #ffce77; font-size: 11px; overflow: elide; vertical-alignment: center; accessible-description: root.grid-meter-summary; }
+            ComboBox { width: 54px; model: ["2", "4", "8", "16"]; current-index <=> root.grid-meter-denominator-index; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" meter change denominator"); }
+            Button { text: @tr("SET METER"); width: 88px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" set meter change"); clicked => { root.meter-set(); } }
+            Button { text: @tr("REMOVE"); width: 76px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" remove meter change"); clicked => { root.meter-remove(); } }
+            Text { text: MessageText.display(root.grid-meter-summary); color: #ffce77; font-size: 11px; overflow: elide; vertical-alignment: center; accessible-description: MessageText.display(root.grid-meter-summary); }
         }
         if root.grid-editing : HorizontalLayout {
             height: 28px; spacing: 4px;
-            Text { text: "At beat"; color: #abb6c6; width: 48px; vertical-alignment: center; }
-            SpinBox { width: 110px; minimum: 1; maximum: 16000000; value <=> root.grid-tempo-beat; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " tempo change beat"; }
-            Text { text: "BPM"; color: #abb6c6; width: 30px; vertical-alignment: center; }
-            LineEdit { width: 76px; text <=> root.grid-tempo-bpm; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " tempo change BPM"; }
-            Button { text: "SET TEMPO"; width: 90px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " set tempo change"; clicked => { root.tempo-set(); } }
-            Button { text: "REMOVE"; width: 76px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " remove tempo change"; clicked => { root.tempo-remove(); } }
-            Text { text: root.grid-tempo-summary; color: #ffce77; font-size: 11px; overflow: elide; vertical-alignment: center; accessible-description: root.grid-tempo-summary; }
+            Text { text: @tr("At beat"); color: #abb6c6; width: 48px; vertical-alignment: center; }
+            SpinBox { width: 110px; minimum: 1; maximum: 16000000; value <=> root.grid-tempo-beat; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" tempo change beat"); }
+            Text { text: @tr("BPM"); color: #abb6c6; width: 30px; vertical-alignment: center; }
+            LineEdit { width: 76px; text <=> root.grid-tempo-bpm; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" tempo change BPM"); }
+            Button { text: @tr("SET TEMPO"); width: 90px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" set tempo change"); clicked => { root.tempo-set(); } }
+            Button { text: @tr("REMOVE"); width: 76px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" remove tempo change"); clicked => { root.tempo-remove(); } }
+            Text { text: MessageText.display(root.grid-tempo-summary); color: #ffce77; font-size: 11px; overflow: elide; vertical-alignment: center; accessible-description: MessageText.display(root.grid-tempo-summary); }
         }
         if root.grid-editing : HorizontalLayout {
             height: 28px; spacing: 4px;
-            Text { text: "At beat"; color: #abb6c6; width: 48px; vertical-alignment: center; }
-            SpinBox { width: 110px; minimum: 1; maximum: 16000000; value <=> root.grid-warp-beat; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " warp marker beat"; }
-            Button { text: "SET WARP"; width: 90px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " set warp marker at playhead"; clicked => { root.warp-set(); } }
-            Button { text: "REMOVE"; width: 76px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + " remove warp marker"; clicked => { root.warp-remove(); } }
-            Text { text: root.grid-warp-summary; color: #ffce77; font-size: 11px; overflow: elide; vertical-alignment: center; accessible-description: root.grid-warp-summary; }
+            Text { text: @tr("At beat"); color: #abb6c6; width: 48px; vertical-alignment: center; }
+            SpinBox { width: 110px; minimum: 1; maximum: 16000000; value <=> root.grid-warp-beat; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" warp marker beat"); }
+            Button { text: @tr("SET WARP"); width: 90px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" set warp marker at playhead"); clicked => { root.warp-set(); } }
+            Button { text: @tr("REMOVE"); width: 76px; enabled: root.grid-controls-enabled; accessible-label: root.deck-label + @tr(" remove warp marker"); clicked => { root.warp-remove(); } }
+            Text { text: MessageText.display(root.grid-warp-summary); color: #ffce77; font-size: 11px; overflow: elide; vertical-alignment: center; accessible-description: MessageText.display(root.grid-warp-summary); }
         }
         WaveformStrip {
             keyboard-zoom: true;

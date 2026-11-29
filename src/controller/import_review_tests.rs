@@ -107,7 +107,7 @@ fn import_review_files_and_folder_preserve_crate_cues_and_bytes_until_approved()
         .iter()
         .find(|r| r.path.as_str().ends_with("Copy.mp3"))
         .unwrap();
-    assert!(row.matches.contains("Original.mp3"), "{}", row.matches);
+    assert!(row.reference.contains("Original.mp3"), "{}", row.matches);
     assert_uncommitted();
     choose_import(&ui, "Copy.mp3", true);
     ui.invoke_apply_import_review();

@@ -117,7 +117,8 @@ fn run(work: Work, db: PathBuf, cancel: Arc<AtomicBool>) -> Result<Output, Strin
     let cancelled = || cancel.load(Ordering::Acquire);
     match work {
         Work::ChooseXml => {
-            let mut dialog = rfd::FileDialog::new().add_filter("iTunes/Music XML", &["xml"]);
+            let mut dialog = rfd::FileDialog::new()
+                .add_filter(crate::message_text::native("iTunes/Music XML"), &["xml"]);
             if let Some(home) = dirs::home_dir() {
                 for candidate in drdj_itunes::default_xml_paths(&home) {
                     if cancelled() {
@@ -420,8 +421,9 @@ impl Session {
                 tracker: ModelNotify::default(),
             }));
             self.view.set_selected_row(-1);
-            self.view
-                .set_details("Select a track to inspect its source metadata".into());
+            self.view.set_description(crate::message_text::detail(|tr| {
+                tr("Select a track to inspect its source metadata")
+            }));
         }
     }
     fn details(&self) {
@@ -440,10 +442,7 @@ impl Session {
                 .track
                 .duration_ms
                 .map_or_else(|| "—".into(), |n| format!("{:.3} s", n as f64 / 1000.));
-            let size = t
-                .file
-                .size
-                .map_or_else(|| "—".into(), |n| format!("{n} bytes"));
+            let size = t.file.size.map_or_else(|| "—".into(), |n| n.to_string());
             let modified = t
                 .file
                 .modified_ms
@@ -453,23 +452,51 @@ impl Session {
             let path = url::Url::parse(&t.file.path_url)
                 .ok()
                 .and_then(|u| u.to_file_path().ok())
-                .map_or_else(
-                    || "Unavailable path".into(),
-                    |p| p.to_string_lossy().into_owned(),
-                );
-            self.view.set_details(format!("{} — {}\nAlbum: {} | Album artist: {} | Genre: {}\nSource BPM: {bpm} | Rating: {rating}/100 | iTunes plays: {plays}\nDuration: {duration} | Added: {}\n{path}\nSize: {size} | Modified: {modified}",t.track.title,t.track.artist,t.track.album,t.track.album_artist,t.track.genre,t.track.date_added.as_deref().unwrap_or("—")).into());
-            if let Some(m) = self.data.as_ref().and_then(|d| d.apple.get(&t.track.id)) {
-                self.view.set_details(
-                    format!(
-                        "Apple: {} — {} | Album: {}\nXML source: {}",
+                .map(|p| p.to_string_lossy().into_owned());
+            let apple = self.data.as_ref().and_then(|d| d.apple.get(&t.track.id));
+            self.view.set_description(crate::message_text::detail(|tr| {
+                let mut lines = Vec::new();
+                if let Some(m) = apple {
+                    lines.push(format!(
+                        "Apple: {} — {} | {}: {}",
                         m.title,
                         m.artist,
-                        m.album,
-                        self.view.get_details()
-                    )
-                    .into(),
-                );
-            }
+                        tr("Album"),
+                        m.album
+                    ));
+                    lines.push(tr("XML source"));
+                }
+                lines.push(format!("{} — {}", t.track.title, t.track.artist));
+                lines.push(format!(
+                    "{}: {} | {}: {} | {}: {}",
+                    tr("Album"),
+                    t.track.album,
+                    tr("Album artist"),
+                    t.track.album_artist,
+                    tr("Genre"),
+                    t.track.genre
+                ));
+                lines.push(format!(
+                    "{}: {bpm} | {}: {rating}/100 | {}: {plays}",
+                    tr("Source BPM"),
+                    tr("Rating"),
+                    tr("iTunes plays")
+                ));
+                lines.push(format!(
+                    "{}: {duration} | {}: {}",
+                    tr("Duration"),
+                    tr("Added"),
+                    t.track.date_added.as_deref().unwrap_or("—")
+                ));
+                lines.push(path.clone().unwrap_or_else(|| tr("Unavailable path")));
+                lines.push(format!(
+                    "{}: {size} {} | {}: {modified}",
+                    tr("Size"),
+                    tr("bytes"),
+                    tr("Modified")
+                ));
+                lines.join("\n")
+            }));
         }
     }
     fn install(
@@ -740,6 +767,7 @@ fn wire_with(
         }
         let result = (|| -> Result<Session, String> {
             let view = ItunesWindow::new().map_err(|e| e.to_string())?;
+            drdjpro_ui_spike::message_text::wire(&view);
             let callback = |f: fn(&mut Session)| {
                 let state = Rc::downgrade(&opening);
                 move || {

@@ -349,6 +349,7 @@ fn wire_state(ui: &AppWindow) -> (Timer, SessionState) {
         }
         let result = (|| -> Result<Session, String> {
             let view = RemoteDisplayWindow::new().map_err(|e| e.to_string())?;
+            crate::message_text::wire(&view);
             let display = DisplayWorker::start().map_err(|e| e.to_string())?;
             let pads = Rc::new(RefCell::new(Pads::new()));
             let closed = Rc::new(Cell::new(false));

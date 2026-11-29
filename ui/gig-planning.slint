@@ -1,3 +1,4 @@
+import { MessageText } from "message-text.slint";
 import { ComboBox, LineEdit, TextEdit } from "std-widgets.slint";
 import { LibraryButton } from "controls.slint";
 
@@ -38,58 +39,58 @@ export component GigPlanningPanel inherits Rectangle {
         if root.visible { root.reset-draft(); picker.current-index = root.selection-index; picker.focus(); }
         else { name.text = ""; }
     }
-    accessible-role: groupbox; accessible-label: "Gig planning";
+    accessible-role: groupbox; accessible-label: @tr("Gig planning");
     background: #171a1f;
     VerticalLayout {
         padding: 2px; spacing: 2px;
         HorizontalLayout {
             spacing: 4px;
             picker := ComboBox {
-                model: root.names; accessible-label: "Active gig"; min-width: 96px;
+                model: root.names; accessible-label: @tr("Active gig"); min-width: 96px;
                 preferred-width: 150px; max-width: 240px; height: 28px;
                 selected => { root.select-gig(self.current-index); self.current-index = root.selection-index; }
             }
             name := LineEdit {
-                accessible-label: "New gig name"; placeholder-text: "New gig name"; height: 28px;
+                accessible-label: @tr("New gig name"); placeholder-text: @tr("New gig name"); height: 28px;
             }
             LibraryButton {
-                text: "Create"; accessible-label: "Create gig"; enabled: name.text != "";
+                text: @tr("Create"); accessible-label: @tr("Create gig"); enabled: name.text != "";
                 clicked => { root.create-gig(name.text); }
             }
-            LibraryButton { text: "Close"; accessible-label: "Close gig planning"; clicked => { root.close(); } }
+            LibraryButton { text: @tr("Close"); accessible-label: @tr("Close gig planning"); clicked => { root.close(); } }
         }
         HorizontalLayout {
             spacing: 3px;
-            for choice in [{code: "required", label: "Must play"}, {code: "request", label: "Request"}, {code: "avoid", label: "Avoid tonight"}] : LibraryButton {
-                text: choice.label; accessible-label: "Mark as " + choice.label;
+            for choice in [{code: "required", label: @tr("Must play")}, {code: "request", label: @tr("Request")}, {code: "avoid", label: @tr("Avoid tonight")}] : LibraryButton {
+                text: choice.label; accessible-label: @tr("Mark as ") + choice.label;
                 enabled: root.editable; active: root.editable && root.draft-code == choice.code;
                 accessible-checkable: true; accessible-checked: self.active;
                 clicked => { root.draft-code = choice.code; }
             }
             Text {
-                accessible-role: text; accessible-label: "Saved gig rule"; accessible-description: self.text;
-                text: root.selection-index == 0 ? "No active gig" : root.selected-track <= 0 ? "Select a track"
-                    : !root.editable || root.rule.status == "" ? "No saved rule"
-                    : root.rule.status == "required" ? (root.rule.fulfilled ? "Must play · fulfilled" : "Must play · pending")
-                    : root.rule.status == "request" ? "Request" : "Avoid tonight";
+                accessible-role: text; accessible-label: @tr("Saved gig rule"); accessible-description: self.text;
+                text: root.selection-index == 0 ? @tr("No active gig") : root.selected-track <= 0 ? @tr("Select a track")
+                    : !root.editable || root.rule.status == "" ? @tr("No saved rule")
+                    : root.rule.status == "required" ? (root.rule.fulfilled ? @tr("Must play · fulfilled") : @tr("Must play · pending"))
+                    : root.rule.status == "request" ? @tr("Request") : @tr("Avoid tonight");
                 color: #efefef; font-size: 12px; vertical-alignment: center; overflow: elide;
                 horizontal-stretch: 1;
             }
             LibraryButton {
-                text: "Save"; accessible-label: "Save gig rule"; enabled: root.editable && root.draft-code != "";
+                text: @tr("Save"); accessible-label: @tr("Save gig rule"); enabled: root.editable && root.draft-code != "";
                 clicked => { if root.editable { root.save-rule(root.owner-track, root.draft-code, reason.text); } }
             }
             LibraryButton {
-                text: "Clear"; accessible-label: "Clear gig rule"; enabled: root.editable && root.rule.status != "";
+                text: @tr("Clear"); accessible-label: @tr("Clear gig rule"); enabled: root.editable && root.rule.status != "";
                 clicked => { if root.editable { root.save-rule(root.owner-track, "", ""); } }
             }
         }
         reason := TextEdit {
-            enabled: root.editable; accessible-label: "Gig rule reason"; placeholder-text: "Reason (optional)";
+            enabled: root.editable; accessible-label: @tr("Gig rule reason"); placeholder-text: @tr("Reason (optional)");
             wrap: word-wrap; font-size: 12px; min-height: 26px; vertical-stretch: 1;
         }
         if root.rule.notice != "" : Text {
-            text: root.rule.notice; accessible-role: text; accessible-label: "Gig planning notice";
+            text: MessageText.display(root.rule.notice); accessible-role: text; accessible-label: @tr("Gig planning notice");
             accessible-description: self.text; color: #ffdb8a; font-size: 12px; overflow: elide; height: 16px;
         }
     }

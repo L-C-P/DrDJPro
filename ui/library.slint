@@ -1,3 +1,4 @@
+import { MessageText } from "message-text.slint";
 // Generated with the full local GUI input; input handlers are retained.
 import { Button, Slider, SpinBox, LineEdit, ListView, ComboBox, CheckBox } from "std-widgets.slint";
 import { DjTheme, DeckSlotData, LoopRange, SavedLoopRow, HotCueRow, CrateRow, BeatLine, TempoComparisonView, CoverLabelEditor, LibraryRow, TableColumn, DeckView, SamplerRow } from "theme.slint";
@@ -35,52 +36,52 @@ export component CratePanel inherits Rectangle {
     VerticalLayout {
         padding: 3px; spacing: 2px;
         HorizontalLayout {
-        LibraryButton { text: "All tracks"; active: selection == 0; accessible-label: "All library tracks"; enabled: !busy; clicked => { root.select-crate(0); } }
-        LibraryButton { text: "History"; active: history-selected; accessible-label: "Playback history"; enabled: !busy; clicked => { root.select-crate(-1); } }
+        LibraryButton { text: @tr("All tracks"); active: selection == 0; accessible-label: @tr("All library tracks"); enabled: !busy; clicked => { root.select-crate(0); } }
+        LibraryButton { text: @tr("History"); active: history-selected; accessible-label: @tr("Playback history"); enabled: !busy; clicked => { root.select-crate(-1); } }
         }
         ListView {
             for entry in root.rows : Rectangle {
                 height: 22px; background: root.selection == entry.id ? #07577e : #181818;
-                accessible-role: button; accessible-label: "Crate " + entry.id;
-                accessible-description: entry.smart ? "Smart crate " + entry.name : entry.name + " (" + entry.count + " tracks)";
+                accessible-role: button; accessible-label: @tr("Crate ") + entry.id;
+                accessible-description: entry.smart ? @tr("Smart crate ") + entry.name : entry.name + " (" + entry.count + @tr(" tracks)");
                 accessible-action-default => { if !root.busy { root.select-crate(entry.id); } }
                 HorizontalLayout { padding: 4px;
                     Rectangle { width: entry.depth * 10px; }
                     Text { text: entry.name; font-size: 11px; color: #eeeeee; overflow: elide; vertical-alignment: center; }
-                    Text { text: entry.smart ? "SMART" : "" + entry.count; font-size: 10px; color: #aaaaaa; horizontal-alignment: right; vertical-alignment: center; }
+                    Text { text: entry.smart ? @tr("SMART") : "" + entry.count; font-size: 10px; color: #aaaaaa; horizontal-alignment: right; vertical-alignment: center; }
                 }
                 TouchArea { enabled: !root.busy; clicked => { root.select-crate(entry.id); } }
             }
         }
         if root.selection > 0 && !root.selected-smart : LibraryButton {
-            text: "Arrange setlist"; accessible-label: "Preview and arrange the selected crate";
+            text: @tr("Arrange setlist"); accessible-label: @tr("Preview and arrange the selected crate");
             enabled: !root.busy; clicked => { root.open-crate-order(); }
         }
         if root.managing : HorizontalLayout {
-            LibraryButton { text: "+"; accessible-label: "New crate"; enabled: !busy; clicked => { root.new-crate(); } }
-            LibraryButton { text: "+ Sub"; accessible-label: "New subcrate"; enabled: !busy && selection > 0; clicked => { root.new-subcrate(); } }
-            LibraryButton { text: "+ Smart"; accessible-label: "New smart crate"; enabled: !busy; clicked => { root.new-smart-crate(); } }
+            LibraryButton { text: "+"; accessible-label: @tr("New crate"); enabled: !busy; clicked => { root.new-crate(); } }
+            LibraryButton { text: @tr("+ Sub"); accessible-label: @tr("New subcrate"); enabled: !busy && selection > 0; clicked => { root.new-subcrate(); } }
+            LibraryButton { text: @tr("+ Smart"); accessible-label: @tr("New smart crate"); enabled: !busy; clicked => { root.new-smart-crate(); } }
         }
         if root.managing : HorizontalLayout {
-            LibraryButton { text: "Rename"; accessible-label: "Rename crate"; enabled: !busy && selection > 0; clicked => { root.rename-crate(); } }
-            LibraryButton { text: "Delete"; accessible-label: "Delete crate"; enabled: !busy && selection > 0; clicked => { root.delete-crate(); } }
+            LibraryButton { text: @tr("Rename"); accessible-label: @tr("Rename crate"); enabled: !busy && selection > 0; clicked => { root.rename-crate(); } }
+            LibraryButton { text: @tr("Delete"); accessible-label: @tr("Delete crate"); enabled: !busy && selection > 0; clicked => { root.delete-crate(); } }
         }
-        ComboBox { height: 24px; model: root.names; current-index <=> root.target-index; accessible-label: "Target crate"; enabled: !busy && root.names.length > 0; selected(value) => { root.target-changed(self.current-index); } }
+        ComboBox { height: 24px; model: root.names; current-index <=> root.target-index; accessible-label: @tr("Target crate"); enabled: !busy && root.names.length > 0; selected(value) => { root.target-changed(self.current-index); } }
         if root.managing : HorizontalLayout {
-            LibraryButton { text: "Add"; accessible-label: "Add selected track to crate"; enabled: !busy && has-track && names.length > 0; clicked => { root.add-track(); } }
-            LibraryButton { text: "Remove"; accessible-label: "Remove selected track from crate"; enabled: !busy && has-track && selection > 0 && !selected-smart; clicked => { root.remove-track(); } }
+            LibraryButton { text: @tr("Add"); accessible-label: @tr("Add selected track to crate"); enabled: !busy && has-track && names.length > 0; clicked => { root.add-track(); } }
+            LibraryButton { text: @tr("Remove"); accessible-label: @tr("Remove selected track from crate"); enabled: !busy && has-track && selection > 0 && !selected-smart; clicked => { root.remove-track(); } }
         }
     }
     if editor-open || delete-pending : Rectangle {
         background: #202020;
         VerticalLayout { padding: 8px; spacing: 6px;
-            Text { text: root.dialog-title; font-size: 11px; color: #eeeeee; wrap: word-wrap; }
-            if root.editor-open : LineEdit { height: 24px; text <=> root.edit-name; accessible-label: "Crate name"; enabled: !root.busy; accepted => { root.save-name(); } }
-            if root.editor-open && root.editor-smart : LineEdit { height: 24px; text <=> root.edit-smart-query; accessible-label: "Smart crate query"; placeholder-text: "Match title, artist, album or path"; enabled: !root.busy; accepted => { root.save-name(); } }
-            if root.delete-pending : Text { text: "This crate's memberships are removed. Direct subcrates move up one level; tracks stay in the library."; font-size: 11px; color: #bbbbbb; wrap: word-wrap; }
-            if root.editor-open : LibraryButton { text: "Save"; accessible-label: "Save crate name"; enabled: !root.busy; clicked => { root.save-name(); } }
-            if root.delete-pending : LibraryButton { text: "Confirm delete"; accessible-label: "Confirm crate deletion"; enabled: !root.busy; clicked => { root.confirm-delete(); } }
-            LibraryButton { text: "Cancel"; accessible-label: "Cancel crate dialog"; clicked => { root.cancel-dialog(); } }
+            Text { text: MessageText.display(root.dialog-title); font-size: 11px; color: #eeeeee; wrap: word-wrap; }
+            if root.editor-open : LineEdit { height: 24px; text <=> root.edit-name; accessible-label: @tr("Crate name"); enabled: !root.busy; accepted => { root.save-name(); } }
+            if root.editor-open && root.editor-smart : LineEdit { height: 24px; text <=> root.edit-smart-query; accessible-label: @tr("Smart crate query"); placeholder-text: @tr("Match title, artist, album or path"); enabled: !root.busy; accepted => { root.save-name(); } }
+            if root.delete-pending : Text { text: @tr("This crate's memberships are removed. Direct subcrates move up one level; tracks stay in the library."); font-size: 11px; color: #bbbbbb; wrap: word-wrap; }
+            if root.editor-open : LibraryButton { text: @tr("Save"); accessible-label: @tr("Save crate name"); enabled: !root.busy; clicked => { root.save-name(); } }
+            if root.delete-pending : LibraryButton { text: @tr("Confirm delete"); accessible-label: @tr("Confirm crate deletion"); enabled: !root.busy; clicked => { root.confirm-delete(); } }
+            LibraryButton { text: @tr("Cancel"); accessible-label: @tr("Cancel crate dialog"); clicked => { root.cancel-dialog(); } }
             Rectangle { vertical-stretch: 1; }
         }
     }
@@ -111,26 +112,26 @@ component CoverThumbnail inherits Rectangle {
     if root.artwork.width == 0 : Text {
         text: "♪"; color: #c5d4de; font-size: 13px;
         horizontal-alignment: center; vertical-alignment: top;
-        accessible-role: text; accessible-label: "Track " + root.track-id + " cover placeholder";
+        accessible-role: text; accessible-label: @tr("Track ") + root.track-id + @tr(" cover placeholder");
     }
     Image {
         x: 1px; y: 1px; width: parent.width - 2px; height: parent.height - 2px;
         source: root.artwork; image-fit: contain;
-        accessible-label: "Track " + root.track-id + " cover art";
+        accessible-label: @tr("Track ") + root.track-id + @tr(" cover art");
     }
     if root.overlay && (root.key-label != "" || root.energy != "") : Rectangle {
         x: 1px; width: parent.width - 2px; height: parent.height;
-        accessible-role: text; accessible-label: "Track " + root.track-id + " cover labels";
-        accessible-description: (root.key-label == "" ? "Key unknown" : "Camelot " + root.key-label)
-            + (root.energy == "" ? ", energy unknown" : ", energy " + root.energy)
-            + (root.selected ? ", selected" : "");
+        accessible-role: text; accessible-label: @tr("Track ") + root.track-id + @tr(" cover labels");
+        accessible-description: (root.key-label == "" ? @tr("Key unknown") : @tr("Camelot ") + root.key-label)
+            + (root.energy == "" ? @tr(", energy unknown") : @tr(", energy ") + root.energy)
+            + (root.selected ? @tr(", selected") : "");
         if root.key-label != "" : CoverBadge {
             x: 0px; y: 0px;
             label: root.key-label; selected: root.selected;
         }
         if root.energy != "" : CoverBadge {
             x: parent.width - self.width; y: parent.height - self.height;
-            label: "E" + root.energy; selected: root.selected;
+            label: @tr("E") + root.energy; selected: root.selected;
         }
     }
 }
@@ -145,42 +146,42 @@ component TempoComparisonPanel inherits VerticalLayout {
     HorizontalLayout {
         spacing: 3px;
         LibraryButton {
-            text: root.comparison.slow-label == "" ? "Slower" : root.comparison.slow-label;
+            text: root.comparison.slow-label == "" ? @tr("Slower") : root.comparison.slow-label;
             enabled: root.comparison.slow-label != "";
             active: self.enabled && !root.comparison.selected-fast;
-            accessible-label: "Slower tempo interpretation";
-            accessible-description: self.text + (self.active ? " (selected)" : "");
+            accessible-label: @tr("Slower tempo interpretation");
+            accessible-description: self.text + (self.active ? @tr(" (selected)") : "");
             clicked => { root.select-variant(false); }
         }
         LibraryButton {
-            text: root.comparison.fast-label == "" ? "Faster" : root.comparison.fast-label;
+            text: root.comparison.fast-label == "" ? @tr("Faster") : root.comparison.fast-label;
             enabled: root.comparison.fast-label != "";
             active: self.enabled && root.comparison.selected-fast;
-            accessible-label: "Faster tempo interpretation";
-            accessible-description: self.text + (self.active ? " (selected)" : "");
+            accessible-label: @tr("Faster tempo interpretation");
+            accessible-description: self.text + (self.active ? @tr(" (selected)") : "");
             clicked => { root.select-variant(true); }
         }
         LibraryButton {
-            text: "Apply grid"; enabled: root.comparison.can-apply;
-            accessible-label: "Apply tempo interpretation";
+            text: @tr("Apply grid"); enabled: root.comparison.can-apply;
+            accessible-label: @tr("Apply tempo interpretation");
             clicked => { root.apply-comparison(); }
         }
         LibraryButton {
-            text: root.comparison.locked ? "Unlock grid" : "Lock grid";
+            text: root.comparison.locked ? @tr("Unlock grid") : @tr("Lock grid");
             enabled: root.comparison.can-toggle-lock;
-            accessible-label: "Toggle tempo grid lock"; accessible-description: self.text;
+            accessible-label: @tr("Toggle tempo grid lock"); accessible-description: self.text;
             clicked => { root.toggle-lock(); }
         }
         LibraryButton {
-            text: "Cancel"; accessible-label: "Cancel tempo comparison";
+            text: @tr("Cancel"); accessible-label: @tr("Cancel tempo comparison");
             clicked => { root.cancel-comparison(); }
         }
         Rectangle { horizontal-stretch: 1; }
     }
     Rectangle {
         height: 16px; clip: true; background: #101418;
-        accessible-role: groupbox; accessible-label: "Tempo comparison beat marks";
-        accessible-description: root.comparison.anchor-label;
+        accessible-role: groupbox; accessible-label: @tr("Tempo comparison beat marks");
+        accessible-description: MessageText.display(root.comparison.anchor-label);
         for marker in root.comparison.beats : Rectangle {
             x: marker.position * (parent.width - self.width);
             y: parent.height - self.height;
@@ -191,10 +192,10 @@ component TempoComparisonPanel inherits VerticalLayout {
     }
     HorizontalLayout {
         spacing: 8px;
-        Text { text: root.comparison.anchor-label; color: #eeeeee; font-size: 11px; }
+        Text { text: MessageText.display(root.comparison.anchor-label); color: #eeeeee; font-size: 11px; }
         Text {
-            text: root.comparison.status; color: #dddddd; font-size: 11px;
-            accessible-role: text; accessible-label: "Tempo comparison status";
+            text: MessageText.display(root.comparison.status); color: #dddddd; font-size: 11px;
+            accessible-role: text; accessible-label: @tr("Tempo comparison status");
             accessible-description: self.text;
             min-width: 0px; horizontal-stretch: 1; wrap: word-wrap;
         }
@@ -399,70 +400,70 @@ export component TrackLibrary inherits Rectangle {
         padding: 3px; spacing: 2px;
         HorizontalLayout {
             spacing: 2px;
-            LibraryButton { text: "Analyze Files"; accessible-label: "Analyze all library files"; enabled: root.can-analyze; clicked => { root.analyze(); } }
-            for title[index] in ["Library", "Files", "Crates", "History", "Prepare", "Prep Queue"] : LibraryButton {
+            LibraryButton { text: @tr("Analyze Files"); accessible-label: @tr("Analyze all library files"); enabled: root.can-analyze; clicked => { root.analyze(); } }
+            for title[index] in [@tr("Library"), @tr("Files"), @tr("Crates"), @tr("History"), @tr("Prepare"), @tr("Prep Queue")] : LibraryButton {
                 text: title; active: root.tab == index;
                 enabled: !root.busy || root.analysis-running;
-                accessible-label: title + " library tab";
+                accessible-label: title + @tr(" library tab");
                 clicked => { root.tab-selected(index); }
             }
-            search-input := LineEdit { height: 24px; min-width: 80px; text <=> query; placeholder-text: "Search library"; accessible-label: "Library search"; edited => { root.search(); } }
-            LibraryButton { text: "X"; accessible-label: "Clear library search"; enabled: query != ""; clicked => { query = ""; root.search(); } }
-            LibraryButton { text: "Load A"; accessible-label: "Load selected into deck A"; enabled: can-load-left; clicked => { root.load-left(); } }
-            LibraryButton { text: "Load B"; accessible-label: "Load selected into deck B"; enabled: can-load-right; clicked => { root.load-right(); } }
+            search-input := LineEdit { height: 24px; min-width: 80px; text <=> query; placeholder-text: @tr("Search library"); accessible-label: @tr("Library search"); edited => { root.search(); } }
+            LibraryButton { text: "X"; accessible-label: @tr("Clear library search"); enabled: query != ""; clicked => { query = ""; root.search(); } }
+            LibraryButton { text: @tr("Load A"); accessible-label: @tr("Load selected into deck A"); enabled: can-load-left; clicked => { root.load-left(); } }
+            LibraryButton { text: @tr("Load B"); accessible-label: @tr("Load selected into deck B"); enabled: can-load-right; clicked => { root.load-right(); } }
         }
         if tab == 5 : HorizontalLayout {
             height: 24px; spacing: 3px;
-            if tab == 5 : LibraryButton { text: "Remove"; accessible-label: "Remove selected track from prep queue"; enabled: !root.busy && root.selection > 0; clicked => { root.prep-action(1); } }
-            if tab == 5 : LibraryButton { text: "Up"; accessible-label: "Move prep track up"; enabled: !root.busy && root.selection > 0; clicked => { root.prep-action(2); } }
-            if tab == 5 : LibraryButton { text: "Down"; accessible-label: "Move prep track down"; enabled: !root.busy && root.selection > 0; clicked => { root.prep-action(3); } }
-            if tab == 5 : Text { text: "" + root.prep-queue-count + " queued. LOAD keeps entries; remove explicitly."; color: #bbbbbb; font-size: 11px; overflow: elide; horizontal-stretch: 1; }
+            if tab == 5 : LibraryButton { text: @tr("Remove"); accessible-label: @tr("Remove selected track from prep queue"); enabled: !root.busy && root.selection > 0; clicked => { root.prep-action(1); } }
+            if tab == 5 : LibraryButton { text: @tr("Up"); accessible-label: @tr("Move prep track up"); enabled: !root.busy && root.selection > 0; clicked => { root.prep-action(2); } }
+            if tab == 5 : LibraryButton { text: @tr("Down"); accessible-label: @tr("Move prep track down"); enabled: !root.busy && root.selection > 0; clicked => { root.prep-action(3); } }
+            if tab == 5 : Text { text: "" + root.prep-queue-count + @tr(" queued. LOAD keeps entries; remove explicitly."); color: #bbbbbb; font-size: 11px; overflow: elide; horizontal-stretch: 1; }
         }
         if tab == 1 : HorizontalLayout {
             spacing: 3px;
-            LibraryButton { text: busy ? "Working..." : "Add files"; enabled: !busy; accessible-label: "Import library files"; clicked => { root.import-files(); } }
-            LibraryButton { text: "Add folder"; enabled: !busy; accessible-label: "Import library folder"; clicked => { root.import-folder(); } }
-            LibraryButton { text: "iTunes…"; accessible-label: "Open iTunes Music XML library"; clicked => { root.import-itunes(); } }
-            Text { text: "Import into the target crate on the left. Files stay in their original location."; color: #bbbbbb; font-size: 11px; wrap: word-wrap; }
+            LibraryButton { text: busy ? @tr("Working...") : @tr("Add files"); enabled: !busy; accessible-label: @tr("Import library files"); clicked => { root.import-files(); } }
+            LibraryButton { text: @tr("Add folder"); enabled: !busy; accessible-label: @tr("Import library folder"); clicked => { root.import-folder(); } }
+            LibraryButton { text: @tr("iTunes…"); accessible-label: @tr("Open iTunes Music XML library"); clicked => { root.import-itunes(); } }
+            Text { text: @tr("Import into the target crate on the left. Files stay in their original location."); color: #bbbbbb; font-size: 11px; wrap: word-wrap; }
         }
         if tab == 2 : Text {
-            text: "Crates: select on the left; + / + Sub / + Smart create groups. Add / Remove manage the selected track.";
+            text: @tr("Crates: select on the left; + / + Sub / + Smart create groups. Add / Remove manage the selected track.");
             color: #bbbbbb; font-size: 11px; wrap: word-wrap;
         }
         if tab == 4 && !root.diagnosis-visible && !root.gig-visible && !root.clip-check-open && !root.local-keys-open && !root.chord-pair-open && !root.cue-trim-open : VerticalLayout {
             spacing: 2px;
             HorizontalLayout {
-                LibraryButton { text: "Re-analyze all"; accessible-label: "Re-analyze all available library files"; enabled: root.can-reanalyze; clicked => { root.reanalyze(); } }
-                if root.analysis-progress != "" : Text { height: 14px; text: root.analysis-progress; accessible-role: text; accessible-label: "Library analysis progress"; accessible-description: root.analysis-progress; font-size: 11px; color: #cccccc; overflow: elide; }
+                LibraryButton { text: @tr("Re-analyze all"); accessible-label: @tr("Re-analyze all available library files"); enabled: root.can-reanalyze; clicked => { root.reanalyze(); } }
+                if root.analysis-progress != "" : Text { height: 14px; text: MessageText.display(root.analysis-progress); accessible-role: text; accessible-label: @tr("Library analysis progress"); accessible-description: MessageText.display(root.analysis-progress); font-size: 11px; color: #cccccc; overflow: elide; }
                 Rectangle { horizontal-stretch: 1; }
             }
             HorizontalLayout {
                 spacing: 3px;
-                if root.assistant-enabled : LibraryButton { text: "Similar"; accessible-label: "Suggest a similar track"; enabled: !root.busy && !root.assistant-running && root.selection > 0; clicked => { root.suggest-track(false); } }
-                if root.assistant-enabled : LibraryButton { text: "Transition"; accessible-label: "Suggest next track and transition"; enabled: !root.busy && !root.assistant-running && root.selection > 0; clicked => { root.suggest-track(true); } }
-                LibraryButton { text: "Add phrase cues"; accessible-label: "Add suggested phrase cues to empty slots"; enabled: !root.busy && root.selection > 0 && root.analysis-waveform.length > 0; clicked => { root.add-phrase-cues(); } }
+                if root.assistant-enabled : LibraryButton { text: @tr("Similar"); accessible-label: @tr("Suggest a similar track"); enabled: !root.busy && !root.assistant-running && root.selection > 0; clicked => { root.suggest-track(false); } }
+                if root.assistant-enabled : LibraryButton { text: @tr("Transition"); accessible-label: @tr("Suggest next track and transition"); enabled: !root.busy && !root.assistant-running && root.selection > 0; clicked => { root.suggest-track(true); } }
+                LibraryButton { text: @tr("Add phrase cues"); accessible-label: @tr("Add suggested phrase cues to empty slots"); enabled: !root.busy && root.selection > 0 && root.analysis-waveform.length > 0; clicked => { root.add-phrase-cues(); } }
                 if !root.tempo-comparison.open : LibraryButton {
-                    text: "Compare BPM"; accessible-label: "Compare half and double tempo";
+                    text: @tr("Compare BPM"); accessible-label: @tr("Compare half and double tempo");
                     enabled: root.selection > 0;
                     clicked => { root.open-tempo-comparison(); }
                 }
                 if !root.cover-label-editor.open : LibraryButton {
-                    text: "Cover labels / Piano"; accessible-label: "Edit confirmed cover labels";
-                    accessible-description: "Compare the key with a reference piano in your headphones.";
+                    text: @tr("Cover labels / Piano"); accessible-label: @tr("Edit confirmed cover labels");
+                    accessible-description: @tr("Compare the key with a reference piano in your headphones.");
                     enabled: root.selection > 0;
                     clicked => { root.open-cover-labels(); }
                 }
                 if !root.tempo-comparison.open && !root.cover-label-editor.open : LibraryButton {
-                    text: "BPM / key info"; accessible-label: "Open metadata diagnosis";
+                    text: @tr("BPM / key info"); accessible-label: @tr("Open metadata diagnosis");
                     enabled: root.selection > 0;
                     clicked => { root.open-metadata-diagnosis(); }
                 }
                 if !root.tempo-comparison.open && !root.cover-label-editor.open : LibraryButton {
-                    text: "Gig plan"; accessible-label: "Open gig planning";
+                    text: @tr("Gig plan"); accessible-label: @tr("Open gig planning");
                     clicked => { root.gig-planning-open = true; }
                 }
                 if !root.tempo-comparison.open && !root.cover-label-editor.open : LibraryButton {
-                    text: "Clip check"; accessible-label: "Find clipped peaks";
+                    text: @tr("Clip check"); accessible-label: @tr("Find clipped peaks");
                     enabled: root.selection > 0;
                     clicked => { root.open-clip-check(); }
                 }
@@ -471,96 +472,96 @@ export component TrackLibrary inherits Rectangle {
             if !root.tempo-comparison.open && !root.cover-label-editor.open : HorizontalLayout {
                 spacing: 3px;
                 LibraryButton {
-                    text: "Local keys"; accessible-label: "Inspect local key changes";
+                    text: @tr("Local keys"); accessible-label: @tr("Inspect local key changes");
                     enabled: root.selection > 0;
                     clicked => { root.open-local-keys(); }
                 }
                 LibraryButton {
-                    text: "Chord pair"; accessible-label: "Compare two chord passages";
+                    text: @tr("Chord pair"); accessible-label: @tr("Compare two chord passages");
                     enabled: root.selection > 0;
                     clicked => { root.open-chord-pair(); }
                 }
                 LibraryButton {
-                    text: "Cue trim"; accessible-label: "Fine-tune a hot cue";
+                    text: @tr("Cue trim"); accessible-label: @tr("Fine-tune a hot cue");
                     enabled: root.selection > 0;
                     clicked => { root.open-cue-trim(); }
                 }
                 LibraryButton {
-                    text: "Set planning"; accessible-label: "Open set planning";
+                    text: @tr("Set planning"); accessible-label: @tr("Open set planning");
                     clicked => { root.open-set-planning(); }
                 }
                 LibraryButton {
-                    text: root.split-waveform ? "Regular waveform" : "Percussive / tonal";
-                    accessible-label: "Switch Prepare waveform layers"; enabled: root.selection > 0 || root.split-waveform;
+                    text: root.split-waveform ? @tr("Regular waveform") : @tr("Percussive / tonal");
+                    accessible-label: @tr("Switch Prepare waveform layers"); enabled: root.selection > 0 || root.split-waveform;
                     clicked => { root.split-waveform = !root.split-waveform; }
                 }
                 Rectangle { horizontal-stretch: 1; }
             }
-            Text { height: 14px; text: root.analysis-summary; accessible-role: text; accessible-label: "Prepare analysis results"; accessible-description: root.analysis-summary; font-size: 11px; color: #cccccc; overflow: elide; }
+            Text { height: 14px; text: MessageText.display(root.analysis-summary); accessible-role: text; accessible-label: @tr("Prepare analysis results"); accessible-description: MessageText.display(root.analysis-summary); font-size: 11px; color: #cccccc; overflow: elide; }
             if root.cover-label-editor.open : VerticalLayout {
                 spacing: 2px;
                 HorizontalLayout {
                     spacing: 4px;
-                    Text { text: "Camelot"; color: #eee; font-size: 11px; vertical-alignment: center; }
+                    Text { text: @tr("Camelot"); color: #eee; font-size: 11px; vertical-alignment: center; }
                     LineEdit {
                         width: 64px; height: 24px; text: root.cover-label-editor.key;
-                        placeholder-text: "e.g. 8A"; accessible-label: "Confirmed Camelot key";
+                        placeholder-text: @tr("e.g. 8A"); accessible-label: @tr("Confirmed Camelot key");
                         edited => {
                             if root.reference-active { root.stop-reference(); }
                             root.cover-label-editor.key = self.text;
                         }
                     }
-                    Text { text: "Energy"; color: #eee; font-size: 11px; vertical-alignment: center; }
+                    Text { text: @tr("Energy"); color: #eee; font-size: 11px; vertical-alignment: center; }
                     LineEdit {
                         width: 60px; height: 24px; text: root.cover-label-editor.energy;
-                        placeholder-text: "1–10"; accessible-label: "Confirmed energy";
-                        accessible-description: "Optional. Leave blank for unknown energy.";
+                        placeholder-text: "1–10"; accessible-label: @tr("Confirmed energy");
+                        accessible-description: @tr("Optional. Leave blank for unknown energy.");
                         edited => { root.cover-label-editor.energy = self.text; }
                     }
                     LibraryButton {
-                        text: "Save"; accessible-label: "Save cover labels";
+                        text: @tr("Save"); accessible-label: @tr("Save cover labels");
                         enabled: root.cover-label-editor.track-id == root.selection;
                         clicked => { root.save-cover-labels(root.cover-label-editor.track-id, root.cover-label-editor.key, root.cover-label-editor.energy); }
                     }
-                    LibraryButton { text: "Cancel"; accessible-label: "Cancel cover labels"; clicked => { root.cancel-cover-labels(); } }
+                    LibraryButton { text: @tr("Cancel"); accessible-label: @tr("Cancel cover labels"); clicked => { root.cancel-cover-labels(); } }
                     Rectangle { horizontal-stretch: 1; }
                 }
                 HorizontalLayout {
                     spacing: 4px;
-                    Text { text: "Piano · Start (s)"; color: #eee; vertical-alignment: center; font-size: 11px; }
+                    Text { text: @tr("Piano · Start (s)"); color: #eee; vertical-alignment: center; font-size: 11px; }
                     passage := LineEdit {
-                        width: 56px; height: 24px; text: "0"; accessible-label: "Passage start in seconds";
+                        width: 56px; height: 24px; text: "0"; accessible-label: @tr("Passage start in seconds");
                         edited => { if root.reference-active { root.stop-reference(); } }
                     }
                     LibraryButton {
-                        text: "Root"; accessible-label: "Audition reference root";
+                        text: @tr("Root"); accessible-label: @tr("Audition reference root");
                         enabled: root.reference-route && root.cover-label-editor.track-id == root.selection;
                         clicked => { root.audition-reference(root.selection, root.cover-label-editor.key, passage.text, false); }
                     }
                     LibraryButton {
-                        text: "Chord"; accessible-label: "Audition reference chord";
+                        text: @tr("Chord"); accessible-label: @tr("Audition reference chord");
                         enabled: root.reference-route && root.cover-label-editor.track-id == root.selection;
                         clicked => { root.audition-reference(root.selection, root.cover-label-editor.key, passage.text, true); }
                     }
                     LibraryButton {
-                        text: "Stop"; accessible-label: "Stop reference piano"; enabled: root.reference-active;
+                        text: @tr("Stop"); accessible-label: @tr("Stop reference piano"); enabled: root.reference-active;
                         clicked => { root.stop-reference(); }
                     }
                     LibraryButton {
-                        text: "Reset key"; accessible-label: "Restore analyzed key";
+                        text: @tr("Reset key"); accessible-label: @tr("Restore analyzed key");
                         enabled: root.cover-label-editor.track-id == root.selection;
                         clicked => { root.reset-confirmed-key(root.selection); }
                     }
                     Rectangle { horizontal-stretch: 1; }
                 }
                 if root.reference-status != "" || !root.reference-route : Text {
-                    text: root.reference-status != "" ? root.reference-status : "Choose a separate headphone output to hear the piano.";
+                    text: MessageText.display(root.reference-status) != "" ? MessageText.display(root.reference-status) : @tr("Choose a separate headphone output to hear the piano.");
                     color: #ddd; font-size: 11px; wrap: word-wrap;
-                    accessible-role: text; accessible-label: "Reference piano status"; accessible-description: self.text;
+                    accessible-role: text; accessible-label: @tr("Reference piano status"); accessible-description: self.text;
                 }
                 if root.cover-label-editor.status != "" : Text {
-                    text: root.cover-label-editor.status; wrap: word-wrap; color: #ffcf95; font-size: 11px;
-                    accessible-role: text; accessible-label: "Cover label status"; accessible-description: self.text;
+                    text: MessageText.display(root.cover-label-editor.status); wrap: word-wrap; color: #ffcf95; font-size: 11px;
+                    accessible-role: text; accessible-label: @tr("Cover label status"); accessible-description: self.text;
                 }
             }
             if root.tempo-comparison.open : TempoComparisonPanel {
@@ -570,9 +571,9 @@ export component TrackLibrary inherits Rectangle {
                 cancel-comparison => { root.cancel-tempo-comparison(); }
                 toggle-lock => { root.toggle-tempo-grid-lock(); }
             }
-            if root.split-waveform : Text { height: 14px; text: root.layer-status; color: DjTheme.text-secondary; overflow: elide; }
+            if root.split-waveform : Text { height: 14px; text: MessageText.display(root.layer-status); color: DjTheme.text-secondary; overflow: elide; }
             if root.split-waveform && root.layer-percussion.length > 0 : Rectangle {
-                height: 24px; background: #0a0a0a; accessible-role: image; accessible-label: "Percussive and tonal energy on the track timeline";
+                height: 24px; background: #0a0a0a; accessible-role: image; accessible-label: @tr("Percussive and tonal energy on the track timeline");
                 for peak[i] in root.layer-percussion : Rectangle {
                     x: i * parent.width / max(1, root.layer-percussion.length);
                     width: max(1px, parent.width / max(1,root.layer-percussion.length));
@@ -667,7 +668,7 @@ export component TrackLibrary inherits Rectangle {
         }
         if can-relocate : HorizontalLayout {
             height: 26px;
-            LibraryButton { text: "Relocate"; enabled: !busy; accessible-label: "Relocate selected missing library track"; clicked => { root.relocate-track(); } }
+            LibraryButton { text: @tr("Relocate"); enabled: !busy; accessible-label: @tr("Relocate selected missing library track"); clicked => { root.relocate-track(); } }
         }
         table-scroll := Flickable {
           interactive: false;
@@ -683,8 +684,8 @@ export component TrackLibrary inherits Rectangle {
             for column in root.columns : LibraryButton {
                 width: column.width * 1px;
                 enabled: root.tab != 5 && column.id != 11;
-                text: (column.id == 0 && root.tab != 4 ? "Title" : column.title) + (root.tab != 5 && root.sort-field == column.id ? (root.sort-descending ? " ▼" : " ▲") : "");
-                accessible-label: column.id == 11 ? "Cover thumbnails" : "Sort library by " + column.sort-label;
+                text: (column.id == 0 && root.tab != 4 ? @tr("Title") : MessageText.display(column.title)) + (root.tab != 5 && root.sort-field == column.id ? (root.sort-descending ? " ▼" : " ▲") : "");
+                accessible-label: column.id == 11 ? @tr("Cover thumbnails") : @tr("Sort library by ") + column.sort-label;
                 clicked => { root.sort-column(column.id); }
             }
             Rectangle { horizontal-stretch: 1; }
@@ -701,8 +702,8 @@ export component TrackLibrary inherits Rectangle {
                 content-height: root.rows.length * 22px;
                 for row[index] in root.rows : Rectangle {
                     height: 22px; background: root.selection == row.id ? #07577e : (mod(index, 2) == 0 ? #202020 : #111111);
-                    accessible-role: button; accessible-label: "Library track " + row.id;
-                    accessible-description: (row.available ? "" : "Missing file: ") + row.name + " " + row.artist + " BPM " + row.bpm + " Key " + row.key + " Energy " + row.energy + " " + row.album + " " + row.prepare-duration + " Gain dB " + row.gain + " " + row.analysis-status + " " + row.path + (row.metadata-error == "" ? "" : " Metadata unavailable: " + row.metadata-error);
+                    accessible-role: button; accessible-label: @tr("Library track ") + row.id;
+                    accessible-description: (row.available ? "" : @tr("Missing file: ")) + row.name + " " + row.artist + @tr(" BPM ") + row.bpm + @tr(" Key ") + row.key + @tr(" Energy ") + row.energy + " " + row.album + " " + row.prepare-duration + @tr(" Gain dB ") + row.gain + " " + MessageText.display(row.analysis-status) + " " + row.path + (MessageText.display(row.metadata-error) == "" ? "" : @tr(" Metadata unavailable: ") + MessageText.display(row.metadata-error));
                     accessible-action-default => { root.select-track(row.id); nav.focus(); }
                     HorizontalLayout {
                         spacing: 0px;
@@ -716,9 +717,9 @@ export component TrackLibrary inherits Rectangle {
                             }
                         if column.id != 11 : Text {
                             width: parent.width; height: parent.height;
-                            text: column.id == 6 ? "" + row.id : column.id == 0 ? row.name : column.id == 3 ? (row.artist == "" ? "—" : row.artist) : column.id == 4 ? (row.album == "" ? "—" : row.album) : column.id == 7 ? row.bpm : column.id == 8 ? row.key : column.id == 12 ? row.energy : column.id == 9 ? row.gain : column.id == 10 ? (row.available ? row.analysis-status : "Missing") : column.id == 5 ? row.prepare-duration : column.id == 2 ? row.path : (row.available ? row.format : "MISSING");
+                            text: column.id == 6 ? "" + row.id : column.id == 0 ? row.name : column.id == 3 ? (row.artist == "" ? "—" : row.artist) : column.id == 4 ? (row.album == "" ? "—" : row.album) : column.id == 7 ? row.bpm : column.id == 8 ? row.key : column.id == 12 ? row.energy : column.id == 9 ? row.gain : column.id == 10 ? (row.available ? MessageText.display(row.analysis-status) : @tr("Missing")) : column.id == 5 ? row.prepare-duration : column.id == 2 ? row.path : (row.available ? row.format : @tr("MISSING"));
                             font-size: 11px; vertical-alignment: center; color: column.id == 7 ? #4fc2ed : column.id == 8 ? #d597ed : #cccccc; overflow: elide;
-                            accessible-role: text; accessible-label: "Track " + row.id + " " + column.sort-label;
+                            accessible-role: text; accessible-label: @tr("Track ") + row.id + " " + column.sort-label;
                             accessible-description: self.text;
                         }
                         }
@@ -751,28 +752,28 @@ export component TrackLibrary inherits Rectangle {
                     }
                 }
             }
-            Text { text: empty-text; visible: rows.length == 0; color: #9faec2; horizontal-alignment: center; vertical-alignment: center; }
+            Text { text: MessageText.display(empty-text); visible: rows.length == 0; color: #9faec2; horizontal-alignment: center; vertical-alignment: center; }
         }
           }
         }
         if !root.gig-visible && root.gig-selection-index > 0 && root.selection > 0
             && root.gig-rule-view.track-id == root.selection && root.gig-rule-view.status == "avoid"
             && root.gig-rule-view.warning != "" : Text {
-            text: root.gig-rule-view.warning; accessible-role: text; accessible-label: "Gig warning for selected track";
+            text: MessageText.display(root.gig-rule-view.warning); accessible-role: text; accessible-label: @tr("Gig warning for selected track");
             accessible-description: self.text; color: #ffd379; font-size: 12px; height: 17px; overflow: elide;
         }
         HorizontalLayout {
-            LibraryButton { text: "Columns"; accessible-label: "Configure track columns"; clicked => { root.columns-open = !root.columns-open; } }
-            LibraryButton { text: "◀"; accessible-label: "Scroll track columns left"; enabled: root.table-scroll-x < 0px; clicked => { root.table-scroll-x = min(0px, root.table-scroll-x + 240px); } }
-            LibraryButton { text: "▶"; accessible-label: "Scroll track columns right"; enabled: root.table-scroll-x > min(0px, table-scroll.width - root.table-width * 1px); clicked => { root.table-scroll-x = max(min(0px, table-scroll.width - root.table-width * 1px), root.table-scroll-x - 240px); } }
-            Text { text: count-text; color: #9faec2; font-size: 11px; vertical-alignment: center; }
-            LibraryButton { text: "To Prep"; accessible-label: "Add selected track to prep queue"; enabled: !root.busy && root.selection > 0; clicked => { root.prep-action(0); } }
-            LibraryButton { text: "‹"; accessible-label: "Previous library page"; enabled: root.can-previous-page; clicked => { root.change-page(-1); } }
-            Text { text: page-text; accessible-role: text; accessible-label: "Library page"; color: #9faec2; font-size: 11px; vertical-alignment: center; }
-            LibraryButton { text: "›"; accessible-label: "Next library page"; enabled: root.can-next-page; clicked => { root.change-page(1); } }
-            Text { text: storage-text; accessible-role: text; accessible-label: "Library storage status"; color: save-failed ? #ffae58 : #9faec2; font-size: 11px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
-            if root.job-active : LibraryButton { text: "Cancel"; accessible-label: "Cancel background load or import"; clicked => { root.cancel-job(); } }
-            if save-failed : LibraryButton { text: "Retry save"; accessible-label: "Retry library save"; clicked => { root.retry-save(); } }
+            LibraryButton { text: @tr("Columns"); accessible-label: @tr("Configure track columns"); clicked => { root.columns-open = !root.columns-open; } }
+            LibraryButton { text: "◀"; accessible-label: @tr("Scroll track columns left"); enabled: root.table-scroll-x < 0px; clicked => { root.table-scroll-x = min(0px, root.table-scroll-x + 240px); } }
+            LibraryButton { text: "▶"; accessible-label: @tr("Scroll track columns right"); enabled: root.table-scroll-x > min(0px, table-scroll.width - root.table-width * 1px); clicked => { root.table-scroll-x = max(min(0px, table-scroll.width - root.table-width * 1px), root.table-scroll-x - 240px); } }
+            Text { text: MessageText.display(count-text); color: #9faec2; font-size: 11px; vertical-alignment: center; }
+            LibraryButton { text: @tr("To Prep"); accessible-label: @tr("Add selected track to prep queue"); enabled: !root.busy && root.selection > 0; clicked => { root.prep-action(0); } }
+            LibraryButton { text: "‹"; accessible-label: @tr("Previous library page"); enabled: root.can-previous-page; clicked => { root.change-page(-1); } }
+            Text { text: MessageText.display(page-text); accessible-role: text; accessible-label: @tr("Library page"); color: #9faec2; font-size: 11px; vertical-alignment: center; }
+            LibraryButton { text: "›"; accessible-label: @tr("Next library page"); enabled: root.can-next-page; clicked => { root.change-page(1); } }
+            Text { text: MessageText.display(storage-text); accessible-role: text; accessible-label: @tr("Library storage status"); color: save-failed ? #ffae58 : #9faec2; font-size: 11px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
+            if root.job-active : LibraryButton { text: @tr("Cancel"); accessible-label: @tr("Cancel background load or import"); clicked => { root.cancel-job(); } }
+            if save-failed : LibraryButton { text: @tr("Retry save"); accessible-label: @tr("Retry library save"); clicked => { root.retry-save(); } }
         }
     }
         if root.columns-open && !root.import-review-open : Rectangle {
@@ -781,21 +782,21 @@ export component TrackLibrary inherits Rectangle {
             VerticalLayout {
                 padding: 6px; spacing: 3px;
                 HorizontalLayout {
-                    Text { text: "Columns · visibility and order"; color: #eeeeee; font-size: 11px; }
-                    LibraryButton { text: "Close"; accessible-label: "Close track columns"; clicked => { root.columns-open = false; } }
+                    Text { text: @tr("Columns · visibility and order"); color: #eeeeee; font-size: 11px; }
+                    LibraryButton { text: @tr("Close"); accessible-label: @tr("Close track columns"); clicked => { root.columns-open = false; } }
                 }
                 CheckBox {
-                    text: "Show key and energy on covers"; accessible-label: "Show key and energy on covers";
+                    text: @tr("Show key and energy on covers"); accessible-label: @tr("Show key and energy on covers");
                     checked: root.cover-overlay-enabled; enabled: root.columns-enabled;
                     toggled => { root.toggle-cover-overlay(); }
                 }
                 ListView {
-                    accessible-label: "Track column preferences";
+                    accessible-label: @tr("Track column preferences");
                     for column[index] in root.all-columns : HorizontalLayout {
                         height: 24px;
-                        CheckBox { text: column.title; checked: column.visible; enabled: root.columns-enabled; accessible-label: "Show column " + column.sort-label; toggled => { root.change-column(column.id, 0); } }
-                        LibraryButton { text: "←"; accessible-label: "Move column " + column.sort-label + " left"; enabled: root.columns-enabled && index > 0; clicked => { root.change-column(column.id, -1); } }
-                        LibraryButton { text: "→"; accessible-label: "Move column " + column.sort-label + " right"; enabled: root.columns-enabled && index < root.all-columns.length - 1; clicked => { root.change-column(column.id, 1); } }
+                        CheckBox { text: MessageText.display(column.title); checked: column.visible; enabled: root.columns-enabled; accessible-label: @tr("Show column ") + column.sort-label; toggled => { root.change-column(column.id, 0); } }
+                        LibraryButton { text: "←"; accessible-label: @tr("Move column ") + column.sort-label + @tr(" left"); enabled: root.columns-enabled && index > 0; clicked => { root.change-column(column.id, -1); } }
+                        LibraryButton { text: "→"; accessible-label: @tr("Move column ") + column.sort-label + @tr(" right"); enabled: root.columns-enabled && index < root.all-columns.length - 1; clicked => { root.change-column(column.id, 1); } }
                 }
             }
         }

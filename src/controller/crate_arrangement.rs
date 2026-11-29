@@ -204,6 +204,7 @@ impl AudioController {
             return s.view.show().map_err(|e| e.to_string());
         }
         let v = CrateOrderWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&v);
         macro_rules! wire {
             ($callback:ident, $method:ident $(, $arg:ident)*) => {{
                 let weak = Rc::downgrade(self);

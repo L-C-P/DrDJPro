@@ -9,6 +9,8 @@ pub mod ai_transport;
 #[cfg(any(not(target_os = "windows"), test))]
 pub mod handbook;
 pub mod hid_finder;
+pub mod language;
+pub mod message_text;
 pub mod remote_display;
 mod remote_input;
 pub mod usb_finder;

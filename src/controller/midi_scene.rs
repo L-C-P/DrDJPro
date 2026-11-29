@@ -147,23 +147,15 @@ impl State {
                 .rendered()
                 .iter()
                 .enumerate()
-                .map(|(i, e)| {
-                    slint::SharedString::from(format!(
-                        "{} · {} · note {} · tick {} (base {}) · {} ticks · velocity {}{}{}",
-                        i + 1,
-                        role_name(e.role),
-                        e.note.pitch,
-                        e.note.start,
-                        self.draft.events[i].note.start,
-                        e.note.duration,
-                        e.note.velocity,
-                        if e.uncertain { " · uncertain" } else { "" },
-                        if e.approved {
-                            " · approved"
-                        } else {
-                            " · draft"
-                        }
-                    ))
+                .map(|(i, e)| crate::SceneEventRow {
+                    role: role_index(e.role),
+                    note: e.note.pitch.into(),
+                    tick: e.note.start.to_string().into(),
+                    base: self.draft.events[i].note.start.to_string().into(),
+                    duration: e.note.duration.to_string().into(),
+                    velocity: e.note.velocity.into(),
+                    uncertain: e.uncertain,
+                    approved: e.approved,
                 })
                 .collect::<Vec<_>>(),
         )));
@@ -198,6 +190,7 @@ impl AudioController {
             return v.show().map_err(|e| e.to_string());
         }
         let v = SceneWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&v);
         self.wire_scene_scale(&v);
         self.wire_scene_music(&v);
         let w = Rc::downgrade(self);

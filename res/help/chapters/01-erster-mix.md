@@ -4,24 +4,28 @@
 
 Für den ersten Übergang brauchst du zwei lokale Titel und Lautsprecher. Wähle zum Üben Titel mit ähnlichem Tempo und einem deutlichen ersten Schlag. Stelle die Lautsprecher zunächst leise.
 
-Öffne im Menü Einstellungen den Punkt „Audioausgang…“. Unter CURRENT siehst du das aktive Gerät. Möchtest du es wechseln, pausiere beide Decks, wähle das Gerät und klicke auf APPLY NOW. SAVE FOR NEXT START merkt sich die Wahl für den nächsten Start.
+Öffne im Menü Einstellungen den Punkt „Audioausgang…“. Unter AKTUELL siehst du das aktive Gerät. Möchtest du es wechseln, pausiere beide Decks, wähle das Gerät und klicke auf JETZT ANWENDEN. FÜR NÄCHSTEN START SPEICHERN merkt sich die Wahl für den nächsten Start.
 
 ## Von zwei Dateien zum ersten Übergang
 
-1. Öffne Datei → Musikdateien importieren… und wähle beide Titel. Du findest sie anschließend unten in der Library. Über das Suchfeld kannst du einen Teil des Titels eingeben.
-2. Markiere den ersten Titel und drücke Umschalt+← oder klicke auf Load A. Lade den zweiten mit Umschalt+→ oder Load B. Sobald Titel und Wellenformen erscheinen, sind die Decks spielbereit. Beide Titel warten auf PLAY.
+1. Öffne Datei → Musikdateien importieren… und wähle beide Titel. Du findest sie anschließend unten in der Bibliothek. Über das Suchfeld kannst du einen Teil des Titels eingeben.
+2. Markiere den ersten Titel und drücke Umschalt+← oder klicke auf In Deck A laden. Lade den zweiten mit Umschalt+→ oder In Deck B laden. Sobald Titel und Wellenformen erscheinen, sind die Decks spielbereit. Beide Titel warten auf PLAY.
 3. Ziehe den CROSSFADER ganz nach links, öffne den Kanalfader von A und drücke auf Deck A PLAY. Jetzt hörst du A. Lasse den Crossfader dort, während du B vorbereitest.
 4. Hast du einen getrennten Kopfhörerausgang, öffne in Classic den Bereich MON, aktiviere CUE B (pre-fader) und stelle den Kopfhörermix auf CUE. Spiele B kurz an, suche seinen ersten Schlag und pausiere dort. Bei einem einzigen Stereoausgang kannst du diesen Einstieg vor dem Durchlauf bei pausiertem Deck A anhören.
 5. Öffne den Kanalfader B. Starte B auf dem ersten Schlag eines neuen Takts von A und bewege den Crossfader langsam nach rechts. In der Mitte hörst du den Übergang, ganz rechts übernimmt B. Jetzt kannst du A pausieren und neu beladen.
 
-Bleibt es trotz Pegelanzeige still, prüfe den Master-Ausgang unter Einstellungen → Audioausgang…, danach den Kanalfader und die Stellung des Crossfaders. Ist Load A oder Load B gesperrt, markiere eine verfügbare Datei und pausiere das Zieldeck.
+Bleibt es trotz Pegelanzeige still, prüfe den Master-Ausgang unter Einstellungen → Audioausgang…, danach den Kanalfader und die Stellung des Crossfaders. Ist In Deck A laden oder In Deck B laden gesperrt, markiere eine verfügbare Datei und pausiere das Zieldeck.
 
 ## Classic, Modern und die Anzahl der Decks
 
-Unter Ansicht → Classic findest du die Deckwerkzeuge neben RELOOP, darunter die großen Detailwellenformen mit EDIT GRID sowie die Schalter EQ, FX, SAMPLER und MON. Ansicht → Modern zeigt Jogwheels und Kanalzüge. In Modern kannst du am Rand eines geladenen Jogwheels bei gedrückter linker Maustaste kreisförmig ziehen, um die Wiedergabeposition von Hand zu bewegen. Lass die Taste los, um die Bewegung zu beenden. HIDE LIBRARY und SHOW LIBRARY blenden die gemeinsame Bibliothek aus und ein.
+Unter Ansicht → Classic findest du die Deckwerkzeuge neben RELOOP, darunter die großen Detailwellenformen mit RASTER BEARBEITEN sowie die Schalter EQ, FX, SAMPLER und MON. Ansicht → Modern zeigt Jogwheels und Kanalzüge. In Modern kannst du am Rand eines geladenen Jogwheels bei gedrückter linker Maustaste kreisförmig ziehen, um die Wiedergabeposition von Hand zu bewegen. Lass die Taste los, um die Bewegung zu beenden. LIBRARY AUSBLINDEN und BIBLIOTHEK ANZEIGEN blenden die gemeinsame Bibliothek aus und ein.
 
 Mit Ansicht → 2 Decks hast du mehr Platz für A und B. Ansicht → 4 Slots zeigt zusätzlich die inaktiven Plätze C und D. Beim Wechsel der Ansicht bleiben die Titel auf A und B geladen. Bei verbundenem MC4000 kannst du unter Einstellungen → Alle Einstellungen… → Decks zwischen Training und Virtuelle Decks wählen.
 
 ## Befehle per Tastatur finden
 
 Öffne Hilfe → Tastenkürzel anzeigen. Die Übersicht folgt derselben Reihenfolge wie die sechs Menüs und nennt rechts neben jedem Befehl die Tasten für dein System. Unter Windows öffnet beispielsweise Strg+O die Dateiauswahl, unter macOS Befehl+O. F1 öffnet dieses Handbuch.
+
+## Die Sprache wählen
+
+Öffne Einstellungen → Sprache und wähle Deutsch, Español oder English. Die Oberfläche wechselt sofort. Beim nächsten Start gilt dieselbe Wahl.

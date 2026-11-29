@@ -81,6 +81,7 @@ impl AudioController {
             return view.show().map_err(|e| e.to_string());
         }
         let view = HookWindow::new().map_err(|e| e.to_string())?;
+        drdjpro_ui_spike::message_text::wire(&view);
         let weak = Rc::downgrade(self);
         view.on_open_practice(move || {
             if let Some(c) = weak.upgrade() {
@@ -247,7 +248,7 @@ impl AudioController {
             s.cues.clear();
             if let Some(v) = &s.view {
                 v.set_cues(Default::default());
-                v.set_title_label("Select a track in the library.".into());
+                v.set_title_label(Default::default());
             }
             return;
         }

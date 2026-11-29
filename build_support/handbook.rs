@@ -18,7 +18,7 @@ fn list_item(line: &str) -> Option<(&'static str, Option<u32>, &str)> {
     Some(("ol", Some(number.parse().ok()?), item))
 }
 
-fn chapter(stem: &str, title: &str, lines: &[&str]) -> String {
+fn chapter(stem: &str, title: &str, lines: &[&str], topics: &str, back: &str) -> String {
     let title = escape(title);
     let mut sections = String::new();
     let mut body = String::new();
@@ -54,15 +54,25 @@ fn chapter(stem: &str, title: &str, lines: &[&str]) -> String {
     if let Some(tag) = list {
         writeln!(body, "</{tag}>").unwrap();
     }
-    format!("<section id=\"{stem}\"><h2>{title}</h2>\n<nav aria-label=\"Themen in {title}\"><ul>{sections}</ul></nav>\n{body}\n<a href=\"#inhalt\">Zum Inhaltsverzeichnis</a></section>\n")
+    format!("<section id=\"{stem}\"><h2>{title}</h2>\n<nav aria-label=\"{topics} {title}\"><ul>{sections}</ul></nav>\n{body}\n<a href=\"#inhalt\">{back}</a></section>\n")
 }
 
 pub fn generate() {
-    const DIR: &str = "res/help/chapters";
-    const TEMPLATE: &str = "res/help/index.html";
-    println!("cargo:rerun-if-changed={DIR}");
-    println!("cargo:rerun-if-changed={TEMPLATE}");
-    let mut paths: Vec<_> = fs::read_dir(DIR)
+    for (language, folder, topics, back) in [
+        ("de", "res/help", "Themen in", "Zum Inhaltsverzeichnis"),
+        ("es", "res/help/es", "Temas de", "Volver al índice"),
+        ("en", "res/help/en", "Topics in", "Back to contents"),
+    ] {
+        generate_language(language, folder, topics, back);
+    }
+}
+
+fn generate_language(language: &str, folder: &str, topics: &str, back: &str) {
+    let dir = format!("{folder}/chapters");
+    let template_path = format!("{folder}/index.html");
+    println!("cargo:rerun-if-changed={dir}");
+    println!("cargo:rerun-if-changed={template_path}");
+    let mut paths: Vec<_> = fs::read_dir(dir)
         .expect("read handbook directory")
         .map(|entry| entry.expect("read handbook directory entry").path())
         .filter(|path| path.extension().is_some_and(|ext| ext == "md"))
@@ -71,7 +81,7 @@ pub fn generate() {
     assert!(!paths.is_empty(), "the handbook needs at least one chapter");
     let mut toc = String::new();
     let mut html = String::new();
-    let mut native = String::from("const CHAPTERS: &[(&str, &str)] = &[\n");
+    let mut native = String::from("pub(super) const CHAPTERS: &[(&str, &str)] = &[\n");
     for path in paths {
         println!("cargo:rerun-if-changed={}", path.display());
         let stem = path
@@ -93,7 +103,7 @@ pub fn generate() {
             .expect("missing chapter title");
         let lines: Vec<_> = lines.collect();
         writeln!(toc, "<li><a href=\"#{stem}\">{}</a></li>", escape(title)).unwrap();
-        html.push_str(&chapter(stem, title, &lines));
+        html.push_str(&chapter(stem, title, &lines, topics, back));
         let text = lines
             .iter()
             .map(|line| line.strip_prefix("## ").unwrap_or(line))
@@ -102,14 +112,14 @@ pub fn generate() {
         writeln!(native, "({title:?}, {:?}),", text.trim()).unwrap();
     }
     native.push_str("];\n");
-    let template = fs::read_to_string(TEMPLATE).expect("read handbook template");
+    let template = fs::read_to_string(template_path).expect("read handbook template");
     let out = PathBuf::from(env::var_os("OUT_DIR").expect("Cargo output directory"));
     fs::write(
-        out.join("handbook.html"),
+        out.join(format!("handbook-{language}.html")),
         template
             .replace("{{TOC}}", &toc)
             .replace("{{CHAPTERS}}", &html),
     )
     .expect("write HTML handbook");
-    fs::write(out.join("handbook_chapters.rs"), native).expect("write native handbook");
+    fs::write(out.join(format!("handbook-{language}.rs")), native).expect("write native handbook");
 }

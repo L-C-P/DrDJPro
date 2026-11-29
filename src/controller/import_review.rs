@@ -229,25 +229,24 @@ impl Model for ReviewRows {
     }
     fn row_data(&self, row: usize) -> Option<Self::Data> {
         let path = self.inputs.get(row)?;
-        let matches = self.issues.get(&row).map_or_else(
-            || String::from("No duplicate or variant found"),
-            |f| {
-                let label = match f.kind {
-                    MatchKind::Exact => "Exact copy",
-                    MatchKind::Variant => "Possible edit",
-                    MatchKind::Unchecked => "Not checked",
-                };
-                if let Some(other) = &f.reference {
-                    format!("{label}: {}\n{}", other.display(), f.detail)
-                } else {
-                    format!("{label}: {}", f.detail)
-                }
-            },
-        );
+        let finding = self.issues.get(&row);
+        let matches = match finding.map(|finding| finding.kind) {
+            None => "No duplicate or variant found",
+            Some(MatchKind::Exact) => "Exact copy",
+            Some(MatchKind::Variant) => "Possible edit",
+            Some(MatchKind::Unchecked) => "Not checked",
+        };
         Some(crate::ImportReviewRow {
             index: i32::try_from(row).ok()?,
             path: path.to_string_lossy().as_ref().into(),
             matches: matches.into(),
+            reference: finding
+                .and_then(|f| f.reference.as_ref())
+                .map(|p| p.to_string_lossy().as_ref().into())
+                .unwrap_or_default(),
+            evidence: finding
+                .map(|f| f.detail.as_str().into())
+                .unwrap_or_default(),
             selected: self.selected.borrow()[row],
             eligible: self.eligible[row],
         })

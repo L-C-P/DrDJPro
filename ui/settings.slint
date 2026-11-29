@@ -8,29 +8,38 @@ export component SettingsFrame inherits Rectangle {
     in property <SettingsTab> tab;
     callback select(SettingsTab);
     callback close();
+    in property <int> language-index;
+    callback choose-language(int);
+    public function focus-language() { languages.focus(); }
     public function focus-back() { close-button.focus(); }
     background: DjTheme.panel-dark;
     accessible-role: groupbox;
-    accessible-label: "Application settings";
+    accessible-label: @tr("Application settings");
     VerticalLayout {
         padding: 16px; spacing: 12px;
         HorizontalLayout {
             height: 36px;
-            Text { text: "Einstellungen"; color: DjTheme.text-primary; font-size: 21px; horizontal-stretch: 1; }
-            close-button := Button { text: "Zurück zu den Decks"; accessible-label: "Back to decks"; clicked => { root.close(); } }
+            Text { text: @tr("Einstellungen"); color: DjTheme.text-primary; font-size: 21px; horizontal-stretch: 1; }
+            Text { text: @tr("Sprache"); color: DjTheme.text-primary; vertical-alignment: center; }
+            languages := ComboBox {
+                width: 130px; model: ["Deutsch", "Español", "English"];
+                current-index: root.language-index; accessible-label: @tr("Sprache");
+                selected => { root.choose-language(self.current-index); }
+            }
+            close-button := Button { text: @tr("Zurück zu den Decks"); accessible-label: @tr("Back to decks"); clicked => { root.close(); } }
         }
         HorizontalLayout {
             height: 32px; spacing: 6px;
             for item in [
-                { title: "Decks", tab: SettingsTab.decks },
-                { title: "Audio", tab: SettingsTab.audio },
-                { title: "Mixer", tab: SettingsTab.mixer },
-                { title: "Library & Ansicht", tab: SettingsTab.library },
-                { title: "Controller", tab: SettingsTab.controller },
-                { title: "KI", tab: SettingsTab.ai }
+                { title: @tr("Decks"), tab: SettingsTab.decks },
+                { title: @tr("Audio"), tab: SettingsTab.audio },
+                { title: @tr("Mixer"), tab: SettingsTab.mixer },
+                { title: @tr("Library & Ansicht"), tab: SettingsTab.library },
+                { title: @tr("Controller"), tab: SettingsTab.controller },
+                { title: @tr("KI"), tab: SettingsTab.ai }
             ]: LibraryButton {
-                text: item.title; accessible-label: "Settings: " + item.title;
-                accessible-description: root.tab == item.tab ? "Ausgewählter Einstellungsbereich" : "";
+                text: item.title; accessible-label: @tr("Settings: ") + item.title;
+                accessible-description: root.tab == item.tab ? @tr("Ausgewählter Einstellungsbereich") : "";
                 active: root.tab == item.tab; height: 32px; horizontal-stretch: 1;
                 clicked => { root.select(item.tab); }
             }
@@ -52,16 +61,16 @@ export component QuantizeGridRow inherits HorizontalLayout {
     in-out property <bool> snap-loops;
     callback cancel-trigger();
     height: 32px; spacing: 12px;
-    Text { width: 160px; text: "Quantisierungsraster " + root.deck; color: DjTheme.text-primary; vertical-alignment: center; }
+    Text { width: 160px; text: @tr("Quantisierungsraster ") + root.deck; color: DjTheme.text-primary; vertical-alignment: center; }
     ComboBox {
-        width: 130px; accessible-label: root.deck + " settings grid step"; enabled: root.ready && root.available;
-        model: ["1/8 beat", "1/4 beat", "1/2 beat", "1 beat", "2 beats", "4 beats"];
+        width: 130px; accessible-label: root.deck + @tr(" settings grid step"); enabled: root.ready && root.available;
+        model: [@tr("1/8 beat"), @tr("1/4 beat"), @tr("1/2 beat"), @tr("1 beat"), @tr("2 beats"), @tr("4 beats")];
         current-index <=> root.step;
     }
-    CheckBox { text: "Cues einrasten"; accessible-label: "Deck " + root.deck + " snap cues in settings"; checked <=> root.snap-cues;
+    CheckBox { text: @tr("Cues einrasten"); accessible-label: @tr("Deck ") + root.deck + @tr(" snap cues in settings"); checked <=> root.snap-cues;
         enabled: root.ready && (root.snap-cues || (root.available && root.grid-active)); }
-    CheckBox { text: "Cue am Raster starten"; accessible-label: "Deck " + root.deck + " trigger on grid in settings"; checked <=> root.next-grid;
+    CheckBox { text: @tr("Cue am Raster starten"); accessible-label: @tr("Deck ") + root.deck + @tr(" trigger on grid in settings"); checked <=> root.next-grid;
         enabled: root.ready && root.available; toggled => { root.cancel-trigger(); } }
-    CheckBox { text: "Loops einrasten"; accessible-label: "Deck " + root.deck + " snap loops in settings"; checked <=> root.snap-loops;
+    CheckBox { text: @tr("Loops einrasten"); accessible-label: @tr("Deck ") + root.deck + @tr(" snap loops in settings"); checked <=> root.snap-loops;
         enabled: root.ready && root.available && root.grid-active; }
 }

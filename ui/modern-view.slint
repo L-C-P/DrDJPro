@@ -197,11 +197,11 @@ export component ModernView inherits Rectangle {
         HorizontalLayout {
             height: 26px; spacing: 6px;
             Button {
-                text: root.library-open ? "HIDE LIBRARY" : "SHOW LIBRARY";
-                accessible-label: root.library-open ? "Hide track library" : "Show track library";
+                text: root.library-open ? @tr("HIDE LIBRARY") : @tr("SHOW LIBRARY");
+                accessible-label: root.library-open ? @tr("Hide track library") : @tr("Show track library");
                 clicked => { root.toggle-library(); }
             }
-            Text { text: "A/B supported" + (root.four-slots ? " • C/D read-only placeholders" : ""); color: ModernTheme.muted; font-size: 10px; vertical-alignment: center; }
+            Text { text: @tr("A/B supported") + (root.four-slots ? @tr(" • C/D read-only placeholders") : ""); color: ModernTheme.muted; font-size: 10px; vertical-alignment: center; }
         }
 
         // Primary pair (A/B or C/D)
